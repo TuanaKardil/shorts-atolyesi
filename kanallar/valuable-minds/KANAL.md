@@ -75,3 +75,21 @@ Sabitlenmiş yorum, izleyiciyi denemeye çağırır. Örnek (F04):
 > Try it yourself 👇 Sit back in a chair, cross your arms, keep your feet where they are and don't lean forward. Can you stand up? Tell me how it went!
 
 Yükleme, zamanlama ve yorum Abdullah onay verdikten sonra yapılır (`docs/YAYIN.md`).
+
+## Tuana'nın kalıcı kuralları (Aralık 2026, tarih ve gizem serisi)
+
+Her yeni videoda geçerli. Kanal artık tarih ve gizem hikâyeleri yapıyor; anlatıcı şimdilik ElevenLabs "Pauly - Brooklyn Wise Guy".
+
+- **Hikâye seçimi:** gizemli, "vay be" dedirten, merak uyandıran hikâyeler önce.
+- **Sıkıcı olmasın:** yaklaşık 1,2–2 sn'de bir yeni görüntü; bir sahnede, belgede ya da boş manzarada uzun durulmaz. Her planda hareket eden karakterler.
+- **Işık:** aydınlık ve canlı. Ekranda "Illustrative reconstruction" gibi etiket yok.
+- **Ses:** her mekânın kendi ortam sesi (kar ve rüzgâr, o dönemin sesleri, laboratuvar uğultusu gibi), hafif tutulur. Geçiş sesi yalnızca set değişimlerinde. Sesler önce bulutta sentezlenir (`mix.py`, `amb` katmanı); ElevenLabs yalnızca yedek.
+- **Render:** Tuana'nın Mac'inde.
+- **Açıklama düzeni (tarih):**
+
+```
+<Rakamlı bilgi cümlesi; birimler metrik parantezli, ör. "about 10,500 feet (3,210 m)">
+Animated history story inspired by <gerçek olay / buluntu>.
+Subscribe for more short history mysteries.
+#history #mystery #shorts
+```
