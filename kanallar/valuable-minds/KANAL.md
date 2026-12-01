@@ -12,6 +12,10 @@ Bu dosya, bu kanal için yapılan her videoda geçerli olan kuralları tutar. Mo
 | Yayın saati | Akşam 20:00, Türkiye saati |
 | Referans kanal | Ricks Clips (youtube.com/@RicksClips3000). Ölçüleri `referans_olcum.json` içinde. Ölçmek için kullanılır; kopyalanmaz. |
 
+## Üretim yeri
+
+- Videolar Abdullah'ın kendi Mac'inde render edilir (`render.command`, 40 sn'lik video ~2 dakika). Bulut yalnızca Mac'e ulaşılamazsa yedek. Ayrıntı: `docs/RENDER.md`.
+
 ## Dil ve ses
 
 - Videolar **İngilizce**, bütün dünya için. İngilizce sade kalır: herkesin anlayacağı kelimeler, yerel argo ya da zor deyim yok.
@@ -33,8 +37,8 @@ Bu dosya, bu kanal için yapılan her videoda geçerli olan kuralları tutar. Mo
 
 ## Altyazı (kanalın imzası)
 
-- **Sarı**, herkesin beyaz kullandığı yerde. Hafif sarıdan turuncuya degrade, mürdüm (#2a1a2c) kalın çerçeve.
-- Font, herkesin kullandığı kalın sans-serif değil: `kanal.js` içinde Lilita One (yuvarlak, çizgi film). Alternatif: Anton (dar, büyük harf). İkisi de `engine/fonts/` içinde.
+- **Açık sarı**, herkesin beyaz kullandığı yerde: üstte limonata sarısı `#fff7a8`, altta parlak sarı `#ffe45c` (turuncuya kaçmaz), mürdüm (#2a1a2c) kalın çerçeve.
+- Font: **Lilita One** (yuvarlak, çizgi film havası; Abdullah seçti). Herkesin kullandığı kalın sans-serif'ten farklı. Dosyası `engine/fonts/` içinde, böylece her bilgisayarda aynı çıkar.
 - Yine kelime kelime çıkar, ekranın %70 yüksekliğinde.
 
 ## Referansa göre kimliğimiz (bilerek farklı olanlar)
@@ -43,7 +47,7 @@ Ricks Clips'i ölçüyoruz ama aynısını istemiyoruz. Aralığa getirdiklerimi
 
 | | Ricks Clips | Bizim |
 |---|---|---|
-| Altyazı | Beyaz | Sarı degrade, kendi fontumuz |
+| Altyazı | Beyaz | Açık sarı degrade, Lilita One |
 | Renk | Ortanca renklilik 70 | Biraz daha canlı (75–85): doygun dünya, gece/gündüz zıtlığı |
 | Işık | Düz, gündüz ağırlıklı | Her videoda en az iki ışık ruhu, görünen sıcak lamba + soğuk dolgu |
 | Çizgi ve şekil | Kendi stilleri | Kendi yumurta kafa karakterimiz ve ince dünya çizgisi (kit'in çizgi stilini kopyalamıyoruz) |

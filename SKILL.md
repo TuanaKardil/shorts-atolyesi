@@ -21,6 +21,7 @@ Measured style targets: `docs/STIL_KITABI.md` (summary) and `docs/analiz/` (seve
 
 - Ask before spending credits (ElevenLabs, Higgsfield) and before anything public: uploading, scheduling, replacing a video, posting a comment.
 - On their computer: never download or run tools from untrusted sites. If something is missing (ffmpeg, Node), tell them the official install command.
+- Videos are produced on the owner's own computer: `render.command` / `scripts/render.sh` (about 15× faster than a cloud workspace). Use the cloud only when their computer can't be reached, and say so.
 - Deliver the full-size video and say in one line what changed. Ask one question at most.
 
 ## Rules

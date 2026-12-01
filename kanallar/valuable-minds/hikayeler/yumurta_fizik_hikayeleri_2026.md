@@ -13,9 +13,25 @@
 
 ## Kullanım notu
 
-- Her metin özgün Türkçe seslendirme taslağıdır; diyaloglar ve isimsiz karakterler kurmacadır. Tarihî ve edebî hikâyeler ayrı etiketlenmiştir. Kurmaca canlandırmalarda açıklamaya "Fizik ilkesini anlatan canlandırma" notu eklenebilir.
+- Her metin özgün Türkçe hikâye taslağıdır (video İngilizce yapılır, yukarıdaki bölüme bakın); diyaloglar ve isimsiz karakterler kurmacadır. Tarihî ve edebî hikâyeler ayrı etiketlenmiştir. Kurmaca canlandırmalarda açıklamaya "Fizik ilkesini anlatan canlandırma" notu eklenebilir.
 - Hedef ses hızı 2,4–2,9 kelime/saniye. İlk karede ana nesneyle eylem; ilk 5 saniyede 3–4 görüntü. Ardından "Bakın," + kurulum, itiraz, tırmanış, gündelik benzetme ("Tıpkı…") ve tek cümlelik son vuruş. Görsel oklar ilk 5 saniyeyi, sonraki maddeler ana sahneleri önerir. Gerçek kelime saatleri ancak ses kaydedilince oluşturulur.
 - Tarihî kitapta eski rekorlar, birimler, teknoloji ve tartışmalı açıklamalar bulunuyor. Burada temel fizik korunmuş, bazı ifadeler modern anlayışa göre düzeltilmiş, tartışmalı ayrıntılar ve kaynaklar arasında farklı verilen rakamlar çıkarılmıştır (SKILL.md kuralı: rakam tartışmalıysa rakam verilmez). Tehlikeli gösteriler yalnızca animasyon olarak düşünülmelidir.
+
+## Videolardan öğrenilenler (Aralık 2026 güncellemesi)
+
+F01, F02 ve F04 yapıldıktan sonra listeye işlenen kararlar. Aşağıdaki Türkçe metinler **hikâye taslağıdır**; video İngilizce yazılır ve seslendirilir.
+
+- **Dil:** videolar İngilizce, bütün dünya için. İngilizce sade: herkesin bildiği kelimeler, yerel deyim yok ("man shinnorin" gibi ifadeler çıkarıldı).
+- **Mekân:** herkesin evi gibi hissedeceği, Hollywood filmlerinden tanıdık Amerikan yerleri (kafe, Main Street, veranda, okul otobüsü). Tabelalar jenerik ("MAIN ST", "OPEN", "COFFEE"), marka yok.
+- **Birimler:** sesle mil, mph, feet söylenir; ekrandaki yazı metrik karşılığı parantezle verir: "18 mi/s (30 km/s)".
+- **Uzunluk:** İngilizce hız 3,6–3,7 kelime/sn. 40 sn'lik video yaklaşık 150 İngilizce kelime; Türkçe taslaktaki 100 kelime İngilizceye çevrilince bu boya gelir. Tablo E'ye İngilizce sütunu eklendi.
+- **Sesler:** anlatıcı + itiraz eden karakter iki ayrı ses olabilir. Yan karakterin sempatik bir aksanı olur (Güneyli komşu, Brooklynli adam), repliği kısa ve düz İngilizce kalır.
+- **İtiraz eden kişi:** en iyi çalışan, hikâyenin kahramanının kendisi ya da komşusu; kısa, esprili tek cümle ("Am I wasting my gym membership?").
+- **Durgun an:** açıklamaya geçmeden hemen önce izleyici kaçmaya başlar. O ana ekranda büyük bir soru konur ("WHY?") ve bir efekt.
+- **Efektler:** komik efektler belirgin duyulmalı (zorlanma, düdük, buzzer, alkış). Aynı ana iki efekt konmaz.
+- **Işık:** her videoda iki ışık ruhu: sahne ışığı ve açıklama için kararan oda.
+- **Son:** video bir karakterle biter; son kelimeden hemen sonra.
+- **Sabitlenmiş yorum:** izleyiciyi denemeye çağıran tek cümle ("Try it yourself 👇 ... Can you stand up?"). Evde denenebilen hikâyelerde bunu metni yazarken planlayın (F04, F11, F13 gibi).
 
 ## A. Seslendirilebilir senaryolar
 
@@ -28,6 +44,9 @@
 
 **2026 dokunuşu:** Bisiklet ve tebeşir işaretinin yerine elektrikli scooter, çıkartma ve telefonla ağır çekim; yürüyen merdiven yerine havalimanı yürüyen bandı.
 
+
+**Yapıldı (F01, İngilizce):** Valuable Minds'ın ilk videosu. Proje dosyaları başka bir sohbette kaldı; bulunursa `stories/duran-tekerlek/` altına eklenecek.
+
 ### F02 — Uyurken daha hızlısın
 **Kaynak:** Bölüm 1, s. 21–22, *When We Move Round the Sun Faster*, Şekil 6. | **Tür:** Canlandırma
 
@@ -36,6 +55,13 @@
 **Görsel:** Akıllı saatte "0 adım" → uyuyan adam → Dünya → yörünge okları. Metroda iki yürüyüş yönü; gece ve gündüz hız okları. Not: karşılaştırma Güneş'e göre, yönler idealize; Dünya'nın eksen eğikliği farkı değiştirir.
 
 **2026 dokunuşu:** Kitaptaki "posta yoluyla tatil" dolandırıcılığı yerine adım sayan akıllı saat; otobüs yerine metro.
+
+
+**Yapıldı (F02, İngilizce, 48,5 sn):** Gece Daha Hızlı. Listeden farkları: akıllı saat yerine öğle koşusu ve kronometre; arkadaş yerine verandada sallanan sandalyede Güneyli komşu Earl ("Bless your heart, son", ses: Bubba Marshal); metro yerine sarı okul otobüsü benzetmesi (videonun tek sert kesmesi). Sahneler: Main Street öğlen (saat kulesi, "MAIN ST", "PINE FALLS" su kulesi), gece yatak odası, uzayda Dünya ve Güneş, "18 mi/s (30 km/s)" yörünge oku, ekvator ve 23,4° eksen eğikliği, final yatakta gülümseyen adam. Anlatıcı: Jarnathan. İlk İngilizce taslak (birimler henüz km'li ve komşunun ilk repliğiyle; son hâlde ses mil söyler, ekranda km yazar):
+
+> This guy is sound asleep, and right now he's moving faster than he did on his lunchtime run. You see, at noon he jogs past his neighbor's porch. At midnight, he's in bed, snoring. The neighbor laughs: "Ha! Son, a sleeping man doesn't go anywhere!" But pull the camera back. Past the roof, past the clouds, out into space. Both of them are riding the Earth, and the Earth races around the Sun at about thirty kilometers every second. It also spins. At midnight, that spin carries you the same way the Earth is flying, so the two speeds add up. At noon, it carries you backward and takes a little away. It's like walking inside a moving bus: head for the front and you go a bit faster than the bus, head for the back and a bit slower. Near the equator, the gap is over three thousand kilometers an hour. So to go faster around the Sun, you don't even have to get out of bed.
+
+Seslendirilen son metin, F02 proje zip'iyle birlikte repoya eklenince buraya yazılacak.
 
 ### F03 — Tek bir ekran karesinde 2.500 kilometre
 **Kaynak:** Bölüm 1, s. 17–20, *The Thousandth of a Second / The Slow-Motion Camera*. | **Tür:** Canlandırma
@@ -54,6 +80,13 @@
 **Görsel:** Kayıt düğmesi → sandalye → boş eller → zorlanan yüz. Ağırlık merkezi çizgisi, masadan taşan telefon analojisi, başarılı kalkış. Klasik oturuş şartlarını göster.
 
 **2026 dokunuşu:** Kitaptaki "deneyin" yerine arkadaşlar arası çekilen meydan okuma videosu; kutu analojisi yerine masanın kenarından düşen telefon.
+
+
+**Yapıldı (F04, İngilizce, 40,4 sn, 150 kelime):** `stories/sandalye-meydan-okumasi/`. Listeden farkları: gece Amerikan kafesi (dama zemin, çini lambri, "OPEN" neonu, pencerede "MAIN ST"); itiraz eden adamın kendisi, Brooklyn aksanıyla; açıklamada kararan oda, ağırlık noktası ve ayak bölgesi, ✓/✗ rozetleri; durgun ana "WHY?" yazısı; benzetme bar tezgâhında telefonla. Sesler: Brian (anlatıcı), Pauly - Brooklyn Wise Guy (adam). Modern araştırmaya göre öne eğilmenin ürettiği ivme de anlatıldı (kaynaklar SCRIPT.md'de). Seslendirilen metin:
+
+> This man isn't tied to his chair, but he can't stand up. You see, his friends film him on a phone and set one challenge: no leaning forward, no pulling your feet back, no using your hands. He winks at the camera. "Am I wasting my gym membership?" Then he squeezes his legs, his face turns red, and nothing happens. He tries again. Still stuck. Here's why. To stand, your weight has to end up over your feet. While you sit, it's behind them. Normally you lean forward without thinking, and that swing carries your weight into place. It's like a phone sliding off a table: it stays put while its weight is over the table, and falls once the weight passes the edge. The man finally leans forward a little, and up he goes. Weak muscles never nailed him to that chair. His weight was in the wrong place.
+
+Sabitlenmiş yorum: "Try it yourself 👇 Sit back in a chair, cross your arms, keep your feet where they are and don't lean forward. Can you stand up? Tell me how it went!"
 
 ### F05 — Asansörde kilo vermek
 **Kaynak:** Bölüm 2, s. 38–41, *How to Weigh Yourself / How Much Does a Falling Body Weigh?* | **Tür:** Canlandırma
@@ -383,13 +416,13 @@ Bu bölüm önceki sürümle aynı bırakıldı (kanca, kaynak ve hikâye çekir
 
 - Olgular ve kaynaklar: Her senaryonun sayfa numarası var. Kitap dışından eklenen bilgiler senaryonun "2026 dokunuşu" satırında işaretli (F03 ekran hesabı, F07 girdap halkası, F14 güneşe göre eğilme, F22 araç içi su şişesi uyarısı). Tarihî olaylar için bağımsız kaynak kontrolü, modern bilim açısından tartışmalı başlıklar için güncelleme yapılmalı. Buzun kayganlığı için örneğin [West Texas A&M açıklaması](https://www.wtamu.edu/~cbaird/sq/mobile/2013/12/10/why-is-ice-slippery/) ve [Science News, 2024](https://www.sciencenews.org/article/ice-slippery-molecules-water) kullanılabilir.
 - Marka yok: telefon, scooter, fritöz, VR gözlük, drone, LED şerit, kulaklık markasız çizilir; ekranlarda uygulama adı veya logo görünmez.
-- Tek anlatıcı; replikler aynı sesle. Giriş/selam/uzun CTA yok. İlk karede eylem. Açılış planları kelimelere bağlanacak.
+- Anlatıcı + gerekirse itiraz eden karakter için ikinci ses (aksanlı, kısa replik). Giriş/selam/uzun CTA yok. İlk karede eylem. Açılış planları kelimelere bağlanacak.
 - Kamera sürekli süzülür; 0–2 sert kesme; beyaz başlar, mürdüm çizgi, sıcak ana ışık ile soğuk dolgu, gerçek gölgeler. Her sahnede görünen veya açıkça ima edilen ışık kaynağı (modern sahnelerde: telefon ekranı, LED şerit, sahne ışığı, buzdolabı içi lambası iyi adaylar). Altyazı 1–2 kelime.
-- Ses hazır olunca gerçek kelime zamanlarını çıkar, `W('kelime', n)` ile görüntüye bağla. Render etmeden önce statik kareleri, sonra videonun tamamını incele. Bu dosya metin ve görsel taslak teslimidir; GitHub'a yazma, seslendirme veya render yapılmamıştır.
+- Ses hazır olunca gerçek kelime zamanlarını çıkar, `W('kelime', n)` ile görüntüye bağla. Render etmeden önce statik kareleri, sonra videonun tamamını incele. Yapılan videoların durumu her senaryonun altındaki **Yapıldı** satırında ve `../YAYINLAR.md` dosyasında.
 
 ## E. Kelime sayısı ve tahmini süre
 
-| ID | Kelime | 2,9 kel/sn | 2,4 kel/sn | Durum |
+| ID | Kelime (TR taslak) | 2,9 kel/sn | 2,4 kel/sn | Durum |
 |---|---|---|---|---|
 | F01 | 103 | 36 sn | 43 sn | Uygun |
 | F02 | 102 | 35 sn | 42 sn | Uygun |
@@ -422,4 +455,6 @@ Bu bölüm önceki sürümle aynı bırakıldı (kanca, kaynak ve hikâye çekir
 | F29 | 89 | 31 sn | 37 sn | Uygun |
 | F30 | 109 | 38 sn | 45 sn | Uygun |
 
-Süreler yalnızca tahmindir; gerçek süre ses kaydı ve boşluk kısaltmadan sonra `kelime_saat.py` ile ölçülür.
+İngilizce video için hedef 140–160 kelime (3,6–3,7 kelime/sn ile 38–44 sn). Yapılanlar: F01 yayında, F02 48,5 sn, F04 150 kelime / 40,4 sn.
+
+Süreler yalnızca tahmindir; gerçek süre ses kaydı ve boşluk kısaltmadan sonra `kelime_saat.py` ile ölçülür (Whisper yoksa `hizala.py`).

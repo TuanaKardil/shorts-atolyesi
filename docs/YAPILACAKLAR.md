@@ -28,7 +28,6 @@ Kit'in çizgi stilini kopyalamadan, daha iyisi. Fikirler:
 
 - Video son kelimeden 0,1–0,5 sn sonra bitsin (şu an +1,0 sn).
 - Kontrast 23,5 → 22 altına; parlak alan %9,7 → %8 altına (F04 ölçümü).
-- Altyazı fontu: Lilita One mı Anton mı, Abdullah seçecek (varsayılan Lilita One).
 
 ## Arşiv
 

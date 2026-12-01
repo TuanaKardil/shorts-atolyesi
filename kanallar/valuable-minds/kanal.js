@@ -8,13 +8,13 @@ export const FONTS = [
 ];
 
 // Herkes beyaz kullanıyor; biz sarı. Kelime kelime çıkar (motorun varsayılanı).
-// Font seçenekleri: '"Lilita One"' (yuvarlak, çizgi film) ya da '"Anton"' (dar, sert; upper: true ile).
+// Font: Lilita One (Abdullah seçti, 1 Aralık 2026). Alternatif: '"Anton"' (dar, sert; upper: true ile).
 export const CAPTION = {
   font: '"Lilita One", "Segoe UI Black", sans-serif',
   weight: 400,
   size: 96,
-  color: '#ffe14d',      // üst: sıcak sarı
-  color2: '#ffb31f',     // alt: turuncuya kayan sarı (hafif degrade)
+  color: '#fff7a8',      // üst: açık, limonata sarısı
+  color2: '#ffe45c',     // alt: parlak sarı (hafif degrade, turuncuya kaçmaz)
   stroke: '#2a1a2c',     // karakterlerin mürdüm çizgisiyle aynı renk
   strokeK: .24,
   y: .70,
