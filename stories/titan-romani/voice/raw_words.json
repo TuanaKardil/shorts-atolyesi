@@ -1,0 +1,455 @@
+{
+ "words": [
+  {
+   "word": "Fourteen",
+   "start": 0.12,
+   "end": 0.671
+  },
+  {
+   "word": "years",
+   "start": 0.671,
+   "end": 0.947
+  },
+  {
+   "word": "before",
+   "start": 0.947,
+   "end": 1.498
+  },
+  {
+   "word": "Titanic",
+   "start": 1.498,
+   "end": 2.324
+  },
+  {
+   "word": "sank,",
+   "start": 2.324,
+   "end": 2.6
+  },
+  {
+   "word": "a",
+   "start": 3.06,
+   "end": 3.269
+  },
+  {
+   "word": "novel",
+   "start": 3.269,
+   "end": 3.688
+  },
+  {
+   "word": "described",
+   "start": 3.688,
+   "end": 4.316
+  },
+  {
+   "word": "a",
+   "start": 4.316,
+   "end": 4.526
+  },
+  {
+   "word": "giant",
+   "start": 4.526,
+   "end": 4.735
+  },
+  {
+   "word": "passenger",
+   "start": 4.735,
+   "end": 5.364
+  },
+  {
+   "word": "ship",
+   "start": 5.364,
+   "end": 5.573
+  },
+  {
+   "word": "called",
+   "start": 5.573,
+   "end": 5.992
+  },
+  {
+   "word": "the",
+   "start": 5.992,
+   "end": 6.201
+  },
+  {
+   "word": "Titan.",
+   "start": 6.201,
+   "end": 6.62
+  },
+  {
+   "word": "Morgan",
+   "start": 7.37,
+   "end": 7.873
+  },
+  {
+   "word": "Robertson",
+   "start": 7.873,
+   "end": 8.628
+  },
+  {
+   "word": "published",
+   "start": 8.628,
+   "end": 9.382
+  },
+  {
+   "word": "his",
+   "start": 9.382,
+   "end": 9.634
+  },
+  {
+   "word": "story",
+   "start": 9.634,
+   "end": 10.137
+  },
+  {
+   "word": "in",
+   "start": 10.137,
+   "end": 10.388
+  },
+  {
+   "word": "1898.",
+   "start": 10.388,
+   "end": 10.64
+  },
+  {
+   "word": "You",
+   "start": 11.22,
+   "end": 11.425
+  },
+  {
+   "word": "see,",
+   "start": 11.425,
+   "end": 11.63
+  },
+  {
+   "word": "his",
+   "start": 12.16,
+   "end": 12.402
+  },
+  {
+   "word": "fictional",
+   "start": 12.402,
+   "end": 13.129
+  },
+  {
+   "word": "vessel",
+   "start": 13.129,
+   "end": 13.614
+  },
+  {
+   "word": "struck",
+   "start": 13.614,
+   "end": 13.856
+  },
+  {
+   "word": "an",
+   "start": 13.856,
+   "end": 14.099
+  },
+  {
+   "word": "iceberg",
+   "start": 14.099,
+   "end": 14.826
+  },
+  {
+   "word": "in",
+   "start": 14.826,
+   "end": 15.068
+  },
+  {
+   "word": "the",
+   "start": 15.068,
+   "end": 15.311
+  },
+  {
+   "word": "North",
+   "start": 15.311,
+   "end": 15.553
+  },
+  {
+   "word": "Atlantic,",
+   "start": 15.553,
+   "end": 16.28
+  },
+  {
+   "word": "and",
+   "start": 16.59,
+   "end": 16.826
+  },
+  {
+   "word": "the",
+   "start": 16.826,
+   "end": 17.062
+  },
+  {
+   "word": "disaster",
+   "start": 17.062,
+   "end": 17.77
+  },
+  {
+   "word": "shared",
+   "start": 17.77,
+   "end": 18.242
+  },
+  {
+   "word": "several",
+   "start": 18.242,
+   "end": 18.951
+  },
+  {
+   "word": "recognizable",
+   "start": 18.951,
+   "end": 19.895
+  },
+  {
+   "word": "features",
+   "start": 19.895,
+   "end": 20.603
+  },
+  {
+   "word": "with",
+   "start": 20.603,
+   "end": 20.839
+  },
+  {
+   "word": "the",
+   "start": 20.839,
+   "end": 21.075
+  },
+  {
+   "word": "real",
+   "start": 21.075,
+   "end": 21.311
+  },
+  {
+   "word": "Titanic",
+   "start": 21.311,
+   "end": 22.02
+  },
+  {
+   "word": "tragedy",
+   "start": 22.02,
+   "end": 22.728
+  },
+  {
+   "word": "of",
+   "start": 22.728,
+   "end": 22.964
+  },
+  {
+   "word": "1912.",
+   "start": 22.964,
+   "end": 23.2
+  },
+  {
+   "word": "But",
+   "start": 23.93,
+   "end": 24.139
+  },
+  {
+   "word": "the",
+   "start": 24.139,
+   "end": 24.348
+  },
+  {
+   "word": "stories",
+   "start": 24.348,
+   "end": 24.767
+  },
+  {
+   "word": "also",
+   "start": 24.767,
+   "end": 25.185
+  },
+  {
+   "word": "differ",
+   "start": 25.185,
+   "end": 25.604
+  },
+  {
+   "word": "in",
+   "start": 25.604,
+   "end": 25.813
+  },
+  {
+   "word": "important",
+   "start": 25.813,
+   "end": 26.441
+  },
+  {
+   "word": "ways,",
+   "start": 26.441,
+   "end": 26.65
+  },
+  {
+   "word": "and",
+   "start": 27.18,
+   "end": 27.384
+  },
+  {
+   "word": "versions",
+   "start": 27.384,
+   "end": 27.793
+  },
+  {
+   "word": "of",
+   "start": 27.793,
+   "end": 27.997
+  },
+  {
+   "word": "the",
+   "start": 27.997,
+   "end": 28.201
+  },
+  {
+   "word": "novel",
+   "start": 28.201,
+   "end": 28.609
+  },
+  {
+   "word": "changed",
+   "start": 28.609,
+   "end": 29.017
+  },
+  {
+   "word": "over",
+   "start": 29.017,
+   "end": 29.426
+  },
+  {
+   "word": "time.",
+   "start": 29.426,
+   "end": 29.63
+  },
+  {
+   "word": "Robertson",
+   "start": 30.48,
+   "end": 31.206
+  },
+  {
+   "word": "knew",
+   "start": 31.206,
+   "end": 31.448
+  },
+  {
+   "word": "about",
+   "start": 31.448,
+   "end": 31.932
+  },
+  {
+   "word": "ships",
+   "start": 31.932,
+   "end": 32.174
+  },
+  {
+   "word": "and",
+   "start": 32.174,
+   "end": 32.416
+  },
+  {
+   "word": "imagined",
+   "start": 32.416,
+   "end": 33.384
+  },
+  {
+   "word": "risks",
+   "start": 33.384,
+   "end": 33.626
+  },
+  {
+   "word": "facing",
+   "start": 33.626,
+   "end": 34.11
+  },
+  {
+   "word": "large",
+   "start": 34.11,
+   "end": 34.352
+  },
+  {
+   "word": "ocean",
+   "start": 34.352,
+   "end": 34.836
+  },
+  {
+   "word": "liners.",
+   "start": 34.836,
+   "end": 35.32
+  },
+  {
+   "word": "The",
+   "start": 35.91,
+   "end": 36.146
+  },
+  {
+   "word": "resemblance",
+   "start": 36.146,
+   "end": 36.855
+  },
+  {
+   "word": "is",
+   "start": 36.855,
+   "end": 37.091
+  },
+  {
+   "word": "remarkable.",
+   "start": 37.091,
+   "end": 37.8
+  },
+  {
+   "word": "It",
+   "start": 38.32,
+   "end": 38.512
+  },
+  {
+   "word": "is",
+   "start": 38.512,
+   "end": 38.705
+  },
+  {
+   "word": "not",
+   "start": 38.705,
+   "end": 38.897
+  },
+  {
+   "word": "proof",
+   "start": 38.897,
+   "end": 39.089
+  },
+  {
+   "word": "that",
+   "start": 39.089,
+   "end": 39.282
+  },
+  {
+   "word": "a",
+   "start": 39.282,
+   "end": 39.474
+  },
+  {
+   "word": "writer",
+   "start": 39.474,
+   "end": 39.858
+  },
+  {
+   "word": "could",
+   "start": 39.858,
+   "end": 40.051
+  },
+  {
+   "word": "see",
+   "start": 40.051,
+   "end": 40.243
+  },
+  {
+   "word": "the",
+   "start": 40.243,
+   "end": 40.435
+  },
+  {
+   "word": "future.",
+   "start": 40.435,
+   "end": 40.82
+  }
+ ],
+ "duration": 41.195
+}

@@ -306,6 +306,23 @@ for c in cues['cues']:
         v = sum(np.sin(2 * np.pi * np.cumsum(f0 * k) / SR) / k for k in range(1, 9))
         v = band(v, 500, 3200) * (.6 + .4 * np.sin(2 * np.pi * 17 * tt)) * env_ad(nb, .04, .5)
         put(sfx, t0, v, .22)
+    elif ty == 'bell':                           # a ship's bell rung three times: bright partials, long ring
+        for i in range(3):
+            nb = int(1.4 * SR); tt = np.arange(nb) / SR
+            x = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / dd) for f, a, dd in ((880, 1, .9), (2310, .5, .4), (3520, .3, .25), (1320, .4, .6))) / 2
+            put(sfx, t0 + i * .32, x, .35)
+    elif ty == 'horn':                           # a steamship's horn: a deep, slightly beating chord
+        nb = int(1.6 * SR); tt = np.arange(nb) / SR
+        x = sum(np.sign(np.sin(2 * np.pi * f * tt)) * .3 + np.sin(2 * np.pi * f * tt) for f in (110, 138.6, 111.2))
+        x = band(x, 80, 1200) * np.minimum(1, tt / .12) * np.minimum(1, (1.6 - tt) / .3); put(sfx, t0, x, .16)
+    elif ty == 'iceberg':                        # a hull meeting ice: a deep crunch, then a long grinding scrape
+        nb = int(1.8 * SR); tt = np.arange(nb) / SR
+        x = np.sin(2 * np.pi * (55 + 40 * np.exp(-tt * 9)) * tt) * env_ad(nb, .002, .3)
+        x += band(noise(1.8), 150, 2500)[:nb] * (.6 + .4 * (np.sin(2 * np.pi * 23 * tt) > 0)) * np.minimum(1, tt / .05) * np.exp(-tt / .9) * .7
+        put(sfx, t0, x, .6)
+    elif ty == 'paper':                          # a page turned
+        nb = int(.35 * SR); tt = np.arange(nb) / SR
+        put(sfx, t0, band(noise(.35), 1500, 8000)[:nb] * np.sin(np.pi * tt / .35) ** 3 * (.6 + .4 * np.sin(2 * np.pi * 40 * tt)), .35)
     elif ty == 'lamps':
         x = band(noise(d), 80, 600) * .25
         for _ in range(int(d * 3)):
@@ -314,7 +331,7 @@ for c in cues['cues']:
 
 # ------------------------------------------------------------------ ambience: a continuous bed per place
 # {type: 'amb', name, t, dur, gain}. Its own bus: ~17 dB under the voice ({type: 'amblevel', db}), dipped 30 % while the
-# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute.
+# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute, sea, duskSea, study, harbor.
 amb = np.zeros(N)
 def bed(name, d):
     n = int(d * SR); tt = np.arange(n) / SR; ph = rng.uniform(0, 6.28, 4)
@@ -363,6 +380,37 @@ def bed(name, d):
         y = x.copy()
         for dl, g in ((.13, .4), (.29, .22), (.47, .12)): s0 = int(dl * SR); y[s0:] += x[:-s0] * g
         return y * .5
+    if name in ('sea', 'duskSea'):              # open sea: slow swells breaking, wind over the water, the ship's engines deep below
+        x = np.zeros(n)
+        for k in range(int(d / 2.2) + 2):        # a wave every ~2.2 s: rising hiss that breaks and washes out
+            m = int(2.6 * SR); u = np.arange(m) / SR; j = int((k * 2.2 + rng.uniform(-.4, .4)) * SR)
+            w = band(noise(2.6), 200, 3000)[:m] * np.sin(np.pi * np.clip(u / 2.6, 0, 1)) ** 2 * (u / 2.6) ** .5
+            if j < n: x[max(0, j):j + m] += w[max(0, -j):max(0, min(m, n - j))]
+        x += band(noise(d), 300, 1100)[:n] * (.5 + .3 * np.sin(2 * np.pi * .13 * tt + ph[0])) * .35
+        x += np.sin(2 * np.pi * 42 * tt) * .12 * (1 + .2 * np.sin(2 * np.pi * 1.5 * tt)) + band(noise(d), 30, 90)[:n] * .3
+        return x
+    if name == 'study':                          # a quiet room at night: a clock ticking, the lamp's soft hiss, rain on the window
+        x = band(noise(d), 2500, 7000)[:n] * .025 + band(noise(d), 600, 3000)[:n] * .05
+        for k in range(int(d) + 1):              # tick ... tock
+            for hlf, f in ((0, 2600), (.5, 2000)):
+                m = int(.03 * SR); u = np.arange(m) / SR; j = int((k + hlf + .1) * SR)
+                x[j:j + m] += (np.sin(2 * np.pi * f * u) * np.exp(-u / .006) * .6)[:max(0, min(m, n - j))]
+        for k in range(int(d * 14)):             # raindrops on the glass
+            j = int(rng.uniform(0, d) * SR); m = int(.01 * SR)
+            x[j:j + m] += (band(noise(.01), 2000, 6000)[:m] * np.exp(-np.arange(m) / (.002 * SR)) * rng.uniform(.1, .35))[:max(0, min(m, n - j))]
+        return x
+    if name == 'harbor':                         # a sunny harbor: water lapping on the pier, gulls, rigging creaking, a far bell
+        x = band(noise(d), 200, 1500)[:n] * (.5 + .5 * np.sin(2 * np.pi * .5 * tt) ** 2) * .4
+        for k in range(int(d * .9)):             # gull cries: falling squeals in twos
+            t1 = rng.uniform(0, max(.1, d - 1))
+            for q in range(2):
+                m = int(.28 * SR); u = np.arange(m) / SR; f = 1700 - 700 * u / .28
+                cry = sum(np.sin(2 * np.pi * np.cumsum(f * h) / SR) / h for h in (1, 2, 3)) * np.sin(np.pi * u / .28) ** 1.5 * .14
+                j = int((t1 + q * .33) * SR); x[j:j + m] += cry[:max(0, min(m, n - j))]
+        for k in range(int(d * .5)):             # a rope creak
+            m = int(.4 * SR); u = np.arange(m) / SR; j = int(rng.uniform(0, max(.1, d - .5)) * SR)
+            x[j:j + m] += (band(noise(.4), 300, 1200)[:m] * (np.sin(2 * np.pi * 30 * u) > .3) * np.sin(np.pi * u / .4) * .3)[:max(0, min(m, n - j))]
+        return x
     return np.zeros(n)
 for c in cues['cues']:
     if c['type'] != 'amb': continue

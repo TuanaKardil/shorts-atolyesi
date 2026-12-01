@@ -1,0 +1,160 @@
+{
+ "DUR": 28.066666666666666,
+ "cues": [
+  {
+   "t": 0.82,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.88,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.69,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.84,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.6
+  },
+  {
+   "t": 20.21,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.6
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -8
+  },
+  {
+   "t": 0,
+   "type": "amb",
+   "name": "sea",
+   "dur": 2.19
+  },
+  {
+   "t": 1.99,
+   "type": "amb",
+   "name": "study",
+   "dur": 1.0500000000000003,
+   "gain": 0.7
+  },
+  {
+   "t": 2.84,
+   "type": "amb",
+   "name": "duskSea",
+   "dur": 2.24
+  },
+  {
+   "t": 4.88,
+   "type": "amb",
+   "name": "study",
+   "dur": 2.839999999999999,
+   "gain": 0.7
+  },
+  {
+   "t": 7.52,
+   "type": "amb",
+   "name": "duskSea",
+   "dur": 3.6599999999999993
+  },
+  {
+   "t": 10.98,
+   "type": "amb",
+   "name": "sea",
+   "dur": 5.130000000000003
+  },
+  {
+   "t": 15.91,
+   "type": "amb",
+   "name": "study",
+   "dur": 4.65,
+   "gain": 0.7
+  },
+  {
+   "t": 20.36,
+   "type": "amb",
+   "name": "harbor",
+   "dur": 4.010000000000002
+  },
+  {
+   "t": 24.17,
+   "type": "amb",
+   "name": "sea",
+   "dur": 1.8200000000000038
+  },
+  {
+   "t": 25.79,
+   "type": "amb",
+   "name": "study",
+   "dur": 2.2766666666666673,
+   "gain": 0.7
+  },
+  {
+   "t": 0.05,
+   "type": "bell",
+   "gain": 0.8
+  },
+  {
+   "t": 24.32,
+   "type": "bell",
+   "gain": 0.7
+  },
+  {
+   "t": 2.19,
+   "type": "pen",
+   "dur": 0.8
+  },
+  {
+   "t": 4.03,
+   "type": "horn",
+   "gain": 0.7
+  },
+  {
+   "t": 5.71,
+   "type": "stamp"
+  },
+  {
+   "t": 8.99,
+   "type": "iceberg"
+  },
+  {
+   "t": 11.52,
+   "type": "pop"
+  },
+  {
+   "t": 11.77,
+   "type": "pop"
+  },
+  {
+   "t": 12.18,
+   "type": "pop"
+  },
+  {
+   "t": 12.85,
+   "type": "pop"
+  },
+  {
+   "t": 19.26,
+   "type": "paper"
+  },
+  {
+   "t": 18.72,
+   "type": "pen",
+   "dur": 0.7
+  },
+  {
+   "t": 22.63,
+   "type": "horn"
+  },
+  {
+   "t": 26.83,
+   "type": "thud",
+   "gain": 0.6
+  }
+ ]
+}
