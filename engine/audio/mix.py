@@ -284,11 +284,91 @@ for c in cues['cues']:
             j = int(rng.uniform(0, d * .8) * SR); nb = int(.03 * SR)
             x[j:j + nb] += band(noise(.03), 800, 6000)[:max(0, min(nb, len(x) - j))] * np.exp(-np.arange(min(nb, len(x) - j)) / (.006 * SR))
         put(sfx, t0, x, .4)
+    elif ty == 'heli':                           # a helicopter: rotor chop (blade passes ~17/s) over a turbine whine; fades in and out
+        nb = int(d * SR); tt = np.arange(nb) / SR; x = np.zeros(nb); per = int(SR / 17)
+        thump = band(noise(.05), 50, 400)[:int(.05 * SR)] * env_ad(int(.05 * SR), .002, .012)
+        for j in range(0, nb - len(thump), per): x[j:j + len(thump)] += thump * (1 + .25 * rng.standard_normal())
+        x += np.sin(2 * np.pi * 1850 * tt + 3 * np.sin(2 * np.pi * .4 * tt)) * .025 + band(noise(d), 300, 2500)[:nb] * .12
+        put(sfx, t0, x * np.minimum(1, np.minimum(tt / (d * .35), (d - tt) / (d * .3))), .5)
+    elif ty == 'snowsteps':                      # boots crunching through snow, about two steps a second
+        for i in range(int(d * 2.1)):
+            nb = int(.16 * SR); tt = np.arange(nb) / SR
+            g = band(noise(.16), 1200, 7000)[:nb] * (rng.random(nb) < .25) * np.sin(np.pi * tt / .16) ** .7
+            put(sfx, t0 + i / 2.1 + rng.uniform(-.03, .03), g + band(noise(.16), 150, 700)[:nb] * env_ad(nb, .005, .04) * .4, .5)
+    elif ty == 'icepick':                        # a pick chipping ice: a bright, inharmonic clink and a spray of ice
+        for i in range(max(1, int(d / .7))):
+            nb = int(.35 * SR); tt = np.arange(nb) / SR
+            x = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt / dd) for f, dd in ((2150, .09), (3340, .06), (5230, .04))) / 3
+            x += band(noise(.35), 2500, 9000)[:nb] * env_ad(nb, .001, .05) * .6
+            put(sfx, t0 + i * .7, x, .45)
+    elif ty == 'goat':                           # a goat bleating: a nasal, shaking "meh-eh-eh"
+        nb = int(.7 * SR); tt = np.arange(nb) / SR; f0 = 430 * (1 - .12 * tt)
+        v = sum(np.sin(2 * np.pi * np.cumsum(f0 * k) / SR) / k for k in range(1, 9))
+        v = band(v, 500, 3200) * (.6 + .4 * np.sin(2 * np.pi * 17 * tt)) * env_ad(nb, .04, .5)
+        put(sfx, t0, v, .22)
     elif ty == 'lamps':
         x = band(noise(d), 80, 600) * .25
         for _ in range(int(d * 3)):
             j = int(rng.uniform(0, d - .05) * SR); x[j:j + 200] += rng.standard_normal(200) * .6 * np.exp(-np.arange(200) / 40)
         put(sfx, t0, x * np.minimum(1, np.arange(len(x)) / SR / .5), .06)
+
+# ------------------------------------------------------------------ ambience: a continuous bed per place
+# {type: 'amb', name, t, dur, gain}. Its own bus: ~17 dB under the voice ({type: 'amblevel', db}), dipped 30 % while the
+# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute.
+amb = np.zeros(N)
+def bed(name, d):
+    n = int(d * SR); tt = np.arange(n) / SR; ph = rng.uniform(0, 6.28, 4)
+    if name in ('alpine', 'blizzard'):           # high-mountain wind: a body, a whistling howl that rises with the gusts, snow hiss
+        fast = 1.0 if name == 'alpine' else 2.6
+        gust = np.clip(.5 + .3 * np.sin(2 * np.pi * .11 * fast * tt + ph[0]) + .2 * np.sin(2 * np.pi * .29 * fast * tt + ph[1]), .1, 1)
+        x = band(noise(d), 150, 1300)[:n] * gust * .5
+        x += band(noise(d), 620, 760)[:n] * gust ** 2 * 1.6
+        x += band(noise(d), 3000, 8000)[:n] * gust * .08 + band(noise(d), 30, 120)[:n] * .5
+        if name == 'blizzard':                   # the glacier groaning and cracking under the time-lapse
+            for k in range(int(d * .9)):
+                j = int(rng.uniform(0, max(.01, d - 1)) * SR); m = int(.9 * SR); u = np.arange(m) / SR
+                gr = np.sin(2 * np.pi * np.cumsum(70 - 25 * u) / SR) * band(noise(.9), 40, 300)[:m] * env_ad(m, .08, .35)
+                x[j:j + m] += gr[:max(0, min(m, n - j))] * 2.2
+            x *= 1.5
+        return x
+    if name == 'lab':                            # a lab: mains hum, air handling, a soft monitor beep, the scanner's whir
+        x = sum(np.sin(2 * np.pi * 100 * k * tt) / k for k in range(1, 5)) * .12 + band(noise(d), 120, 1800)[:n] * .35
+        x += np.sin(2 * np.pi * (240 + 15 * np.sin(2 * np.pi * 2.5 * tt)) * tt) * .05
+        for k in range(int(d / 1.3)):
+            j = int((.4 + k * 1.3) * SR); m = int(.08 * SR); u = np.arange(m) / SR
+            x[j:j + m] += (np.sin(2 * np.pi * 1320 * u) * np.sin(np.pi * u / .08) * .35)[:max(0, min(m, n - j))]
+        return x
+    if name == 'valley':                         # a Copper Age camp: a crackling fire, birds, a light breeze
+        x = band(noise(d), 80, 400)[:n] * (.7 + .3 * np.sin(2 * np.pi * 1.7 * tt)) * .45 + band(noise(d), 250, 1000)[:n] * .12
+        for k in range(int(d * 22)):             # crackles
+            j = int(rng.uniform(0, d) * SR); m = int(.012 * SR)
+            x[j:j + m] += (rng.standard_normal(m) * np.exp(-np.arange(m) / (.002 * SR)) * rng.uniform(.3, 1.4))[:max(0, min(m, n - j))]
+        for k in range(int(d * 1.2)):            # birds: little rising chirps in twos and threes
+            t1 = rng.uniform(0, d - .5)
+            for q in range(rng.integers(2, 4)):
+                m = int(.09 * SR); u = np.arange(m) / SR; f = 3200 + 1600 * u / .09 + rng.uniform(-300, 300)
+                c = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * u / .09) ** 2 * .18
+                j = int((t1 + q * .13) * SR); x[j:j + m] += c[:max(0, min(m, n - j))]
+        return x
+    if name == 'flute':                          # a bone flute far off: a few breathy notes of an old pentatonic tune, with echo
+        notes = [587.3, 698.5, 784.0, 698.5, 587.3, 523.3, 587.3, 880.0, 784.0, 587.3]
+        x = np.zeros(n); tcur = .2; k = 0
+        while tcur < d - .6:
+            ln = [.9, .5, .7, 1.1][k % 4]; m = int(ln * SR); u = np.arange(m) / SR; f = notes[k % len(notes)]
+            ph2 = 2 * np.pi * np.cumsum(f * (1 + .006 * np.sin(2 * np.pi * 5 * u))) / SR
+            tone = (np.sin(ph2) + .18 * np.sin(2 * ph2)) * np.minimum(1, u / .08) * np.minimum(1, (ln - u) / .15)
+            tone += band(noise(ln), 1200, 5000)[:m] * .12 * np.minimum(1, u / .05)
+            j = int(tcur * SR); x[j:j + m] += tone[:max(0, min(m, n - j))]
+            tcur += ln + .05; k += 1
+        y = x.copy()
+        for dl, g in ((.13, .4), (.29, .22), (.47, .12)): s0 = int(dl * SR); y[s0:] += x[:-s0] * g
+        return y * .5
+    return np.zeros(n)
+for c in cues['cues']:
+    if c['type'] != 'amb': continue
+    d = c.get('dur', 2.0); x = bed(c['name'], d); x = x / max(1e-6, np.sqrt(np.mean(x ** 2))) * c.get('gain', 1.0)   # every bed at the same loudness, then its gain
+    tt = np.arange(len(x)) / SR; x *= np.clip(np.minimum(tt / .3, (d - tt) / .3), 0, 1)
+    put(amb, c['t'], x)
 
 # ------------------------------------------------------------------ mix: voice on top, music ducked under it
 voice = load(story / 'voice' / 'voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
@@ -300,10 +380,12 @@ vr = rms(voice)
 music *= (vr / rms(music)) * 10 ** (-17 / 20)        # music ~17 dB under the voice (before ducking)
 SFX_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'sfxlevel'), -16)   # a story can raise its effects
 sfx *= (vr / max(rms(sfx), 1e-6)) * 10 ** (SFX_DB / 20)  # default: effects ~11 dB under in LUFS terms
-mix = voice + music * duck + sfx
+AMB_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'amblevel'), -17)
+if np.any(amb): amb *= (vr / rms(amb)) * 10 ** (AMB_DB / 20) * (1 - .3 * np.clip(active, 0, 1))
+mix = voice + music * duck + sfx + amb
 fade = np.ones(N); fl = int(.3 * SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade
 out = story / 'audio'
-save(out / 'music.wav', music * duck); save(out / 'sfx.wav', sfx)
+save(out / 'music.wav', music * duck); save(out / 'sfx.wav', sfx); save(out / 'amb.wav', amb)
 save(out / 'premix.wav', mix / max(1e-6, np.abs(mix).max()) * .7)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'premix.wav'), '-af', 'loudnorm=I=-14:TP=-2.3:LRA=11,aresample=48000', str(out / 'mix.wav')], check=True)
 print('OK mix.wav', round(DUR, 2), 's')

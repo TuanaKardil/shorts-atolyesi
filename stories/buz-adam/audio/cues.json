@@ -18,122 +18,113 @@
    "type": "cut"
   },
   {
-   "t": 1.14,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 1.72,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 2.63,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 4.4,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 6.84,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 8.51,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 9.53,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 10.51,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 12.73,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 14.25,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 15.82,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 17.31,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
-   "t": 19.06,
-   "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
-  },
-  {
    "t": 20.63,
    "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
+   "dur": 0.35,
+   "gain": 0.7
   },
   {
    "t": 27.45,
    "type": "rise",
-   "dur": 0.3,
-   "gain": 0.8
+   "dur": 0.35,
+   "gain": 0.7
   },
   {
    "t": 0,
    "type": "sfxlevel",
-   "db": -6
+   "db": -8
   },
   {
    "t": 0,
-   "type": "wind",
-   "dur": 12.2
+   "type": "amb",
+   "name": "alpine",
+   "dur": 12.35
   },
   {
-   "t": 20.93,
-   "type": "wind",
-   "dur": 8.503333333333334
+   "t": 12.05,
+   "type": "amb",
+   "name": "lab",
+   "dur": 9.03,
+   "gain": 0.6
   },
   {
-   "t": 5.92,
-   "type": "shutters"
+   "t": 20.78,
+   "type": "amb",
+   "name": "valley",
+   "dur": 1.629999999999999,
+   "gain": 0.8
+  },
+  {
+   "t": 21.03,
+   "type": "amb",
+   "name": "flute",
+   "dur": 1.4299999999999997,
+   "gain": 0.6
+  },
+  {
+   "t": 22.11,
+   "type": "amb",
+   "name": "blizzard",
+   "dur": 3.639999999999997,
+   "gain": 1.5
+  },
+  {
+   "t": 25.45,
+   "type": "amb",
+   "name": "alpine",
+   "dur": 2.4499999999999957
+  },
+  {
+   "t": 27.6,
+   "type": "amb",
+   "name": "valley",
+   "dur": 1.8333333333333321,
+   "gain": 0.8
+  },
+  {
+   "t": 27.75,
+   "type": "amb",
+   "name": "flute",
+   "dur": 1.6833333333333336,
+   "gain": 0.6
+  },
+  {
+   "t": 0,
+   "type": "snowsteps",
+   "dur": 1.15
+  },
+  {
+   "t": 1.62,
+   "type": "heli",
+   "dur": 3.08
+  },
+  {
+   "t": 5.97,
+   "type": "shutter"
   },
   {
    "t": 9.01,
-   "type": "pen",
-   "dur": 1.6
+   "type": "icepick",
+   "dur": 1.0199999999999996
+  },
+  {
+   "t": 8.51,
+   "type": "heli",
+   "dur": 3.6899999999999986,
+   "gain": 0.8
   },
   {
    "t": 14.99,
    "type": "boom"
+  },
+  {
+   "t": 21.52,
+   "type": "goat"
+  },
+  {
+   "t": 28.09,
+   "type": "goat",
+   "gain": 0.7
   },
   {
    "t": 24.75,

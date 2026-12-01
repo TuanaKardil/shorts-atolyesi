@@ -296,15 +296,27 @@ export async function setup(ctx) {
   smokes.smoke = new Smoke(scene, { color: '#c8c0d0', maxPoints: 300, H: ctx.H });
   smokes.smoke.wisps.push({ n: 80, size: .4, alpha: .35, speed: .2, on: t => true, path: (u, t, i) => [200.8 + Math.sin(u * 4 + i) * .3 * u, .5 + u * 4, -2.6 + Math.cos(u * 3 + i) * .3 * u] });
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
+  // Sound (agreed with the owner): few transition swishes, a continuous ambience bed per place instead.
   // hicaz score sections: whoosh[0] = first move, whoosh[1] = the ice time-lapse (sparse), whoosh[2] = the ending.
-  // 'cut' (a low hit) marks the lab. Every other move is a short 'rise' swish.
   cue(W('found') - .12, 'whoosh'); cue(W('ice', 2) - .12, 'whoosh'); cue(W('What') - .12, 'whoosh');
-  cue(W('Scientific') - .05, 'cut');
-  for (const [w, n] of [['victim', 1], ['recent', 1], ['You', 1], ['Helmut', 1], ['emerging', 1], ['At', 1], ['realized', 1], ['old', 1], ['revealed', 1], ['five', 1], ['His', 1], ['material', 1], ['researchers', 1], ['Copper', 1], ['window', 1]]) cue(W(w, n) - .3, 'rise', { dur: .3, gain: .8 });
-  cue(0, 'sfxlevel', { db: -6 });
-  cue(0, 'wind', { dur: W('Scientific') }); cue(W('Copper'), 'wind', { dur: DUR - W('Copper') });
-  cue(W('spotted') - .02, 'shutters'); cue(W('At') + .2, 'pen', { dur: 1.6 });
+  cue(W('Scientific') - .05, 'cut'); cue(W('Copper') - .3, 'rise', { dur: .35, gain: .7 }); cue(W('window') - .3, 'rise', { dur: .35, gain: .7 });
+  cue(0, 'sfxlevel', { db: -8 });
+  // ambience beds (crossfaded 0.3 s): mountain wind, the lab, the Copper Age camp with a far bone flute, the blizzard time-lapse
+  const amb = (name, a, b, extra = {}) => cue(a, 'amb', { name, dur: b - a, ...extra });
+  amb('alpine', 0, W('Scientific') + .15);
+  amb('lab', W('Scientific') - .15, W('Copper') + .15, { gain: .6 });
+  amb('valley', W('Copper') - .15, W('ice', 2) + .15, { gain: .8 }); amb('flute', W('Copper') + .1, W('ice', 2) + .2, { gain: .6 });
+  amb('blizzard', W('ice', 2) - .15, W('What') + .15, { gain: 1.5 });
+  amb('alpine', W('What') - .15, W('window') + .15);
+  amb('valley', W('window') - .15, DUR, { gain: .8 }); amb('flute', W('window'), DUR, { gain: .6 });
+  // events
+  cue(0, 'snowsteps', { dur: W('found') });
+  cue(W('recent') - .4, 'heli', { dur: W('Helmut') - W('recent') + .4 });
+  cue(W('spotted') + .03, 'shutter');
+  cue(W('At') + .2, 'icepick', { dur: W('realized') - W('At') });
+  cue(W('At') - .3, 'heli', { dur: W('Scientific') - W('At') + .3, gain: .8 });
   cue(W('thousand') + .1, 'boom');
+  cue(W('Age') + .2, 'goat'); cue(W('prehistory') - .4, 'goat', { gain: .7 });
   cue(W('revealed', 2) - .1, 'shimmer'); cue(W('prehistory') - .2, 'shimmer');
 }
 
