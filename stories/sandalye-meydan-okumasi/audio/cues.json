@@ -1,0 +1,193 @@
+{
+ "DUR": 41.13333333333333,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": 2
+  },
+  {
+   "t": 2.8,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.23,
+   "type": "whoosh"
+  },
+  {
+   "t": 27.51,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.93,
+   "type": "rise",
+   "dur": 0.5
+  },
+  {
+   "t": 2.444,
+   "type": "strain",
+   "gain": 0.6
+  },
+  {
+   "t": 13.21,
+   "type": "strain",
+   "gain": 0.7
+  },
+  {
+   "t": 17.65,
+   "type": "strain",
+   "gain": 0.6
+  },
+  {
+   "t": 3.81,
+   "type": "rec",
+   "gain": 2
+  },
+  {
+   "t": 5.94,
+   "type": "pop"
+  },
+  {
+   "t": 6.97,
+   "type": "pop"
+  },
+  {
+   "t": 8.21,
+   "type": "pop"
+  },
+  {
+   "t": 9.724,
+   "type": "ding"
+  },
+  {
+   "t": 16.184,
+   "type": "laugh",
+   "dur": 0.8,
+   "gain": 3
+  },
+  {
+   "t": 1.972,
+   "type": "creak",
+   "dur": 0.9,
+   "gain": 0.6
+  },
+  {
+   "t": 2.694,
+   "type": "boing",
+   "f": 150
+  },
+  {
+   "t": 3.772,
+   "type": "shutter",
+   "gain": 3
+  },
+  {
+   "t": 6.1,
+   "type": "stamp"
+  },
+  {
+   "t": 7.13,
+   "type": "stamp"
+  },
+  {
+   "t": 8.37,
+   "type": "stamp"
+  },
+  {
+   "t": 14.355,
+   "type": "kettle",
+   "dur": 1.3299999999999983,
+   "gain": 3
+  },
+  {
+   "t": 15.598,
+   "type": "crickets",
+   "dur": 1,
+   "gain": 4
+  },
+  {
+   "t": 17.27,
+   "type": "trombone",
+   "dur": 1.3
+  },
+  {
+   "t": 18.18,
+   "type": "scratch"
+  },
+  {
+   "t": 27.81,
+   "type": "whistle",
+   "dur": 1.765999999999997,
+   "f0": 520,
+   "f1": 900
+  },
+  {
+   "t": 31.889,
+   "type": "whistle",
+   "dur": 1.1749999999999936,
+   "f0": 900,
+   "f1": 1500
+  },
+  {
+   "t": 34.021,
+   "type": "crack"
+  },
+  {
+   "t": 33.264,
+   "type": "gasp"
+  },
+  {
+   "t": 36.285,
+   "type": "fanfare",
+   "dur": 1,
+   "gain": 1.1
+  },
+  {
+   "t": 36.8,
+   "type": "boing",
+   "f": 240,
+   "gain": 0.7
+  },
+  {
+   "t": 40.026,
+   "type": "rimshot",
+   "dur": 1.2
+  },
+  {
+   "t": 18.767,
+   "type": "shimmer"
+  },
+  {
+   "t": 22.602,
+   "type": "buzz"
+  },
+  {
+   "t": 27.022,
+   "type": "ding"
+  },
+  {
+   "t": 33.114,
+   "type": "buzz"
+  },
+  {
+   "t": 33.971,
+   "type": "thud"
+  },
+  {
+   "t": 36.185,
+   "type": "lock",
+   "gain": 0.8
+  },
+  {
+   "t": 36.435,
+   "type": "cheer",
+   "dur": 2.4,
+   "gain": 0.8
+  }
+ ]
+}

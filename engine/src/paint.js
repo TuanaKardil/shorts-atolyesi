@@ -28,7 +28,7 @@ function dabs(g, w, h, base, n, r, amt, seed) {
   g.globalAlpha = 1;
 }
 
-// Stone blocks, painted the way the reference paints them (analiz/doku.md): flat blocks that differ a little in tone,
+// Stone blocks, painted the way the reference paints them (docs/analiz/doku.md): flat blocks that differ a little in tone,
 // THIN joints that are a dark tint of the stone (never black, lighter than the ink outline), a light lip under every
 // joint and a dark one above it (the bevel), a few speckles and hairline cracks. Drawn at twice the asked size, so a
 // joint is about 3 px wide on screen at working distance instead of a soft 10 px band.
@@ -206,7 +206,7 @@ export function domeTex({ w = 4096, h = 1536, windows = 28, glass = ['#2a3aa8', 
   // cornice
   band(.955, 1, D('#f0b846'));
   g.fillStyle = D('#b02c34'); const zn = windows * 6, zw = w / zn; for (let i = 0; i < zn; i++) { g.beginPath(); g.moveTo(i * zw, Y(1)); g.lineTo((i + .5) * zw, Y(.965)); g.lineTo((i + 1) * zw, Y(1)); g.closePath(); g.fill(); edge(2.5); }
-  for (const f of [.05, .15, .185, .5, .585, .685, .715, .955]) line(f, 4);          // painted lines stay 3-5 px on screen (analiz/doku.md)
+  for (const f of [.05, .15, .185, .5, .585, .685, .715, .955]) line(f, 4);          // painted lines stay 3-5 px on screen (docs/analiz/doku.md)
   // painted light: warm from the lamps below, cool and deep toward the crown; the crown's gold catches a little of it
   g.globalCompositeOperation = 'multiply';
   gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9a94d8'); gr.addColorStop(.16, '#8f8ad2'); gr.addColorStop(.5, '#c9bfe0'); gr.addColorStop(.74, '#ffeccc'); gr.addColorStop(1, '#ffdfae');
@@ -246,7 +246,7 @@ export function tileTex({ a = '#2f7fb8', b = '#f2ead8', ink = '#1f2a44', w = 256
 
 // Glazed wall tiles with a repeating pattern. One repeat = one pattern cell (two tiles by two).
 // A plain wall reads as empty in this style however fine its masonry is: what the eye (and the fine-detail measure,
-// analiz/doku.md) responds to is PATTERN: flat colour shapes with thin dark outlines on a light ground.
+// docs/analiz/doku.md) responds to is PATTERN: flat colour shapes with thin dark outlines on a light ground.
 //   kind 'lale'    a pointed medallion with a flower in it, rosettes on the corners   (a dado, a panel)
 //   kind 'yildiz'  eight-pointed stars, small diamonds between them                   (a kitchen wall, a surround)
 // a / b / c = the three glaze colours. Keep them LIGHT to mid-toned: a dark blue reads as a hole in the wall at night,

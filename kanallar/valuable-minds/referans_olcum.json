@@ -1,0 +1,52 @@
+{
+ "kanal": "Ricks Clips (youtube.com/@RicksClips3000)",
+ "olculen": {
+  "Railroads 32M": 10,
+  "Coasters 14M": 10,
+  "Crash 12M": 10,
+  "Pink cell 11M": 10
+ },
+ "kare_sayisi": 40,
+ "olcu": {
+  "brightness": {
+   "ortanca": 47.5,
+   "p25": 44.1,
+   "p75": 53.0
+  },
+  "dark": {
+   "ortanca": 20.9,
+   "p25": 13.3,
+   "p75": 31.8
+  },
+  "bright": {
+   "ortanca": 5.5,
+   "p25": 2.2,
+   "p75": 8.0
+  },
+  "sat": {
+   "ortanca": 40.7,
+   "p25": 32.5,
+   "p75": 53.5
+  },
+  "contrast": {
+   "ortanca": 19.6,
+   "p25": 17.2,
+   "p75": 22.2
+  },
+  "warmth": {
+   "ortanca": 5.5,
+   "p25": -12.4,
+   "p75": 12.4
+  },
+  "ink": {
+   "ortanca": 1.6,
+   "p25": 0.7,
+   "p75": 3.7
+  },
+  "colorfulness": {
+   "ortanca": 70.3,
+   "p25": 51.3,
+   "p75": 99.6
+  }
+ }
+}

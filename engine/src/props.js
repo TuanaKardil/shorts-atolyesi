@@ -11,13 +11,13 @@ const HDR = (r, g, b) => new THREE.Color().setRGB(r, g, b);      // a colour abo
 // profile of the glass, from the foot up to the flared mouth: [radius, y] in metres, y measured from the mouth (0) down
 const KANDIL = [[0, -.172], [.03, -.172], [.036, -.16], [.022, -.146], [.05, -.118], [.064, -.085], [.056, -.05], [.036, -.03], [.034, -.022], [.056, 0]];
 let _kGeo, _kTex, _fGeo, _hTex;
-// the lamp's halo: broad and flat (the reference still shows a third of the lamp's light two lamp-radii away, analiz/isik.md)
+// the lamp's halo: broad and flat (the reference still shows a third of the lamp's light two lamp-radii away, docs/analiz/isik.md)
 function haloTex() {
   if (_hTex) return _hTex;
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
   const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   // Brightest in a ring just outside the glass (27 % of the radius), dimmer behind the lamp itself: the bloom already carries
-  // the first 20 px, the ring holds the light up between 20 and 40 px, where ours used to fall away (analiz/isik.md).
+  // the first 20 px, the ring holds the light up between 20 and 40 px, where ours used to fall away (docs/analiz/isik.md).
   // The stops were fitted to the radial profile of the reference bulb; with the base light under it the sum still falls steadily.
   gr.addColorStop(0, 'rgba(255,255,255,.28)'); gr.addColorStop(.2, 'rgba(255,255,255,.34)'); gr.addColorStop(.285, 'rgba(255,255,255,1)'); gr.addColorStop(.45, 'rgba(255,255,255,.5)'); gr.addColorStop(.64, 'rgba(255,255,255,.14)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return _hTex = new THREE.CanvasTexture(c);

@@ -8,7 +8,7 @@
 //   eye    the lower HALF of a dark disc hanging from a straight lid line (the deadpan look), 0.28 head widths apart
 //   face   slides toward where the character looks (3/4 turn); the eye on that side gets narrower
 //   body   a pill narrower than the head, stick limbs as thick as the outline, mitten hands, 3.5 heads tall
-// (analiz/karakter.md has the numbers and where each one comes from.)
+// (docs/analiz/karakter.md has the numbers and where each one comes from.)
 import * as THREE from 'three';
 
 export const PLUM = '#2a1a2c';
@@ -103,6 +103,12 @@ const PROPS = {
     g.beginPath(); g.roundRect(-14, -60, 28, 120, 12); g.fill(); g.stroke(); g.fillStyle = '#b8323a'; g.fillRect(-14, -4, 28, 9); g.restore(); },
   pen(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.7 * s); g.strokeStyle = PLUM; g.lineWidth = 5; g.fillStyle = '#c99a5a';
     g.beginPath(); g.moveTo(-5, -60); g.lineTo(5, -60); g.lineTo(3, 24); g.lineTo(0, 34); g.lineTo(-3, 24); g.closePath(); g.fill(); g.stroke(); g.restore(); },
+  phone(g, x, y, s, p = {}) { g.save(); g.translate(x, y); g.rotate((p.phoneTilt ?? -.15) * s); g.strokeStyle = PLUM; g.lineWidth = 6;   // held upright, back to the viewer
+    g.fillStyle = '#3a3f5c'; g.beginPath(); g.roundRect(-30, -96, 60, 116, 12); g.fill(); g.stroke();
+    g.fillStyle = '#1f2236'; g.beginPath(); g.roundRect(-22, -86, 26, 30, 8); g.fill();
+    for (const [cx, cy] of [[-13, -78], [-4, -64]]) { g.fillStyle = '#5a6a9a'; g.beginPath(); g.arc(cx, cy, 6, 0, 6.29); g.fill(); }
+    if (p.rec) { g.fillStyle = '#ff4a4a'; g.beginPath(); g.arc(16, -80, 6, 0, 6.29); g.fill(); }
+    g.restore(); },
   spoon(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.2 * s); g.strokeStyle = PLUM; g.lineWidth = 6; g.fillStyle = '#a8763e';
     g.beginPath(); g.roundRect(-5, -10, 10, 80, 5); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, 84, 16, 22, 0, 0, 6.29); g.fill(); g.stroke(); g.restore(); },
 };
@@ -132,6 +138,14 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; cap(); g.stroke();
     g.fillStyle = shade(col, .62); g.beginPath(); g.roundRect(-w * .48, -h * .47, w * .96, h * .11, 12); g.fill(); g.stroke();
     g.strokeStyle = shade(col, 1.35); g.lineWidth = 3; g.setLineDash([9, 9]); g.beginPath(); g.moveTo(-w * .42, -h * .415); g.lineTo(w * .42, -h * .415); g.stroke(); g.setLineDash([]);
+  } else if (kind === 'band') {                       // a sweatband round the forehead (sporty)
+    const col = look.hatColor || '#e8443a', y = -h * .33, bh = h * .13;
+    g.save(); headPath(g, w * 1.02, h * 1.02, 0, {}); g.clip();
+    g.fillStyle = col; g.fillRect(-w, y - bh / 2, w * 2, bh);
+    g.fillStyle = '#ffffff'; g.fillRect(-w, y - bh * .12, w * 2, bh * .24);
+    g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(-w, y - bh / 2); g.quadraticCurveTo(0, y - bh * .62, w, y - bh / 2); g.stroke();
+    g.beginPath(); g.moveTo(-w, y + bh / 2); g.quadraticCurveTo(0, y + bh * .4, w, y + bh / 2); g.stroke();
+    g.restore();
   } else if (kind === 'cook') {                        // a toque: puffy top, straight band
     const o = -h * .1;
     const puff = () => { g.beginPath(); g.moveTo(-w * .3, o - h * .5); g.bezierCurveTo(-w * .62, o - h * .62, -w * .46, o - h * 1.12, -w * .12, o - h * .98);
@@ -167,6 +181,7 @@ function face(g, w, h, f, L) {
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PLUM; g.fillStyle = PLUM;
   for (const s of [-1, 1]) {
     const far = Math.max(0, s * turn), q = 1 - .2 * far;                     // the eye he turns toward is squeezed
+    const winkHere = f.wink && s === f.wink;
     const x = fx + s * w * (.14 - .02 * far);                               // eyes 0.28 head widths apart
     // brow: a tapered brush stroke
     const up = E.browUp && s === (turn < 0 ? -1 : 1) ? 1 : 0;
@@ -177,7 +192,10 @@ function face(g, w, h, f, L) {
     g.strokeStyle = PLUM; g.lineWidth = lw * .75; g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(cxm, cym, xo, yo); g.stroke();
     g.lineWidth = lw * 1.3; g.beginPath(); for (let k = 0; k <= 6; k++) { const p = Q(.12 + k * .11); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
     // eye
-    if (shut || E.eye === 'lid') {
+    if (winkHere) {                                                           // a wink: this eye pressed shut in a smiling arc
+      g.lineWidth = lw * 1.1; g.beginPath(); g.moveTo(x - w * .07 * q, ey + w * .005); g.quadraticCurveTo(x, ey + w * .05, x + w * .07 * q, ey + w * .005); g.stroke();
+      g.beginPath(); g.moveTo(x + s * w * .07 * q, ey + w * .005); g.lineTo(x + s * w * .1 * q, ey - w * .02); g.stroke();
+    } else if (shut || E.eye === 'lid') {
       const lid = clamp((E.lid == null ? .3 : E.lid) + (f.lid || 0) + (half ? .38 : 0), 0, .95);
       const rx = w * .066 * q, ry = w * (.125 - .1 * lid), hl = w * .086 * q;      // the lid line is wider than the disc
       g.save(); g.translate(x, ey - w * .03); g.rotate(-s * (E.lt || 0));
@@ -319,14 +337,15 @@ export class Toon {
     const g = this.g, L = this.look;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW * RES, CH * RES); g.setTransform(RES, 0, 0, RES, 0, TOP * RES);
     const cx = CW / 2, lit = p.lit ?? -1;
-    g.translate(cx, SOLE); if (p.flip) g.scale(-1, 1); g.rotate((p.lean || 0) * D2R); g.translate(-cx, -SOLE);
+    const PV = p.pivot ?? SOLE;                                                // lean around the soles, or the hip of a sitter (pivot ≈ 800)
+    g.translate(cx, PV); if (p.flip) g.scale(-1, 1); g.rotate((p.lean || 0) * D2R); g.translate(-cx, -PV);
     const hw = L.headW || 276, hh = L.headH || 258;     // 3.5 heads tall
     const bob = p.bob || 0;
     const sit = L.body === 'sit', robe = L.body === 'robe' || sit;
     const bodyTop = 306 + bob, bodyBot = sit ? 820 : robe ? 965 : 648 + bob * .5;
     const bw = L.bodyW || 184;
     // legs
-    if (!robe) for (const s of [-1, 1]) {
+    if (!robe && !p.noLegs) for (const s of [-1, 1]) {
       g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
       const fx = cx + s * 40; g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20); g.lineTo(fx, SOLE - 14); g.stroke();
       g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill();
@@ -387,6 +406,11 @@ export class Toon {
     const asym = clamp(p.look || 0, -1, 1) * .08, hv = this.hv ||= variation(L);
     const hb = { cx: 0, cy: 0, w: hw, h: hh }, hp = () => headPath(g, hw, hh, asym, hv);
     if (L.hat && L.hatBack) hat(g, L.hat, hw, hh, L, lit);
+    if (L.ponytail) {                                                         // a ponytail behind the head, on the side away from the look
+      const sgn = (p.look || 0) < 0 ? 1 : -1; g.fillStyle = L.hair || '#3a2418'; g.strokeStyle = PLUM; g.lineWidth = OUT - 3;
+      g.beginPath(); g.moveTo(sgn * hw * .36, -hh * .32); g.bezierCurveTo(sgn * hw * .78, -hh * .4, sgn * hw * .86, hh * .1, sgn * hw * .7, hh * .42);
+      g.bezierCurveTo(sgn * hw * .6, hh * .1, sgn * hw * .5, -hh * .12, sgn * hw * .3, -hh * .1); g.closePath(); g.fill(); g.stroke();
+    }
     under(g, hp, lit);
     shaded(g, hp, hb, '#ffffff', p.shade || L.shade || '#e6e1f4', { lit, blur: 15, push: .09, lift: .08, grow: 1.02 });   // white; a lavender crescent (x0.89) at the far edge only
     if (L.hair) {                                                             // what shows under the hat: a patch at the back of the head
@@ -395,6 +419,11 @@ export class Toon {
       g.beginPath(); g.ellipse(sgn * hw * .56, -hh * .16, hw * .25, hh * .46, sgn * .12, 0, 6.29); g.fill(); g.stroke(); g.restore();
     }
     rimLight(g, hp, hb, p.rim, lit);
+    if (p.flush) {                                                            // straining: the face goes red from the chin up
+      g.save(); hp(); g.clip(); const gr = g.createLinearGradient(0, hh * .5, 0, -hh * .4);
+      gr.addColorStop(0, `rgba(232,70,74,${.75 * p.flush})`); gr.addColorStop(.6, `rgba(240,96,96,${.45 * p.flush})`); gr.addColorStop(1, 'rgba(240,96,96,0)');
+      g.fillStyle = gr; g.fillRect(-hw, -hh, hw * 2, hh * 2); g.restore();
+    }
     if (p.soot) { g.save(); hp(); g.clip(); g.fillStyle = '#3a3048'; g.globalAlpha = .4 * p.soot; g.beginPath(); g.ellipse(hw * .22, hh * .14, 30, 18, .4, 0, 6.29); g.ellipse(-hw * .3, -hh * .2, 22, 12, -.3, 0, 6.29); g.fill(); g.restore(); }
     ink(g, hp);
     if (L.beard) beard(g, hw, hh, L, lit);

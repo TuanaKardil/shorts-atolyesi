@@ -1,9 +1,10 @@
 node_modules/
+__pycache__/
+.DS_Store
 stories/*/out/
 stories/*/audio/*.wav
-stories/*/voice/*.wav
-!stories/is-odasi/voice/voice.wav
-ref/
+# Ham sesler ve ara dosyalar depoya girmez; yalnızca son seslendirme (voice.wav) girer.
+stories/*/voice/raw*.wav
 *.mp4
-!ornek/is-odasi.mp4
-__pycache__/
+!ornek/*.mp4
+ref/

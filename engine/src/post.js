@@ -3,13 +3,13 @@
 //   1. world (layer 0)            -> rtWorld  (colour + depth texture; the shadow maps are refreshed here)
 //   2. world normals (layer 0)    -> rtNormal
 //   3. ink pass                   -> rtInk    (black lines from depth jumps + normal creases; 3.4 px near, 2.2 px far,
-//                                               creases thinner: the widths measured on the reference, analiz/cizgi.md)
+//                                               creases thinner: the widths measured on the reference, docs/analiz/cizgi.md)
 //   4. lens blur (depth based)    -> rtLens
 //   5. characters (layer 1) over a depth-only copy of the world -> rtChars (premultiplied)
 //   6. composite                  -> rtComp
 //   7. bloom: everything BRIGHTER THAN WHITE glows (5 blurred levels; the three wide ones carry most of it and a soft
 //      shoulder keeps the core from burning out, because the reference halo is broad and flat: still a third of its
-//      strength 40 px from the lamp, analiz/isik.md)
+//      strength 40 px from the lamp, docs/analiz/isik.md)
 //   8. composite + bloom + grade  -> screen
 // Characters carry their own plum outline, so the world ink never touches them.
 // The targets are half-float: a flame or a lamp glass is given a colour above 1 (HDR) and only those bloom;
@@ -119,7 +119,7 @@ precision highp float;
 varying vec2 vUv;
 uniform sampler2D tComp; uniform sampler2D tB0; uniform sampler2D tB1; uniform sampler2D tB2; uniform sampler2D tB3; uniform sampler2D tB4; uniform vec2 res;
 uniform float sat; uniform vec3 lift; uniform vec3 gain; uniform float vignette; uniform float contrast;
-uniform float flash; uniform vec3 tint; uniform float bloom;
+uniform float flash; uniform vec3 tint; uniform float bloom; uniform float gamma;
 void main(){
   vec3 c = texture2D(tComp, vUv).rgb;
   vec3 b = texture2D(tB0, vUv).rgb * 0.5 + texture2D(tB1, vUv).rgb * 0.8 + texture2D(tB2, vUv).rgb * 1.5 + texture2D(tB3, vUv).rgb * 2.6 + texture2D(tB4, vUv).rgb * 2.8;
@@ -128,6 +128,7 @@ void main(){
   c *= tint;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   c = mix(vec3(l), c, sat);
+  c = pow(max(c, vec3(0.0)), vec3(gamma));          // < 1 opens the darks and mids, whites stay put
   c = (c - 0.5) * contrast + 0.5;
   c = lift + c * (gain - lift);                    // no pure black: the floor is the lift colour
   vec2 q = vUv - 0.5; q.x *= res.x / res.y;
@@ -175,10 +176,10 @@ export class Post {
     this.final = quad(FINAL_FRAG, {
       tComp: { value: null }, tB0: { value: null }, tB1: { value: null }, tB2: { value: null }, tB3: { value: null }, tB4: { value: null }, res: { value: res }, bloom: { value: .9 },
       sat: { value: 1.12 }, lift: { value: new THREE.Vector3(.055, .045, .09) }, gain: { value: new THREE.Vector3(1, 1, 1) },
-      vignette: { value: .22 }, contrast: { value: 1.06 }, flash: { value: 0 }, tint: { value: new THREE.Vector3(1, 1, 1) },
+      vignette: { value: .22 }, contrast: { value: 1.06 }, flash: { value: 0 }, gamma: { value: 1 }, tint: { value: new THREE.Vector3(1, 1, 1) },
     });
   }
-  // look: { focus, coc (px at 1080 wide), range, sat, lift:[r,g,b], vignette, flash, tint:[r,g,b], bloom, bloomAt (threshold) }
+  // look: { focus, coc (px at 1080 wide), range, sat, lift:[r,g,b], gamma (<1 = brighter mids), vignette, flash, tint:[r,g,b], bloom, bloomAt (threshold) }
   render(scene, cam, look = {}) {
     const r = this.r, sx = this.W / 1080;
     cam.layers.set(0);
@@ -226,7 +227,7 @@ export class Post {
     fu.tComp.value = this.rtComp.texture; fu.tB0.value = B[0].a.texture; fu.tB1.value = B[1].a.texture; fu.tB2.value = B[2].a.texture; fu.tB3.value = B[3].a.texture; fu.tB4.value = B[4].a.texture;
     fu.bloom.value = look.bloom ?? .9;
     fu.sat.value = look.sat ?? 1.12; fu.vignette.value = look.vignette ?? .22; fu.flash.value = look.flash ?? 0;
-    fu.contrast.value = look.contrast ?? 1.06;
+    fu.contrast.value = look.contrast ?? 1.06; fu.gamma.value = look.gamma ?? 1;
     const L = look.lift ?? [.055, .045, .09]; fu.lift.value.set(...L);
     const T = look.tint ?? [1, 1, 1]; fu.tint.value.set(...T);
     r.setRenderTarget(null); r.render(this.final.s, this.fsCam);

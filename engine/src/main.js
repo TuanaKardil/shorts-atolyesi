@@ -21,6 +21,14 @@ const g = out.getContext('2d');
 
 const base = `/stories/${STORY}/`;
 const story = await import(base + 'story.js');
+// Channel profile: a story that says `export const KANAL = 'valuable-minds'` takes its caption style (and fonts) from
+// kanallar/<kanal>/kanal.js. The story's own CAPTION still wins, key by key.
+const kanal = story.KANAL ? await import(`/kanallar/${story.KANAL}/kanal.js`) : {};
+const CAPTION = { ...(kanal.CAPTION || {}), ...(story.CAPTION || {}) };
+for (const f of [...(kanal.FONTS || []), ...(story.FONTS || [])]) {        // { family, url } -> loaded before the first frame
+  const face = new FontFace(f.family, `url(${f.url.startsWith('/') ? f.url : `/kanallar/${story.KANAL}/${f.url}`})`, f.descriptors || {});
+  document.fonts.add(await face.load());
+}
 const words = await (await fetch(base + (story.WORDS || 'voice/words.json'))).json();
 const env = await (await fetch(base + (story.ENV || 'voice/env.json'))).json().catch(() => []);
 const groups = groupWords(words.words);
@@ -47,9 +55,9 @@ window.render = (t) => {
     }
     g.globalAlpha = 1;
   }
-  if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H);
+  if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H, CAPTION);
   if (story.overlay) story.overlay(g, t, ctx);
 };
-window.__meta = { DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, W, H, CUES: story.CUES || [] };
+window.__meta = { DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, KANAL: story.KANAL || null, W, H, CUES: story.CUES || [] };
 window.__ready = true;
 if (!q.has('capture')) { const t0 = performance.now(); const loop = () => { window.render(((performance.now() - t0) / 1000) % story.DUR); requestAnimationFrame(loop); }; loop(); }

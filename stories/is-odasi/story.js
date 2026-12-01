@@ -207,7 +207,7 @@ function buildHall(scene) {
   // lights: the lamp rings (warm pools on carpet and piers), moonlight through the south arch (cool, with shadows)
   const L = new THREE.Group();
   // The night is the ambient colour (walls and vaults stay blue-violet); the lamp rings make warm POOLS that fall off
-  // fast (decay 1.6, cut at 12 m). Warm and cool then share the frame, as in the reference's night scenes (analiz/renk.md).
+  // fast (decay 1.6, cut at 12 m). Warm and cool then share the frame, as in the reference's night scenes (docs/analiz/renk.md).
   L.add(new THREE.HemisphereLight('#8a92ee', '#554680', 1.8));
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, pl = new THREE.PointLight('#ffca7c', 9.0, 12, 1.6); pl.position.set(Math.cos(a) * 6.2, 2.9, Math.sin(a) * 6.2); L.add(pl); }
   for (const [x, y, z, k, d] of [[0, 3.0, 0, 4, 9], [-11.3, 4.5, 0, 9, 10], [1.6, 2.7, 11.4, 10, 9]]) { const pl = new THREE.PointLight('#ffd494', k, d, 1.5); pl.position.set(x, y, z); L.add(pl); }
@@ -269,7 +269,7 @@ function buildKitchen(scene) {
   const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, .06, .35), painted(woodTex({}))); shelf.position.set(1.0, 2.1, -2.42); g.add(shelf);
   for (let i = 0; i < 4; i++) { const j = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .26, 12), flat(['#d9a441', '#b8323a', '#3d86c9', '#6aa85a'][i])); j.position.set(.5 + i * .33, 2.26, -2.42); g.add(j); }
   // Close to the lens, at the edge of the cook's shot: a copper pan and a braid of garlic hanging from a beam. The
-  // reference frames about a third of its medium shots past a near object, which the lens blurs (analiz/derinlik.md).
+  // reference frames about a third of its medium shots past a near object, which the lens blurs (docs/analiz/derinlik.md).
   const near = (geo, col, x, y, z, r = [0, 0, 0]) => { const m = new THREE.Mesh(geo, flat(col)); m.position.set(x, y, z); m.rotation.set(...r); m.userData.noShadow = true; g.add(m); return m; };
   near(new THREE.CylinderGeometry(.17, .15, .05, 24), '#d8843e', -.36, 2.02, .58, [1.35, 0, .2]);
   near(new THREE.BoxGeometry(.03, .3, .02), '#3a3040', -.3, 2.27, .6); near(new THREE.CylinderGeometry(.006, .006, .8, 5), '#7a5a3a', -.3, 2.8, .6);
@@ -356,7 +356,7 @@ function buildCalligrapher(scene) {
   // light: a low sun through a lattice window on the right (its pattern lies on desk, scribe and wall), the lamp's glow
   const L = new THREE.Group();
   // Pale blue-grey walls under a cool fill; the low sun turns its patch warm cream. The shade stays about half as bright
-  // as the patch and keeps the wall's own cool hue (the reference's interiors: analiz/isik.md).
+  // as the patch and keeps the wall's own cool hue (the reference's interiors: docs/analiz/isik.md).
   L.add(new THREE.HemisphereLight('#dfe4ff', '#77698e', 2.3));
   const lattice = gobo((c, s) => {
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(s * .16, s * .9); c.lineTo(s * .16, s * .42); c.quadraticCurveTo(s * .16, s * .1, s * .5, s * .06); c.quadraticCurveTo(s * .84, s * .1, s * .84, s * .42); c.lineTo(s * .84, s * .9); c.closePath(); c.fill();

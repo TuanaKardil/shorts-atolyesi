@@ -1,129 +1,88 @@
-# yumurta-stili
+# shorts-atolyesi
 
-**3B bir dünyada 2B yumurta kafalı karakterler. Claude ile, koddan, kare kare.**
+**Koddan animasyonlu hikâye Shorts'u: 3B bir dünyada 2B yumurta kafalı karakterler. Birden çok kanal için tek atölye.**
 
-Bu repo, 10–35 milyon izlenen "yumurta kafa" animasyonlu hikâye Shorts'larının stilini **ölçerek** yeniden üretir:
+Claude (ya da Codex, Antigravity) bir hikâyeyi, seslendirmeyi ve sahneleri alır; three.js ile dünyayı, Canvas 2D ile karakterleri çizer, kareleri Chrome'da tek tek yakalar, müziği ve efektleri kendisi sentezler, 1080×1920 videoyu çıkarır. Remotion, Blender ya da yapay zekâ video üreticisi yok; hazır ses dosyası yok.
 
-- Dünya three.js ile tarayıcıda çiziliyor.
-- Karakterler Canvas 2D kartları olarak çiziliyor.
-- Kareler Puppeteer ile tek tek yakalanıyor ve ffmpeg ile birleştiriliyor.
+Repo iki katmandan oluşur:
 
-Remotion, React, Blender ya da yapay zekâ video üreticisi yok. Sadece Claude (isterseniz Codex ya da Antigravity) ve iki npm paketi.
+- **Atölye (herkes için ortak):** motor, araçlar, ölçülmüş stil kuralları, iş akışı.
+- **Kanallar (her içerik üreticisi için ayrı):** dil, sesler, mekânlar, altyazı imzası, başlık/açıklama şablonu, referans kanal. `kanallar/<kanal>/` altında.
 
-Örnek: **İs Odası** (`stories/is-odasi/`). Anlatılana göre Mimar Sinan, Süleymaniye'nin kandil isini kapının üstündeki küçük bir odada toplar ve o is mürekkebe dönüşür. 39 sn, 1080×1920, 30 fps. Tam çözünürlükte 1.165 kare yaklaşık 2,5 dakikada render edilir (gölgeler ve ışık halesi dahil).
+Şu an bir kanal var: **Valuable Minds** (İngilizce fizik hikâyeleri, Perelman'dan). Başka konuda içerik yapan biri kendi kanal klasörünü açıp aynı motoru kullanır: [`docs/YENI_KANAL.md`](docs/YENI_KANAL.md).
 
-▶ **Bitmiş video:** [`ornek/is-odasi.mp4`](ornek/is-odasi.mp4) (1080×1920, sesli, 9 MB)
+## Örnekler
 
-## İçindekiler
+| Hikâye | Kanal | Ne gösteriyor |
+|---|---|---|
+| [`stories/sandalye-meydan-okumasi/`](stories/sandalye-meydan-okumasi/) | Valuable Minds (F04) | En güncel örnek: İngilizce, iki ElevenLabs sesi, gece Amerikan kafesi, kararan açıklama odası, komik efektler, "WHY?" yazısı, referansa göre ölçülerek aydınlatılmış görüntü |
+| [`stories/is-odasi/`](stories/is-odasi/) | (stil örneği) | Türkçe, Mimar Sinan'ın is odası. Stilin ilk ölçülen örneği. Bitmiş video: [`ornek/is-odasi.mp4`](ornek/is-odasi.mp4) |
+
+Yeni hikâyeye başlarken `sandalye-meydan-okumasi` klasörünü kopyalayın.
+
+## Klasörler
 
 | Yol | Ne |
 |---|---|
-| `SKILL.md` | Claude için skill: baştan sona iş akışı, kurallar, tuzaklar |
-| `STIL_KITABI.md` | 10 referans Short'tan ölçülen sayılar: metin, kamera, ışık, karakterin yüz ölçüleri, altyazı; örnek videonun aynı ölçülerle karşılaştırması |
-| `analiz/` | Yedi ayrıntılı rapor (ışık, renk, karakter, çizgi, derinlik, hareket, doku): her ölçüm referansta ve örnek videoda, hedef aralıklar ve kurallar. `analiz/veri/` ham ölçüm sonuçlarını (JSON) tutuyor |
-| `referans/` | Ölçüm işlenmiş referans kolajları: çizgi kalınlığı, ışık ve hale, renk aileleri, yüz ölçüleri, kamera hareketi; her birinin yanında örnek videodan aynı ölçüyle bir kare |
-| `engine/` | Motor: `render.mjs` (kare yakalama), `faces.mjs` (karakter sayfası: bütün karakterler × bütün ifadeler), `src/post.js` (mürekkep + lens bulanıklığı + ışık halesi + renk), `src/toon.js` (karakterler, yüz ifadeleri, gölge kartı ve 3B kol), `src/camera.js` (kamera), `src/vista.js` (pencere manzaraları, delikli duvar), `src/props.js` (3B kandil, çizgili kemer), `src/paint.js` (boyalı dokular: taş, ahşap, halı, çini, kuşak, kubbe), `src/fx.js` (duman, rüzgâr, ışık huzmesi, toz), `src/captions.js`, `audio/mix.py` (sentez müzik + efekt + miks) |
-| `tools/` | `kelime_saat.py` (ses → kelime saatleri, metnin yazımıyla), `zarf.py` (dudak senkronu için ses zarfı), `bosluk_kes.py` (seslendirmedeki boşlukları kısaltır, istenirse hızlandırır) |
-| `stories/is-odasi/` | Örnek hikâye: `story.js` (setler, oyuncular, kamera; her şey kelimelere bağlı), `voice/words.json`, `SCRIPT.md` |
-| `ornek/is-odasi.mp4` | Örnek hikâyenin bitmiş hâli |
-| `AGENTS.md` | Codex ve benzeri ajanlar için kısa giriş: önce `SKILL.md` |
-| `requirements.txt` | Python paketleri |
+| `SKILL.md` | Ajanın talimatı: baştan sona iş akışı, kurallar, tuzaklar. Her şey buradan başlar |
+| `AGENTS.md` | Codex ve benzeri ajanlar için kısa giriş |
+| `kanallar/<kanal>/` | `KANAL.md` (kanal kuralları), `kanal.js` (altyazı rengi ve fontu), `referans_olcum.json` (referans kanalın ölçüleri), `hikayeler/` (hikâye listesi), `YAYINLAR.md` (yapılan videolar) |
+| `kanallar/_sablon/` | Yeni kanal için boş şablon |
+| `stories/<hikaye>/` | `story.js` (setler, oyuncular, kamera; her olay bir kelimeye bağlı), `SCRIPT.md` (metin ve kaynaklar), `voice/` (ses ve kelime saatleri), `audio/` (cue'lar) |
+| `engine/` | Motor: `render.mjs` (kare yakalama), `faces.mjs` (karakter sayfası), `src/` (karakterler, kamera, ışık ve renk geçişi, dokular, efektler, altyazı), `audio/mix.py` (sentez müzik + efekt + miks), `fonts/` (açık lisanslı altyazı fontları) |
+| `tools/` | Ses ve ölçüm araçları (aşağıda) |
+| `scripts/render.sh`, `render.command` | Kendi bilgisayarında tek komutla render (Mac'te çift tık) |
+| `docs/` | Stil kitabı ve analizler, ses, render, ölçüm, yayın, yeni kanal, yapılacaklar |
+
+### Araçlar
+
+| Araç | Ne |
+|---|---|
+| `tools/hizala.py` | Metni bilinen seste kelime saatleri (Whisper'sız) |
+| `tools/kelime_saat.py` | Whisper ile kelime saatleri |
+| `tools/birlestir.py` | Yan karakterin repliğini anlatıcının içine ekler |
+| `tools/bosluk_kes.py` | Seslendirmedeki uzun boşlukları kısaltır, hızlandırır |
+| `tools/zarf.py` | Dudak hareketi için ses zarfı |
+| `tools/sahte_saat.py` | Ses yokken geçici kelime saatleri |
+| `tools/olc.py` | Videoyu referans kanalın ölçüleriyle karşılaştırır |
+| `tools/olc_youtube.js` | Referans kanalın Short'unu tarayıcıda ölçer |
 
 ## Kurulum
 
-1. Gerekenler: Node 18+, Python 3.10+, ffmpeg, Google Chrome. Chrome başka bir yerdeyse ya da Chromium kullanıyorsanız yolunu `CHROME_PATH` ile verin.
-2. Paketleri kurun:
-   ```bash
-   cd engine && npm install
-   pip install -r requirements.txt
-   ```
-   `torch`, `transformers` ve `librosa` yalnızca kelime saatleri (`tools/kelime_saat.py`) için gerekiyor.
-3. **Claude Code:** klasörü `~/.claude/skills/yumurta-stili/` altına kopyalayın. Sonra şunu söyleyin: *"yumurta stiliyle … hakkında bir Shorts yap"*. Metni seslendirip ses dosyasını verdiğinizde sahneleri kelimelere bağlar.
-4. **Codex, Antigravity ya da başka bir kod ajanı:** repo klasörünü açın ve şunu söyleyin: *"SKILL.md'yi oku, yumurta stiliyle … hakkında bir Shorts yap"*. Codex, kökteki `AGENTS.md` dosyasını kendiliğinden okur; o dosya da ajanı `SKILL.md`'ye yönlendirir.
+Gerekenler: Node 18+, Google Chrome, ffmpeg, Python 3.10+ ve numpy.
 
-## Hızlı kullanım
+```bash
+cd engine && npm install && cd ..
+pip install -r requirements.txt        # numpy; Whisper için torch/transformers/librosa isteğe bağlı
+```
 
-1. Ses. Örnek hikâyenin sesi repoda (`stories/is-odasi/voice/voice.wav`, Google AI Studio TTS), kelime saatleri ve dudak zarfı da hazır; örneği denemek için 2. adıma geçebilirsiniz. Kendi hikâyenizde (`stories/<ad>/`) sesinizi koyup bu ikisini çıkarın:
-   ```bash
-   cp ses.wav stories/<ad>/voice/voice.wav
-   python tools/kelime_saat.py stories/<ad>/voice/voice.wav stories/<ad>/voice/script.txt stories/<ad>/voice/words.json
-   python tools/zarf.py stories/<ad>/voice/voice.wav stories/<ad>/voice/env.json
-   ```
-   TTS sesi yavaşsa ya da cümle aralarında uzun boşluk varsa, önce boşlukları kısaltıp hızlandırın, sonra kelime saatlerini yeniden çıkarın. Türkçe için hedef saniyede 2,4–2,9 kelime:
-   ```bash
-   python tools/kelime_saat.py ham.wav stories/<ad>/voice/script.txt ham_kelimeler.json
-   python tools/bosluk_kes.py ham.wav ham_kelimeler.json stories/<ad>/voice/voice.wav 1.3
-   ```
-   Kontrol: `kelime_saat.py` çıktısındaki "heard exactly" satırı, hızlandırılmış seste kelimelerin hâlâ anlaşılıp anlaşılmadığını gösterir.
-2. Karakterlere ve ifadelerine tek sayfada bakın, sonra seçilen saniyelerden bir kontrol kolajı alın (yarım çözünürlük):
-   ```bash
-   cd engine && node faces.mjs is-odasi --zoom
-   node render.mjs is-odasi --stills=0.5,6,12,20,30,38 --scale=0.5
-   ```
-3. Sesi miksleyin ve videoyu render edin:
-   ```bash
-   node render.mjs is-odasi --cues
-   python audio/mix.py ../stories/is-odasi
-   node render.mjs is-odasi
-   ```
+Mac'te ayrıntı: [`docs/RENDER.md`](docs/RENDER.md). Kısaca `brew install ffmpeg`, Chrome `/Applications` içinde, sonra `render.command`'a çift tık.
 
-Taslak için `--scale=0.5` kullanın; 39 sn'lik video yaklaşık 100 sn'de çıkar. Bir parçayı render etmek için `--from=10 --to=20` ekleyin.
+**Claude ile:** repoyu açın (Claude Code'da klasörü `~/.claude/skills/shorts-atolyesi/` altına da koyabilirsiniz) ve şunu söyleyin:
+
+> SKILL.md'yi ve kanallar/valuable-minds/KANAL.md'yi oku, F05'i yap.
+
+**Codex, Antigravity:** kökteki `AGENTS.md` ajanı `SKILL.md`'ye yönlendirir.
+
+## Bir video nasıl çıkar
+
+1. **Kanal ve hikâye:** `kanallar/<kanal>/KANAL.md` ve hikâye listesi.
+2. **Metin ve olgular:** `stories/<ad>/SCRIPT.md`, kaynaklarıyla. 30–65 sn: kanca, "You see / Bakın", itiraz, tırmanış, gündelik benzetme, son vuruş.
+3. **Ses:** seslendirme, birleştirme, kelime saatleri, zarf ([`docs/SES.md`](docs/SES.md)).
+4. **Sahne:** `story.js`. Setler, karakterler, ışık, kamera, efekt cue'ları; hepsi kelimelere bağlı.
+5. **Kontrol kareleri:** `bash scripts/render.sh <ad> 4`. Kadraj, ışık, altyazı.
+6. **Ses miksi ve final:** `bash scripts/render.sh <ad> 3` (Mac'te 40 sn'lik video ~2 dakika).
+7. **Ölçüm:** `python tools/olc.py stories/<ad>/out/<ad>.mp4 kanallar/<kanal>/referans_olcum.json` ([`docs/OLCUM.md`](docs/OLCUM.md)).
+8. **Yayın:** [`docs/YAYIN.md`](docs/YAYIN.md) kontrol listesi.
 
 ## Ölçülmüş stil
 
-Stil, ölçülerek kuruldu. Bu tarzdaki en çok izlenen 10 Short (9,8 – 35 milyon izlenme) kare kare ölçüldü: kesmeler, kameranın itme ve kaydırma hızı, kontrast, ışık kaynaklarının görünürlüğü, halenin genişliği, gölgenin parlaklığı ve rengi, renk ailelerinin payı, çizgi kalınlığı, kafaların ışığı ve kadrajdaki yeri, görüntünün dönmesi, titreme. Sonuçlar `STIL_KITABI.md` ve `analiz/` içinde, ham sayılar `analiz/veri/` içinde.
+Stil hissiyle değil ölçüyle kuruldu. Bu tarzdaki en çok izlenen 10 Short (9,8 – 35 milyon izlenme) kare kare ölçüldü: kamera hızı, kontrast, ışık kaynakları, hale, gölge rengi, renk aileleri, çizgi kalınlığı, yüz oranları. Sonuçlar [`docs/STIL_KITABI.md`](docs/STIL_KITABI.md) ve [`docs/analiz/`](docs/analiz/) içinde. Her kanal ayrıca kendi referans kanalına göre parlaklık ve renk ölçüsü tutar; ama aynısını değil, kendi imzasını hedefler (Valuable Minds: sarı altyazı, daha canlı renk, iki ışık ruhu).
 
-Örnek video İs Odası aynı yöntemle ölçüldü. Bütün videonun ölçülerinden referans aralığının dışında kalan yok:
+## Kaynak ve lisans
 
-| Ölçü | Referans (ortanca) | İs Odası |
-|---|---|---|
-| Kameranın durduğu kareler | %1 – 7 (3) | %1,8 |
-| İçeri itme hızı | kare başına %0,25 – 0,37 (0,28) | 0,28 |
-| Kontrast | 0,57 – 0,81 (0,62) | 0,72 |
-| Işık kaynağı görünen kareler | %32 – 88 (75) | %77 |
-| Sıcak / soğuk renk payı | %49 / %46 | %41 / %41 |
-| Lambanın halesi, 40 px ötede | 0,37 | 0,36 |
-| İnce çizgilerin payı | %60 – 82 (72) | %67 |
+Bu repo, [kodlaciz/yumurta-stili](https://github.com/kodlaciz/yumurta-stili) (MIT, © 2026 Kodla Çiz) üzerine kuruldu. Ekler: kanal profilleri, ikinci örnek hikâye, Whisper'sız zamanlama, iki sesli birleştirme, 30+ sentez efekt ve ikinci müzik, efekt seviyesi kontrolü, gamma ayarı, kanal altyazı imzası ve gömülü fontlar, referansa göre ölçüm aracı, Mac'te tek tık render.
 
-Repoda başkasına ait video yok. `referans/` klasöründe yalnızca, üstüne ölçüm işlenmiş, küçük boyutlu birkaç inceleme karesi var.
+Kod ve dokümanlar MIT lisanslı (`LICENSE`). Fontlar SIL Open Font License (`engine/fonts/`). Hikâyeler, karakterler, sesler ve hikâye listeleri sahiplerine aittir.
 
-## Analiz raporları
-
-`analiz/` klasöründe yedi rapor var: ışık, renk, karakter, çizgi, derinlik, hareket, doku. Her biri aynı şeyi yapıyor: bir ölçümü önce referans videolarda, sonra örnek videoda aynı yöntemle alıyor, hedef aralığı ve kuralları yazıyor. Kendi videonuzu yaparken hedef aralıklar için bu raporlara bakın. [analiz/README.md](analiz/README.md) hepsinin dizinini ve örnek videonun nerede durduğunu veriyor.
-
-## Önce ölçün, sonra izleyin
-
-Ölçüm sizi doğru aralığa getirir ama her şeyi görmez. İs Odası'nda sayılar tuttuktan sonra videoyu izleyince şunlar çıktı:
-
-- kafalar beyaz değil krem rengiydi,
-- sarığın tepesi ve eldeki tomar düz bir çizgiyle kesikti (karakter tuvali dardı),
-- hattatın eli bir yerde, kalem başka bir yerdeydi,
-- pencerelerin dışı düz bir renkti,
-- açılışta karakter 5 saniye öylece duruyordu,
-- bir pencere çerçevesi titriyordu (iki yüzey aynı düzlemdeydi),
-- kalem bazı karelerde çizginin sonuna zıplıyordu,
-- ışık düzdü ve gözler nokta gibiydi.
-
-Son ikisi aslında ölçülebiliyor. Bir şey "göze düz geliyorsa" önce onu gösterecek bir sayı arayın.
-
-Hepsinin sebebi ve çözümü `STIL_KITABI.md` dosyasının sonundaki tabloda. Motor artık bunlar için hazır parçalar içeriyor: 3B kol (`Arm3D`), pencere manzarası (`vistaMat`), tek parça delikli duvar (`holedWall`), ışık halesi ve gerçek gölgeler (`post.js`), ışık huzmesi (`beam`), 3B kandil (`kandil`).
-
-## Lisans
-
-Kod ve dokümanlar MIT lisanslı. Hikâyeleriniz, karakterleriniz ve sesiniz size aittir.
-
-`referans/` klasöründeki kolajlarda yer alan referans kareleri, sahiplerinin eseridir ve MIT lisansının kapsamında değildir. Yalnızca inceleme ve karşılaştırma amacıyla, küçük boyutta ve üzerine ölçüm işlenerek konmuştur. Referans videolarını yalnızca çalışma için kullanın; yeniden yayınlamayın.
-
----
-
-### English (short)
-
-Egg-head 2D characters in a 3D world, made from code with Claude:
-
-- three.js world, Canvas 2D character cards with lidded eyes and ten expressions
-- an own ink-outline, lens-blur and bloom pass; real cast shadows, the flat characters' included
-- frame-exact capture with puppeteer and ffmpeg
-
-There is no Remotion and no Blender. The style is measured: 10 reference Shorts frame by frame (camera, light, glow, colour families, line widths, faces), with the target ranges in `STIL_KITABI.md` and `analiz/`, raw numbers in `analiz/veri/` and annotated reference sheets in `referans/`.
-
-The sample story is in `stories/is-odasi` (finished video: `ornek/is-odasi.mp4`). Start with `SKILL.md`; Codex and other agents get there through `AGENTS.md`. Setup: `cd engine && npm install`, `pip install -r requirements.txt`, ffmpeg, Chrome (or `CHROME_PATH`).
+`docs/referans/` klasöründeki kolajlarda yer alan referans kareleri sahiplerinin eseridir, MIT kapsamında değildir; yalnızca inceleme amacıyla, küçük boyutta ve üzerine ölçüm işlenerek konmuştur. Referans videoları yalnızca çalışmak için kullanın, yeniden yayınlamayın.

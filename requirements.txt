@@ -1,7 +1,7 @@
 # Python 3.10+
-# audio/mix.py, tools/zarf.py, tools/bosluk_kes.py
+# engine/audio/mix.py, tools/hizala.py, tools/birlestir.py, tools/bosluk_kes.py, tools/zarf.py, tools/olc.py
 numpy
-# tools/kelime_saat.py (Whisper word times)
-torch
-transformers
-librosa
+# İsteğe bağlı: tools/kelime_saat.py (Whisper ile kelime saatleri). Hugging Face erişimi yoksa tools/hizala.py kullanın.
+# torch
+# transformers
+# librosa

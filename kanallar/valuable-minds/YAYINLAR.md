@@ -1,0 +1,17 @@
+# Valuable Minds: yapılan videolar
+
+| Kod | Hikâye | Klasör | Durum | Not |
+|---|---|---|---|---|
+| F01 | Scooter'ın duran noktası (Duran Tekerlek) | başka oturumda yapıldı, bu repoda yok | Yayında | İlk video. Proje dosyası bulunursa `stories/duran-tekerlek/` altına eklenmeli |
+| F02 | Uyurken daha hızlısın (Gece Daha Hızlı) | başka oturumda yapıldı, bu repoda yok | Planlandı | 48,5 sn. Anlatıcı Jarnathan, komşu Earl "Bubba Marshal". Açıklamada "classics" yazım hatası düzeltilmeli |
+| F04 | Sandalye meydan okuması | `stories/sandalye-meydan-okumasi/` | 2 Aralık 2026, 20:00 (TSİ) planlı: https://youtube.com/shorts/6aMfTZj0-zE | Planlanan dosya koyu v4. Parlak v5 (ölçümle referans aralığına getirilmiş) hazır, değiştirilip değiştirilmeyeceği Abdullah'ta |
+
+F01 ve F02'nin proje dosyaları (story.js, ses, kelime saatleri) başka bir sohbette üretildi; elinizde zip olarak varsa `stories/` altına açıp bu tabloyu güncelleyin.
+
+## F04 sürümleri
+
+| Sürüm | Ne değişti |
+|---|---|
+| v1–v3 | Kadraj, kamera savruluşları, efekt sesleri, "WHY?" yazısı |
+| v4 | Efektler duyulur seviyede, 28. ve 36. saniyedeki sesler düzeltildi. YouTube'a yüklenen hâl |
+| v5 | Parlaklık referansa getirildi: parlaklık 35→45, karanlık alan %54→%24, siyah leke %12→%3. Mac'te 2 dakikada render edildi |

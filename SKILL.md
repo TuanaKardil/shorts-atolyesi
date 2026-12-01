@@ -1,13 +1,27 @@
 ---
-name: yumurta-stili
-description: Make a 30-65 s vertical story Short in the "egg-head" style (flat white egg-head cartoon cards with a plum outline and lidded eyes in a saturated 3D world with black ink lines, visible light sources with bloom and real cast shadows, gliding camera that never stops, whip zooms with motion blur, one-word captions, voice narration with the "You see / Bakın" pivot) using three.js + Canvas 2D + puppeteer frame capture. No Remotion, no Blender. Use when the user asks for a short "in the egg-head style", "yumurta kafa stiliyle" or "like the İs Odası short".
+name: shorts-atolyesi
+description: Make a 30-65 s vertical story Short in the "egg-head" style (flat white egg-head cartoon cards with a plum outline and lidded eyes in a saturated 3D world with black ink lines, visible light sources with bloom and real cast shadows, gliding camera that never stops, whip zooms with motion blur, one-word captions, voice narration with the "You see / Bakın" pivot) using three.js + Canvas 2D + puppeteer frame capture. No Remotion, no Blender. Channel rules (language, voices, captions, units, title format) come from kanallar/<kanal>/KANAL.md. Use when the user asks for a short "in the egg-head style", "yumurta kafa stiliyle", for one of the channels in kanallar/, or "like the İs Odası / sandalye short".
 ---
 
 # Egg-head story Short (three.js + Canvas 2D, frame capture)
 
-Sample: `stories/is-odasi/` (38.8 s, Turkish, Mimar Sinan's soot room, AI Studio voice trimmed and sped up ×1.3). The finished video is `ornek/is-odasi.mp4`.
+## Start here
 
-Measured style targets: `STIL_KITABI.md` (summary) and `analiz/` (seven reports, raw numbers in `analiz/veri/`). Annotated reference frames: `referans/`. Read the style book before writing anything.
+1. **Which channel?** Every story belongs to a channel in `kanallar/`. Read `kanallar/<kanal>/KANAL.md` first: language, voices, settings, units, caption style, title and description format, reference channel. Where it disagrees with this file, the channel wins. A new channel: `docs/YENI_KANAL.md`.
+2. **Which story?** A channel may keep a story list in `kanallar/<kanal>/hikayeler/` (Valuable Minds: F01–F30, the 2026 version is the master).
+3. Then follow the pipeline below. Details live in `docs/`: `SES.md` (voice, timing, music, effects), `RENDER.md` (render on your own Mac), `OLCUM.md` (measure against the reference channel), `YAYIN.md` (upload checklist), `YAPILACAKLAR.md` (approved work still to do).
+
+Samples:
+- `stories/sandalye-meydan-okumasi/` (Valuable Minds F04, English, 40.4 s, two ElevenLabs voices, American café at night, explanation with a dimming room, comic effects, "WHY?" overlay). The most up-to-date example: copy this one.
+- `stories/is-odasi/` (38.8 s, Turkish, Mimar Sinan's soot room, AI Studio voice trimmed and sped up ×1.3). The finished video is `ornek/is-odasi.mp4`.
+
+Measured style targets: `docs/STIL_KITABI.md` (summary) and `docs/analiz/` (seven reports, raw numbers in `docs/analiz/veri/`). Annotated reference frames: `docs/referans/`. Read the style book before writing anything.
+
+## Working with the channel owner
+
+- Ask before spending credits (ElevenLabs, Higgsfield) and before anything public: uploading, scheduling, replacing a video, posting a comment.
+- On their computer: never download or run tools from untrusted sites. If something is missing (ffmpeg, Node), tell them the official install command.
+- Deliver the full-size video and say in one line what changed. Ask one question at most.
 
 ## Rules
 
@@ -19,16 +33,36 @@ Measured style targets: `STIL_KITABI.md` (summary) and `analiz/` (seven reports,
 - The camera never stands still. Holds creep in about 0.25 %/frame and truck sideways (`drift`). At most one or two hard cuts per Short.
 - The hook is three or four pictures in the first 5 s, one per phrase of the first sentence (9 of the 10 reference videos do this). In frame 0 the character is already doing something with the story's key object. One long shot of a standing character is not a hook.
 - A hand that touches something must really touch it. If the thing is a 3D object (a pen on paper, a stirring stick, a lamp), that arm is an `Arm3D`, not a drawn arm.
-- The light has a source you can see. Every set has ONE key light that is in the picture or plainly implied (a lamp, a window, the moon). It is warm against a cool fill (or the reverse) and it casts real shadows, the characters' included. Flat, even light is the most common reason a render looks cheap (contrast below 0.57 is flatter than every reference; `analiz/isik.md`).
-- Faces follow the measured anatomy (`analiz/karakter.md`): a head wider than tall that is NOT an ellipse (pointed crown, fuller jaw, a bulge toward the side it looks at), an outline about three times heavier underneath than on top, eyes as the lower half of a dark disc hanging from a lid line and 0.28 head widths apart (not dots, not far apart), brows above them, the whole face slid toward where the character looks, 3.5 heads tall. The head's shade is a pale lavender crescent (about x0.89), never grey. Expressions change with the beat (a wide-eyed shock, a smug half-lid, a grin with teeth), not once per scene.
+- The light has a source you can see. Every set has ONE key light that is in the picture or plainly implied (a lamp, a window, the moon). It is warm against a cool fill (or the reverse) and it casts real shadows, the characters' included. Flat, even light is the most common reason a render looks cheap (contrast below 0.57 is flatter than every reference; `docs/analiz/isik.md`).
+- Faces follow the measured anatomy (`docs/analiz/karakter.md`): a head wider than tall that is NOT an ellipse (pointed crown, fuller jaw, a bulge toward the side it looks at), an outline about three times heavier underneath than on top, eyes as the lower half of a dark disc hanging from a lid line and 0.28 head widths apart (not dots, not far apart), brows above them, the whole face slid toward where the character looks, 3.5 heads tall. The head's shade is a pale lavender crescent (about x0.89), never grey. Expressions change with the beat (a wide-eyed shock, a smug half-lid, a grin with teeth), not once per scene.
 - A character that is not acting stands still: no idle bob, no breathing loop. It blinks every 0.9-2.4 s, four frames long (half, shut, shut, half), and once across every change of expression: `blinkAt(t, seed, [swap times])`. Acting lands two frames BEFORE its word.
-- Lines: the world's ink is thin (3.4 px near, 2.2 px far at 1080 wide; creases thinner still) and is drawn before the lens blur. Painted texture lines (stone joints, plank gaps) are thinner and lighter than the ink: a dark tint of the surface, never black. The characters' own outline is the heaviest line in the frame. Targets: `analiz/cizgi.md`.
-- Colour: warm and cool share the picture. Over a whole reference video about half the colour is warm and 40 % is blue; no reference has less than a sixth of blue. A set where one hue family holds 90 % (orange walls under orange light) is outside the style: give the walls a cool colour, or let the night be the ambient colour and the lamps make warm POOLS. A shadow is about half as bright as the lit part of the same surface and keeps its hue or goes cooler, never brown. Targets: `analiz/renk.md`.
+- Lines: the world's ink is thin (3.4 px near, 2.2 px far at 1080 wide; creases thinner still) and is drawn before the lens blur. Painted texture lines (stone joints, plank gaps) are thinner and lighter than the ink: a dark tint of the surface, never black. The characters' own outline is the heaviest line in the frame. Targets: `docs/analiz/cizgi.md`.
+- Colour: warm and cool share the picture. Over a whole reference video about half the colour is warm and 40 % is blue; no reference has less than a sixth of blue. A set where one hue family holds 90 % (orange walls under orange light) is outside the style: give the walls a cool colour, or let the night be the ambient colour and the lamps make warm POOLS. A shadow is about half as bright as the lit part of the same surface and keeps its hue or goes cooler, never brown. Targets: `docs/analiz/renk.md`.
 - A lamp's glow is broad and flat (still a third of its strength 40 px from the source at 1080 wide), and only light sources glow. A lamp the camera comes close to also carries a weak, wide halo at its own depth (`kandil({ halo })`, or `glow()` for another lamp). About a third of the medium shots are framed past something close to the lens, which the lens blurs.
+
+## Picture quality rules (set with the user after the first two videos)
+
+- Final renders are always full size, 1080×1920 (`node render.mjs <story>` without `--scale`). A `--scale=0.5` file is a draft and is never delivered as the video.
+- Every shot keeps at least one whole face in frame. A character that would be cut by the frame edge is moved, hidden or faded out (`mat.opacity`), never left half in.
+- Nothing in the foreground covers more than a third of the frame.
+- The key light is never behind the characters: put the lamp in front of or beside them, so faces are lit, not silhouetted.
+- On-screen graphics stay inside the safe area: x 8–84 % (the right edge holds YouTube's buttons), y 10–64 % (captions sit at 70 %). Labels and arrows must never be cut by the frame edge.
+- Captions: big (size 86–96 at 1080 wide), heavy dark outline (about a quarter of the size), one word at a time. Colour and font are the channel's signature and come from `kanallar/<kanal>/kanal.js` (`export const KANAL = '<kanal>'` in the story). Fonts ship in `engine/fonts/`, so every machine renders the same. A story can still override any key with `export const CAPTION = {...}`.
+- Two light moods per video at least (two sets, or a room that dims for the explanation).
+- The video ends on a character, never on an empty set.
+- No brands, logos or real shop names on screen, in any channel.
+- Language, units and the kind of places are channel rules (`KANAL.md`). Valuable Minds: English, American Hollywood-style places, imperial units spoken with metric in brackets on screen. Turkish speed is "km/sa", not "km/s".
+- Brightness and darkness are measured, not guessed: `python tools/olc.py <video> kanallar/<kanal>/referans_olcum.json` (`docs/OLCUM.md`). The grade has `gamma` (< 1 opens the darks, whites stay put), `lift`, `contrast`, `vignette`.
+
+## Voice timing without Whisper
+
+When Hugging Face can't be reached, `tools/hizala.py <voice> <script.txt> <out.json>` gives the same `words.json` from the known script: it finds the pauses and snaps punctuation to them. `tools/birlestir.py` inserts a character's line (a second voice) into the narrator take after a given word. The whole two-voice chain is in `docs/SES.md`.
+
+Word lookups count lowercase words without punctuation ("It's" = "its"). `W('his', 5)` is the fifth "his": count in `words.json`, never guess (F04 pinned "his" and "feet" to their first use by mistake).
 
 ## Pipeline
 
-1. **Targets.** Read `STIL_KITABI.md`, then the report for whatever you are about to build (`analiz/isik.md` before lighting a set, `analiz/karakter.md` before a new character). The numbers were measured on 10 reference Shorts and on the sample; `referans/` shows them drawn on real frames (line widths by colour, a lamp's glow rings, hue-family bars, face proportions, camera motion). Never copy a reference story, character or frame; only the numbers.
+1. **Targets.** Read `docs/STIL_KITABI.md`, then the report for whatever you are about to build (`docs/analiz/isik.md` before lighting a set, `docs/analiz/karakter.md` before a new character). The numbers were measured on 10 reference Shorts and on the sample; `docs/referans/` shows them drawn on real frames (line widths by colour, a lamp's glow rings, hue-family bars, face proportions, camera motion). Never copy a reference story, character or frame; only the numbers.
 2. **Topic and facts.** One surprising true story with a physical or social mechanism, plus an everyday analogy that explains it. Write the facts and sources at the top of `stories/<name>/SCRIPT.md`.
 3. **Script.** 30-65 s. Measured pace is 3.7 words/s in English; 2.4-2.9 words/s in Turkish reads the same. Beats:
    1. Paradox hook at 0.0 s.
@@ -70,7 +104,9 @@ Measured style targets: `STIL_KITABI.md` (summary) and `analiz/` (seven reports,
    - **Camera:** `new CamPath(keys)`. A key is `{ t, pos, look, fov, move:'glide'|'whip'|'cut', dur, creep }`. A whip between sets more than 30 m apart becomes a whip PAN automatically. `cp.kick(t)` gives impact shakes.
    - **Look per beat:** `{ focus, coc, range, sat, lift, tint, flash, blur, bloom, vignette }`. `blur: 16` on whip frames.
    - **FX:** `Smoke` wisps (path(u,t)), `ribbon` (wind), `beam` (light), `glow`. All on layer 1, so the world ink skips them.
-   - **CUES:** `{ t, type, dur }` for `audio/mix.py`. Types: whoosh, rise, lock, shutters, wind, cut, simmer, boom, scrape, stir, pen, shimmer, lamps. Pin every `dur` to words too. `mix.py` takes the set changes for the score from the first three `whoosh` cues, so use another type (`rise`) for extra swooshes.
+   - **CUES:** `{ t, type, dur, gain }` for `audio/mix.py`. Types: whoosh, rise, lock, shutters, wind, cut, simmer, boom, scrape, stir, pen, shimmer, lamps, creak, boing, shutter, stamp, kettle, crickets, trombone, scratch, whistle, slide, crack, gasp, fanfare, rimshot, strain, rec, pop, ding, buzz, thud, laugh, cheer. Pin every `dur` to words too. `{ type: 'score', name: 'cafe' }` picks the music; `{ type: 'sfxlevel', db: 2 }` makes the effects clearly audible (F04). `mix.py` takes the set changes for the hicaz score from the first three `whoosh` cues, so use another type (`rise`) for extra swooshes.
+   - **Overlays:** `export function overlay(g, t, ctx)` draws on top of the frame after the captions: a REC frame, rule pictograms, a big "WHY?" at a slow moment so viewers stay (F04). Keep them in the safe area.
+   - **Characters seen only in some shots:** show them by time windows tied to words, not by camera position (a camera-x threshold left half-transparent ghosts on a swaying camera).
 6. **Stills before video.**
    ```bash
    node render.mjs <story> --stills=... --scale=0.5
@@ -98,7 +134,7 @@ Measured style targets: `STIL_KITABI.md` (summary) and `analiz/` (seven reports,
    node render.mjs <story> --scale=0.5
    node render.mjs <story> --stills=<one second per set and per beat> --scale=0.5
    ```
-   Put the stills next to the sheets in `referans/` and go through `STIL_KITABI.md` → "Örnek videonun ölçümü":
+   Put the stills next to the sheets in `docs/referans/` and go through `docs/STIL_KITABI.md` → "Örnek videonun ölçümü":
    - the camera never stands still (every hold creeps in, a whip has motion blur);
    - every set shows its light source; warm and cool share the frame (no set more than ~75 % warm);
    - a shadow is about half the brightness of the lit part of the same surface, and bluish or violet, never brown;
@@ -113,9 +149,18 @@ Measured style targets: `STIL_KITABI.md` (summary) and `analiz/` (seven reports,
    python audio/mix.py stories/<story>
    ```
    - Music sits about 17 dB under the voice and is ducked another 45 % while the voice is active.
-   - Effects sit about 11 dB under the voice.
+   - Effects: default 16 dB under the voice, which was too quiet for comedy. Raise with `sfxlevel`, then trim single cues with `gain`. Listen to every effect; two effects on the same beat mask each other.
    - Loudnorm to -14 LUFS, TP -2.3.
-9. **Final.** `node render.mjs <story>` writes `out/<name>.mp4` (1080×1920, crf 16, AAC 256k).
+9. **Final.** `bash scripts/render.sh <story> 3` (or `render.command` on a Mac, or `node render.mjs <story>`) writes `out/<name>.mp4` (1080×1920, crf 16, AAC 256k). About 2 minutes on a Mac for 40 s; see `docs/RENDER.md`.
+10. **Measure and publish.** `python tools/olc.py` against the channel's reference, then the checklist in `docs/YAYIN.md`. Log the video in `kanallar/<kanal>/YAYINLAR.md`.
+
+## Gotchas from F04 (sandalye)
+
+- **Camera too close.** Heads were cut by the frame and side characters peeked in at the edges. Close-ups go to one side of the frame, and every hold is checked on its LAST second.
+- **Whip pans between far sets** left empty navy frames. Between sets 60 m apart a hard cut reads better.
+- **A spot that blows out the floor.** Explanation spot at intensity 7 and 17° was enough.
+- **Effects too quiet** because the mixer normalised all effects together; `sfxlevel` and per-cue `gain` fixed it.
+- **Dark picture.** Measured 35 brightness against the reference's 47; `gamma .8`, lighter floor and walls and a weaker vignette fixed it in one round (`docs/OLCUM.md`).
 
 ## Gotchas (all hit while making İs Odası)
 
@@ -127,7 +172,7 @@ Measured style targets: `STIL_KITABI.md` (summary) and `analiz/` (seven reports,
 - **Smoke.** Dark smoke vanishes on a night background. Use light warm grey `#b9adb8`, many small points (n 80, size .5, alpha .3) and a wavy path, or it reads as rain.
 - **Whips between sets.** Interpolating positions 100 m apart flies through empty space and gives navy frames. Use the whip pan (built in), with 16 blur samples; 8 shows ghost copies.
 - **Turkish word lookups.** `toLocaleLowerCase('tr-TR')` turns "İs" into "is" and "Ve" into "ve", so `W('İs')` returns the FIRST "is". Pin to a unique neighbouring word (`W('kazınıyor,') - .16`).
-- **Font.** Captions use Segoe UI Black. Arial Rounded has no ğ/ş.
+- **Font.** Use fonts from `engine/fonts/` (loaded by the channel profile) so the Mac and the cloud render the same. For Turkish, check ğ/ş/İ: Arial Rounded has no ğ/ş.
 - **Orbiting vs panning.** Drifting only the camera position orbits the subject and doesn't read as a pan. Move the look point with it (truck).
 - **Paper / props drawn on canvases.** Redraw only when the value changes (a `drawn` key) or capture slows down.
 - **Colours come out darker than painted.** The final pass has no sRGB encode, so a canvas colour is shown as its linear value. Whites stay white, mid-tones sink. Use `D()` in paintings, and an unlit `MeshBasicMaterial` for things that must stay pale (the paper turned orange under a warm sun as a Lambert material).

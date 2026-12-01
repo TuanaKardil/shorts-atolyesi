@@ -1,0 +1,725 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.11,
+   "end": 0.356
+  },
+  {
+   "word": "man",
+   "start": 0.356,
+   "end": 0.601
+  },
+  {
+   "word": "isn't",
+   "start": 0.601,
+   "end": 0.847
+  },
+  {
+   "word": "tied",
+   "start": 0.847,
+   "end": 1.093
+  },
+  {
+   "word": "to",
+   "start": 1.093,
+   "end": 1.339
+  },
+  {
+   "word": "his",
+   "start": 1.339,
+   "end": 1.584
+  },
+  {
+   "word": "chair,",
+   "start": 1.584,
+   "end": 1.83
+  },
+  {
+   "word": "but",
+   "start": 2.1,
+   "end": 2.312
+  },
+  {
+   "word": "he",
+   "start": 2.312,
+   "end": 2.524
+  },
+  {
+   "word": "can't",
+   "start": 2.524,
+   "end": 2.736
+  },
+  {
+   "word": "stand",
+   "start": 2.736,
+   "end": 2.948
+  },
+  {
+   "word": "up.",
+   "start": 2.948,
+   "end": 3.16
+  },
+  {
+   "word": "You",
+   "start": 3.67,
+   "end": 3.91
+  },
+  {
+   "word": "see,",
+   "start": 3.91,
+   "end": 4.15
+  },
+  {
+   "word": "his",
+   "start": 4.41,
+   "end": 4.611
+  },
+  {
+   "word": "friends",
+   "start": 4.611,
+   "end": 4.812
+  },
+  {
+   "word": "film",
+   "start": 4.812,
+   "end": 5.012
+  },
+  {
+   "word": "him",
+   "start": 5.012,
+   "end": 5.213
+  },
+  {
+   "word": "on",
+   "start": 5.213,
+   "end": 5.414
+  },
+  {
+   "word": "a",
+   "start": 5.414,
+   "end": 5.615
+  },
+  {
+   "word": "phone",
+   "start": 5.615,
+   "end": 5.815
+  },
+  {
+   "word": "and",
+   "start": 5.815,
+   "end": 6.016
+  },
+  {
+   "word": "set",
+   "start": 6.016,
+   "end": 6.217
+  },
+  {
+   "word": "one",
+   "start": 6.217,
+   "end": 6.618
+  },
+  {
+   "word": "challenge:",
+   "start": 6.618,
+   "end": 7.02
+  },
+  {
+   "word": "no",
+   "start": 7.4,
+   "end": 7.6
+  },
+  {
+   "word": "leaning",
+   "start": 7.6,
+   "end": 8.0
+  },
+  {
+   "word": "forward,",
+   "start": 8.0,
+   "end": 8.4
+  },
+  {
+   "word": "no",
+   "start": 8.69,
+   "end": 8.883
+  },
+  {
+   "word": "pulling",
+   "start": 8.883,
+   "end": 9.27
+  },
+  {
+   "word": "your",
+   "start": 9.27,
+   "end": 9.463
+  },
+  {
+   "word": "feet",
+   "start": 9.463,
+   "end": 9.657
+  },
+  {
+   "word": "back,",
+   "start": 9.657,
+   "end": 9.85
+  },
+  {
+   "word": "no",
+   "start": 10.25,
+   "end": 10.482
+  },
+  {
+   "word": "using",
+   "start": 10.482,
+   "end": 10.946
+  },
+  {
+   "word": "your",
+   "start": 10.946,
+   "end": 11.178
+  },
+  {
+   "word": "hands.",
+   "start": 11.178,
+   "end": 11.41
+  },
+  {
+   "word": "He",
+   "start": 11.86,
+   "end": 12.034
+  },
+  {
+   "word": "winks",
+   "start": 12.034,
+   "end": 12.209
+  },
+  {
+   "word": "at",
+   "start": 12.209,
+   "end": 12.383
+  },
+  {
+   "word": "the",
+   "start": 12.383,
+   "end": 12.557
+  },
+  {
+   "word": "camera.",
+   "start": 12.557,
+   "end": 13.08
+  },
+  {
+   "word": "Then",
+   "start": 13.53,
+   "end": 13.783
+  },
+  {
+   "word": "he",
+   "start": 13.783,
+   "end": 14.037
+  },
+  {
+   "word": "squeezes",
+   "start": 14.037,
+   "end": 14.543
+  },
+  {
+   "word": "his",
+   "start": 14.543,
+   "end": 14.797
+  },
+  {
+   "word": "legs,",
+   "start": 14.797,
+   "end": 15.05
+  },
+  {
+   "word": "his",
+   "start": 15.13,
+   "end": 15.428
+  },
+  {
+   "word": "face",
+   "start": 15.428,
+   "end": 15.725
+  },
+  {
+   "word": "turns",
+   "start": 15.725,
+   "end": 16.023
+  },
+  {
+   "word": "red,",
+   "start": 16.023,
+   "end": 16.32
+  },
+  {
+   "word": "and",
+   "start": 16.72,
+   "end": 16.906
+  },
+  {
+   "word": "nothing",
+   "start": 16.906,
+   "end": 17.278
+  },
+  {
+   "word": "happens.",
+   "start": 17.278,
+   "end": 17.65
+  },
+  {
+   "word": "He",
+   "start": 18.04,
+   "end": 18.232
+  },
+  {
+   "word": "tries",
+   "start": 18.232,
+   "end": 18.425
+  },
+  {
+   "word": "again.",
+   "start": 18.425,
+   "end": 18.81
+  },
+  {
+   "word": "Still",
+   "start": 19.23,
+   "end": 19.595
+  },
+  {
+   "word": "stuck.",
+   "start": 19.595,
+   "end": 19.96
+  },
+  {
+   "word": "Here's",
+   "start": 20.81,
+   "end": 21.35
+  },
+  {
+   "word": "why.",
+   "start": 21.35,
+   "end": 21.62
+  },
+  {
+   "word": "To",
+   "start": 22.34,
+   "end": 22.536
+  },
+  {
+   "word": "stand,",
+   "start": 22.536,
+   "end": 22.732
+  },
+  {
+   "word": "your",
+   "start": 22.732,
+   "end": 22.928
+  },
+  {
+   "word": "weight",
+   "start": 22.928,
+   "end": 23.123
+  },
+  {
+   "word": "has",
+   "start": 23.123,
+   "end": 23.319
+  },
+  {
+   "word": "to",
+   "start": 23.319,
+   "end": 23.515
+  },
+  {
+   "word": "end",
+   "start": 23.515,
+   "end": 23.711
+  },
+  {
+   "word": "up",
+   "start": 23.711,
+   "end": 23.907
+  },
+  {
+   "word": "over",
+   "start": 23.907,
+   "end": 24.298
+  },
+  {
+   "word": "your",
+   "start": 24.298,
+   "end": 24.494
+  },
+  {
+   "word": "feet.",
+   "start": 24.494,
+   "end": 24.69
+  },
+  {
+   "word": "While",
+   "start": 25.31,
+   "end": 25.527
+  },
+  {
+   "word": "you",
+   "start": 25.527,
+   "end": 25.743
+  },
+  {
+   "word": "sit,",
+   "start": 25.743,
+   "end": 25.96
+  },
+  {
+   "word": "it's",
+   "start": 26.32,
+   "end": 26.512
+  },
+  {
+   "word": "behind",
+   "start": 26.512,
+   "end": 26.898
+  },
+  {
+   "word": "them.",
+   "start": 26.898,
+   "end": 27.09
+  },
+  {
+   "word": "Normally",
+   "start": 27.82,
+   "end": 28.398
+  },
+  {
+   "word": "you",
+   "start": 28.398,
+   "end": 28.591
+  },
+  {
+   "word": "lean",
+   "start": 28.591,
+   "end": 28.784
+  },
+  {
+   "word": "forward",
+   "start": 28.784,
+   "end": 29.169
+  },
+  {
+   "word": "without",
+   "start": 29.169,
+   "end": 29.555
+  },
+  {
+   "word": "thinking,",
+   "start": 29.555,
+   "end": 29.94
+  },
+  {
+   "word": "and",
+   "start": 30.31,
+   "end": 30.531
+  },
+  {
+   "word": "that",
+   "start": 30.531,
+   "end": 30.752
+  },
+  {
+   "word": "swing",
+   "start": 30.752,
+   "end": 30.973
+  },
+  {
+   "word": "carries",
+   "start": 30.973,
+   "end": 31.415
+  },
+  {
+   "word": "your",
+   "start": 31.415,
+   "end": 31.636
+  },
+  {
+   "word": "weight",
+   "start": 31.636,
+   "end": 31.857
+  },
+  {
+   "word": "into",
+   "start": 31.857,
+   "end": 32.299
+  },
+  {
+   "word": "place.",
+   "start": 32.299,
+   "end": 32.52
+  },
+  {
+   "word": "It's",
+   "start": 33.0,
+   "end": 33.217
+  },
+  {
+   "word": "like",
+   "start": 33.217,
+   "end": 33.433
+  },
+  {
+   "word": "a",
+   "start": 33.433,
+   "end": 33.65
+  },
+  {
+   "word": "phone",
+   "start": 33.65,
+   "end": 33.867
+  },
+  {
+   "word": "sliding",
+   "start": 33.867,
+   "end": 34.3
+  },
+  {
+   "word": "off",
+   "start": 34.3,
+   "end": 34.517
+  },
+  {
+   "word": "a",
+   "start": 34.517,
+   "end": 34.733
+  },
+  {
+   "word": "table:",
+   "start": 34.733,
+   "end": 34.95
+  },
+  {
+   "word": "it",
+   "start": 35.46,
+   "end": 35.679
+  },
+  {
+   "word": "stays",
+   "start": 35.679,
+   "end": 35.898
+  },
+  {
+   "word": "put",
+   "start": 35.898,
+   "end": 36.117
+  },
+  {
+   "word": "while",
+   "start": 36.117,
+   "end": 36.336
+  },
+  {
+   "word": "its",
+   "start": 36.336,
+   "end": 36.555
+  },
+  {
+   "word": "weight",
+   "start": 36.555,
+   "end": 36.775
+  },
+  {
+   "word": "is",
+   "start": 36.775,
+   "end": 36.994
+  },
+  {
+   "word": "over",
+   "start": 36.994,
+   "end": 37.432
+  },
+  {
+   "word": "the",
+   "start": 37.432,
+   "end": 37.651
+  },
+  {
+   "word": "table,",
+   "start": 37.651,
+   "end": 37.87
+  },
+  {
+   "word": "and",
+   "start": 38.31,
+   "end": 38.554
+  },
+  {
+   "word": "falls",
+   "start": 38.554,
+   "end": 38.799
+  },
+  {
+   "word": "once",
+   "start": 38.799,
+   "end": 39.043
+  },
+  {
+   "word": "the",
+   "start": 39.043,
+   "end": 39.288
+  },
+  {
+   "word": "weight",
+   "start": 39.288,
+   "end": 39.532
+  },
+  {
+   "word": "passes",
+   "start": 39.532,
+   "end": 40.021
+  },
+  {
+   "word": "the",
+   "start": 40.021,
+   "end": 40.266
+  },
+  {
+   "word": "edge.",
+   "start": 40.266,
+   "end": 40.51
+  },
+  {
+   "word": "The",
+   "start": 41.29,
+   "end": 41.469
+  },
+  {
+   "word": "man",
+   "start": 41.469,
+   "end": 41.648
+  },
+  {
+   "word": "finally",
+   "start": 41.648,
+   "end": 42.185
+  },
+  {
+   "word": "leans",
+   "start": 42.185,
+   "end": 42.364
+  },
+  {
+   "word": "forward",
+   "start": 42.364,
+   "end": 42.722
+  },
+  {
+   "word": "a",
+   "start": 42.722,
+   "end": 42.901
+  },
+  {
+   "word": "little,",
+   "start": 42.901,
+   "end": 43.08
+  },
+  {
+   "word": "and",
+   "start": 43.35,
+   "end": 43.532
+  },
+  {
+   "word": "up",
+   "start": 43.532,
+   "end": 43.715
+  },
+  {
+   "word": "he",
+   "start": 43.715,
+   "end": 43.898
+  },
+  {
+   "word": "goes.",
+   "start": 43.898,
+   "end": 44.08
+  },
+  {
+   "word": "Weak",
+   "start": 44.85,
+   "end": 45.051
+  },
+  {
+   "word": "muscles",
+   "start": 45.051,
+   "end": 45.453
+  },
+  {
+   "word": "never",
+   "start": 45.453,
+   "end": 45.855
+  },
+  {
+   "word": "nailed",
+   "start": 45.855,
+   "end": 46.256
+  },
+  {
+   "word": "him",
+   "start": 46.256,
+   "end": 46.457
+  },
+  {
+   "word": "to",
+   "start": 46.457,
+   "end": 46.658
+  },
+  {
+   "word": "that",
+   "start": 46.658,
+   "end": 46.859
+  },
+  {
+   "word": "chair.",
+   "start": 46.859,
+   "end": 47.06
+  },
+  {
+   "word": "His",
+   "start": 47.65,
+   "end": 47.867
+  },
+  {
+   "word": "weight",
+   "start": 47.867,
+   "end": 48.084
+  },
+  {
+   "word": "was",
+   "start": 48.084,
+   "end": 48.301
+  },
+  {
+   "word": "in",
+   "start": 48.301,
+   "end": 48.519
+  },
+  {
+   "word": "the",
+   "start": 48.519,
+   "end": 48.736
+  },
+  {
+   "word": "wrong",
+   "start": 48.736,
+   "end": 48.953
+  },
+  {
+   "word": "place.",
+   "start": 48.953,
+   "end": 49.17
+  }
+ ],
+ "duration": 49.502
+}
