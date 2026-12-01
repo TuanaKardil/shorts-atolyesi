@@ -1,0 +1,147 @@
+{
+ "DUR": 29.433333333333334,
+ "cues": [
+  {
+   "t": 1.03,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.14,
+   "type": "whoosh"
+  },
+  {
+   "t": 25.48,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.15,
+   "type": "cut"
+  },
+  {
+   "t": 1.14,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 1.72,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 2.63,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 4.4,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 6.84,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 8.51,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 9.53,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 10.51,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 12.73,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 14.25,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 15.82,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 17.31,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 19.06,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 20.63,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 27.45,
+   "type": "rise",
+   "dur": 0.3,
+   "gain": 0.8
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -6
+  },
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 12.2
+  },
+  {
+   "t": 20.93,
+   "type": "wind",
+   "dur": 8.503333333333334
+  },
+  {
+   "t": 5.92,
+   "type": "shutters"
+  },
+  {
+   "t": 9.01,
+   "type": "pen",
+   "dur": 1.6
+  },
+  {
+   "t": 14.99,
+   "type": "boom"
+  },
+  {
+   "t": 24.75,
+   "type": "shimmer"
+  },
+  {
+   "t": 28.29,
+   "type": "shimmer"
+  }
+ ]
+}

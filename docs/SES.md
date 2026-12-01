@@ -38,6 +38,7 @@ python ../../tools/zarf.py voice/voice.wav voice/env.json
 | `birlestir.py <anlatıcı> <anlatıcı_kelimeler.json> <replik> <hangi_kelimeden_sonra> <çıktı> [boşluk]` | Yan karakterin repliğini anlatıcının içine, verilen kelimeden sonraki sessizliğin ortasından ekler; ses seviyelerini eşitler |
 | `bosluk_kes.py <ses> <kelimeler.json> <çıktı> [tempo]` | Uzun sessizlikleri kısaltır (cümle sonu .22, virgül .14, cümle içi .09 sn), sonra hızlandırır |
 | `zarf.py <ses> <env.json>` | Dudak hareketi için kare başına ses zarfı |
+| `hizala_ps.py <ses> <metin> <çıktı.json> [yazım.json]` | Pocketsphinx ile akustik hizalama (Whisper yokken `hizala.py`'den daha isabetli, cümle içinde ~30 ms). Rakam ve özel adlar için `yazım.json`: `{"1991": "nineteen ninety one"}`. `pip install pocketsphinx` gerekir |
 | `sahte_saat.py <metin> <words.json> <env.json>` | Ses henüz yokken geçici kelime saatleri (sahneleri önceden kurmak için) |
 
 Kontrol: `words.json` içindeki son kelimenin bitişi ses dosyasının süresine yakın olmalı; ilk birkaç W() olayını kontrol karelerinde doğrulayın.

@@ -5,6 +5,7 @@
 | F01 | Scooter'ın duran noktası (Duran Tekerlek) | başka oturumda yapıldı, bu repoda yok | Yayında | İlk video. Proje dosyası bulunursa `stories/duran-tekerlek/` altına eklenmeli |
 | F02 | Uyurken daha hızlısın (Gece Daha Hızlı) | başka oturumda yapıldı, bu repoda yok | Planlandı | 48,5 sn. Anlatıcı Jarnathan, komşu Earl "Bubba Marshal". Açıklamada "classics" yazım hatası düzeltilmeli |
 | F04 | Sandalye meydan okuması | `stories/sandalye-meydan-okumasi/` | 2 Aralık 2026, 20:00 (TSİ) planlı: https://youtube.com/shorts/6aMfTZj0-zE | Planlanan dosya koyu v4. Parlak v5 (ölçümle referans aralığına getirilmiş) hazır, değiştirilip değiştirilmeyeceği Abdullah'ta |
+| H-Ötzi | Buz Adam (iki yürüyüşçü 5.300 yıllık adamı buluyor) | `stories/buz-adam/` | Render bekliyor (Tuana'nın Mac'i) | Tarih/gizem serisi. Anlatıcı Pauly (Brooklyn), ×1,25, 29,4 sn. Hızlı kurgu: ~1,2 sn'de bir yeni görüntü |
 
 F01 ve F02'nin proje dosyaları (story.js, ses, kelime saatleri) başka bir sohbette üretildi; elinizde zip olarak varsa `stories/` altına açıp bu tabloyu güncelleyin.
 

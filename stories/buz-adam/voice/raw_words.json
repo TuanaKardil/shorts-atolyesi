@@ -1,0 +1,500 @@
+{
+ "words": [
+  {
+   "word": "Two",
+   "start": 0.09,
+   "end": 0.297
+  },
+  {
+   "word": "hikers",
+   "start": 0.297,
+   "end": 0.711
+  },
+  {
+   "word": "thought",
+   "start": 0.711,
+   "end": 0.918
+  },
+  {
+   "word": "they",
+   "start": 0.918,
+   "end": 1.125
+  },
+  {
+   "word": "had",
+   "start": 1.125,
+   "end": 1.332
+  },
+  {
+   "word": "found",
+   "start": 1.332,
+   "end": 1.539
+  },
+  {
+   "word": "the",
+   "start": 1.539,
+   "end": 1.746
+  },
+  {
+   "word": "victim",
+   "start": 1.746,
+   "end": 2.161
+  },
+  {
+   "word": "of",
+   "start": 2.161,
+   "end": 2.368
+  },
+  {
+   "word": "a",
+   "start": 2.368,
+   "end": 2.575
+  },
+  {
+   "word": "recent",
+   "start": 2.575,
+   "end": 2.989
+  },
+  {
+   "word": "accident.",
+   "start": 2.989,
+   "end": 3.61
+  },
+  {
+   "word": "You",
+   "start": 4.41,
+   "end": 4.923
+  },
+  {
+   "word": "see,",
+   "start": 4.923,
+   "end": 5.435
+  },
+  {
+   "word": "in",
+   "start": 5.435,
+   "end": 5.947
+  },
+  {
+   "word": "1991,",
+   "start": 5.947,
+   "end": 6.46
+  },
+  {
+   "word": "Helmut",
+   "start": 6.86,
+   "end": 7.29
+  },
+  {
+   "word": "and",
+   "start": 7.29,
+   "end": 7.506
+  },
+  {
+   "word": "Erika",
+   "start": 7.506,
+   "end": 8.151
+  },
+  {
+   "word": "Simon",
+   "start": 8.151,
+   "end": 8.582
+  },
+  {
+   "word": "spotted",
+   "start": 8.582,
+   "end": 9.012
+  },
+  {
+   "word": "human",
+   "start": 9.012,
+   "end": 9.443
+  },
+  {
+   "word": "remains",
+   "start": 9.443,
+   "end": 9.873
+  },
+  {
+   "word": "emerging",
+   "start": 9.873,
+   "end": 10.519
+  },
+  {
+   "word": "from",
+   "start": 10.519,
+   "end": 10.734
+  },
+  {
+   "word": "ice",
+   "start": 10.734,
+   "end": 11.164
+  },
+  {
+   "word": "in",
+   "start": 11.164,
+   "end": 11.38
+  },
+  {
+   "word": "the",
+   "start": 11.38,
+   "end": 11.595
+  },
+  {
+   "word": "Alps.",
+   "start": 11.595,
+   "end": 11.81
+  },
+  {
+   "word": "At",
+   "start": 12.26,
+   "end": 12.595
+  },
+  {
+   "word": "first,",
+   "start": 12.595,
+   "end": 12.93
+  },
+  {
+   "word": "nobody",
+   "start": 13.12,
+   "end": 13.744
+  },
+  {
+   "word": "realized",
+   "start": 13.744,
+   "end": 14.368
+  },
+  {
+   "word": "just",
+   "start": 14.368,
+   "end": 14.576
+  },
+  {
+   "word": "how",
+   "start": 14.576,
+   "end": 14.784
+  },
+  {
+   "word": "old",
+   "start": 14.784,
+   "end": 14.992
+  },
+  {
+   "word": "the",
+   "start": 14.992,
+   "end": 15.2
+  },
+  {
+   "word": "discovery",
+   "start": 15.2,
+   "end": 16.032
+  },
+  {
+   "word": "was.",
+   "start": 16.032,
+   "end": 16.24
+  },
+  {
+   "word": "Scientific",
+   "start": 16.95,
+   "end": 17.592
+  },
+  {
+   "word": "dating",
+   "start": 17.592,
+   "end": 18.02
+  },
+  {
+   "word": "revealed",
+   "start": 18.02,
+   "end": 18.663
+  },
+  {
+   "word": "that",
+   "start": 18.663,
+   "end": 18.877
+  },
+  {
+   "word": "the",
+   "start": 18.877,
+   "end": 19.091
+  },
+  {
+   "word": "man",
+   "start": 19.091,
+   "end": 19.305
+  },
+  {
+   "word": "had",
+   "start": 19.305,
+   "end": 19.519
+  },
+  {
+   "word": "lived",
+   "start": 19.519,
+   "end": 19.947
+  },
+  {
+   "word": "more",
+   "start": 19.947,
+   "end": 20.161
+  },
+  {
+   "word": "than",
+   "start": 20.161,
+   "end": 20.375
+  },
+  {
+   "word": "five",
+   "start": 20.375,
+   "end": 20.59
+  },
+  {
+   "word": "thousand",
+   "start": 20.59,
+   "end": 21.018
+  },
+  {
+   "word": "years",
+   "start": 21.018,
+   "end": 21.232
+  },
+  {
+   "word": "earlier.",
+   "start": 21.232,
+   "end": 21.66
+  },
+  {
+   "word": "His",
+   "start": 22.39,
+   "end": 22.633
+  },
+  {
+   "word": "clothing,",
+   "start": 22.633,
+   "end": 23.12
+  },
+  {
+   "word": "tools",
+   "start": 23.7,
+   "end": 23.931
+  },
+  {
+   "word": "and",
+   "start": 23.931,
+   "end": 24.163
+  },
+  {
+   "word": "even",
+   "start": 24.163,
+   "end": 24.625
+  },
+  {
+   "word": "material",
+   "start": 24.625,
+   "end": 25.319
+  },
+  {
+   "word": "preserved",
+   "start": 25.319,
+   "end": 26.013
+  },
+  {
+   "word": "in",
+   "start": 26.013,
+   "end": 26.245
+  },
+  {
+   "word": "his",
+   "start": 26.245,
+   "end": 26.476
+  },
+  {
+   "word": "body",
+   "start": 26.476,
+   "end": 26.939
+  },
+  {
+   "word": "offered",
+   "start": 26.939,
+   "end": 27.633
+  },
+  {
+   "word": "researchers",
+   "start": 27.633,
+   "end": 28.327
+  },
+  {
+   "word": "a",
+   "start": 28.327,
+   "end": 28.558
+  },
+  {
+   "word": "rare",
+   "start": 28.558,
+   "end": 28.789
+  },
+  {
+   "word": "glimpse",
+   "start": 28.789,
+   "end": 29.021
+  },
+  {
+   "word": "into",
+   "start": 29.021,
+   "end": 29.483
+  },
+  {
+   "word": "Copper",
+   "start": 29.483,
+   "end": 29.946
+  },
+  {
+   "word": "Age",
+   "start": 29.946,
+   "end": 30.409
+  },
+  {
+   "word": "life.",
+   "start": 30.409,
+   "end": 30.64
+  },
+  {
+   "word": "The",
+   "start": 31.12,
+   "end": 31.279
+  },
+  {
+   "word": "ice",
+   "start": 31.279,
+   "end": 31.597
+  },
+  {
+   "word": "had",
+   "start": 31.597,
+   "end": 31.756
+  },
+  {
+   "word": "hidden",
+   "start": 31.756,
+   "end": 32.075
+  },
+  {
+   "word": "him",
+   "start": 32.075,
+   "end": 32.234
+  },
+  {
+   "word": "for",
+   "start": 32.234,
+   "end": 32.393
+  },
+  {
+   "word": "millennia,",
+   "start": 32.393,
+   "end": 32.87
+  },
+  {
+   "word": "and",
+   "start": 33.65,
+   "end": 33.853
+  },
+  {
+   "word": "its",
+   "start": 33.853,
+   "end": 34.055
+  },
+  {
+   "word": "retreat",
+   "start": 34.055,
+   "end": 34.461
+  },
+  {
+   "word": "finally",
+   "start": 34.461,
+   "end": 35.069
+  },
+  {
+   "word": "revealed",
+   "start": 35.069,
+   "end": 35.677
+  },
+  {
+   "word": "him.",
+   "start": 35.677,
+   "end": 35.88
+  },
+  {
+   "word": "What",
+   "start": 37.02,
+   "end": 37.207
+  },
+  {
+   "word": "looked",
+   "start": 37.207,
+   "end": 37.58
+  },
+  {
+   "word": "like",
+   "start": 37.58,
+   "end": 37.767
+  },
+  {
+   "word": "a",
+   "start": 37.767,
+   "end": 37.953
+  },
+  {
+   "word": "modern",
+   "start": 37.953,
+   "end": 38.327
+  },
+  {
+   "word": "tragedy",
+   "start": 38.327,
+   "end": 38.887
+  },
+  {
+   "word": "turned",
+   "start": 38.887,
+   "end": 39.26
+  },
+  {
+   "word": "out",
+   "start": 39.26,
+   "end": 39.447
+  },
+  {
+   "word": "to",
+   "start": 39.447,
+   "end": 39.633
+  },
+  {
+   "word": "be",
+   "start": 39.633,
+   "end": 39.82
+  },
+  {
+   "word": "a",
+   "start": 39.82,
+   "end": 40.007
+  },
+  {
+   "word": "window",
+   "start": 40.007,
+   "end": 40.38
+  },
+  {
+   "word": "into",
+   "start": 40.38,
+   "end": 40.753
+  },
+  {
+   "word": "prehistory.",
+   "start": 40.753,
+   "end": 41.5
+  }
+ ],
+ "duration": 41.874
+}
