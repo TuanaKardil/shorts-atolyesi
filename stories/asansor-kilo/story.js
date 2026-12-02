@@ -450,7 +450,7 @@ export function frame(t, ctx) {
     const sc = dyn.scale;
     if (carry) sc.visible = false; else { sc.visible = true; sc.position.set(MAN.x, 0, MAN.z); }
     // ---- his acting
-    const talk1 = t > A('"Okay') - .05 && t < T('happens') + .45, talk2 = t > A('"Record') - .05 && t < T('baby') + .45, talk = talk1 || talk2;
+    const talk1 = false, talk2 = t > A('"Record') - .05 && t < T('baby') + .45, talk = talk1 || talk2;
     let expr = 'smug', lookX = 0, lookY = 0;
     if (t < T('with')) { expr = 'smug'; lookX = .4; }
     else if (t < T('lost', 1)) { expr = 'focused'; lookY = .7; }
