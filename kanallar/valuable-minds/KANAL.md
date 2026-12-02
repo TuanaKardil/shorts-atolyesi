@@ -78,7 +78,7 @@ Yükleme, zamanlama ve yorum Abdullah onay verdikten sonra yapılır (`docs/YAYI
 
 ## Tuana'nın kalıcı kuralları (Aralık 2026, tarih ve gizem serisi)
 
-Her yeni videoda geçerli. Kanal artık tarih ve gizem hikâyeleri yapıyor; anlatıcı şimdilik ElevenLabs "Pauly - Brooklyn Wise Guy".
+Her yeni videoda geçerli. Kanal artık tarih ve gizem hikâyeleri yapıyor; anlatıcı ElevenLabs'teki kanalın kendi sesi "Berke", model Eleven v4 (Wow! sinyalinden itibaren; önceki iki videoda Pauly).
 
 - **Hikâye seçimi:** gizemli, "vay be" dedirten, merak uyandıran hikâyeler önce.
 - **Sıkıcı olmasın:** yaklaşık 1,2–2 sn'de bir yeni görüntü; bir sahnede, belgede ya da boş manzarada uzun durulmaz. Her planda hareket eden karakterler.

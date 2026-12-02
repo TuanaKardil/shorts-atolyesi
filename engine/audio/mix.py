@@ -323,6 +323,24 @@ for c in cues['cues']:
     elif ty == 'paper':                          # a page turned
         nb = int(.35 * SR); tt = np.arange(nb) / SR
         put(sfx, t0, band(noise(.35), 1500, 8000)[:nb] * np.sin(np.pi * tt / .35) ** 3 * (.6 + .4 * np.sin(2 * np.pi * 40 * tt)), .35)
+    elif ty == 'signal':                         # a radio signal rising out of static: hiss, then a pure warbling tone that swells
+        nb = int(d * SR); tt = np.arange(nb) / SR; k = np.clip(tt / max(.1, d * .5), 0, 1)
+        x = band(noise(d), 500, 6000)[:nb] * (.5 - .3 * k) + np.sin(2 * np.pi * (880 + 25 * np.sin(2 * np.pi * 6 * tt)) * tt) * k * .5
+        put(sfx, t0, x * np.minimum(1, np.minimum(tt / .1, (d - tt) / .25)), .35)
+    elif ty == 'printer':                        # a line printer: rapid hammering bursts, one line at a time
+        nb = int(d * SR); x = np.zeros(nb)
+        for i in range(int(d * 7)):
+            j = int(i / 7 * SR); m = int(.09 * SR); u = np.arange(m) / SR
+            x[j:j + m] += (band(noise(.09), 800, 6000)[:m] * (np.sin(2 * np.pi * 180 * u) > .6) * np.sin(np.pi * u / .09))[:max(0, min(m, nb - j))]
+        put(sfx, t0, x, .4)
+    elif ty == 'ticks':                          # a clock ticking a little fast (time passing)
+        for i in range(int(d * 4)):
+            nb = int(.03 * SR); tt = np.arange(nb) / SR
+            put(sfx, t0 + i / 4, np.sin(2 * np.pi * (2400 if i % 2 else 1900) * tt) * np.exp(-tt / .006), .5)
+    elif ty == 'beepbeep':                       # an alien radio "bee-boo-bee"
+        for i, f in enumerate((1200, 800, 1500)):
+            nb = int(.12 * SR); tt = np.arange(nb) / SR
+            put(sfx, t0 + i * .14, np.sin(2 * np.pi * f * tt + 4 * np.sin(2 * np.pi * 30 * tt)) * np.sin(np.pi * tt / .12), .3)
     elif ty == 'lamps':
         x = band(noise(d), 80, 600) * .25
         for _ in range(int(d * 3)):
@@ -331,7 +349,7 @@ for c in cues['cues']:
 
 # ------------------------------------------------------------------ ambience: a continuous bed per place
 # {type: 'amb', name, t, dur, gain}. Its own bus: ~17 dB under the voice ({type: 'amblevel', db}), dipped 30 % while the
-# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute, sea, duskSea, study, harbor.
+# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute, sea, duskSea, study, harbor, night, computer, space, office.
 amb = np.zeros(N)
 def bed(name, d):
     n = int(d * SR); tt = np.arange(n) / SR; ph = rng.uniform(0, 6.28, 4)
@@ -410,6 +428,29 @@ def bed(name, d):
         for k in range(int(d * .5)):             # a rope creak
             m = int(.4 * SR); u = np.arange(m) / SR; j = int(rng.uniform(0, max(.1, d - .5)) * SR)
             x[j:j + m] += (band(noise(.4), 300, 1200)[:m] * (np.sin(2 * np.pi * 30 * u) > .3) * np.sin(np.pi * u / .4) * .3)[:max(0, min(m, n - j))]
+        return x
+    if name == 'night':                          # a summer night in the country: crickets chirping in pulses, a soft breeze
+        x = band(noise(d), 200, 900)[:n] * .12
+        for v, (f, rate) in enumerate(((4300, 3.1), (4700, 2.6), (3900, 3.6))):
+            gate = (np.sin(2 * np.pi * rate * tt + ph[v]) > .2) * (np.sin(2 * np.pi * 30 * tt) > 0)
+            x += np.sin(2 * np.pi * f * tt) * gate * (.25 + .1 * np.sin(2 * np.pi * .2 * tt + v)) * .5
+        return x
+    if name == 'computer':                       # a 1970s computer room: fans, a hum, tape reels whirring, relays clicking
+        x = band(noise(d), 100, 3000)[:n] * .3 + sum(np.sin(2 * np.pi * 60 * k * tt) / k for k in range(1, 4)) * .08
+        x += np.sin(2 * np.pi * (180 + 30 * np.sin(2 * np.pi * .7 * tt)) * tt) * .04
+        for k in range(int(d * 3)):
+            j = int(rng.uniform(0, d) * SR); m = int(.015 * SR)
+            x[j:j + m] += (band(noise(.015), 1500, 6000)[:m] * np.exp(-np.arange(m) / (.003 * SR)) * .6)[:max(0, min(m, n - j))]
+        return x
+    if name == 'space':                          # deep space: a low drone with slow, shimmering overtones
+        x = sum(np.sin(2 * np.pi * f * tt + ph[i % 4]) * a for i, (f, a) in enumerate(((55, .5), (82.4, .3), (110.3, .2), (164.8, .1))))
+        x *= .7 + .3 * np.sin(2 * np.pi * .15 * tt); x += band(noise(d), 2000, 6000)[:n] * .04 * (1 + np.sin(2 * np.pi * .3 * tt))
+        return x
+    if name == 'office':                         # a modern office: air conditioning, soft keyboard taps
+        x = band(noise(d), 80, 1200)[:n] * .25
+        for k in range(int(d * 4)):
+            j = int(rng.uniform(0, d) * SR); m = int(.02 * SR)
+            x[j:j + m] += (band(noise(.02), 1000, 5000)[:m] * np.exp(-np.arange(m) / (.004 * SR)) * .35)[:max(0, min(m, n - j))]
         return x
     return np.zeros(n)
 for c in cues['cues']:

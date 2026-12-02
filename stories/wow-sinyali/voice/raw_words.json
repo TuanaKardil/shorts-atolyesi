@@ -1,0 +1,490 @@
+{
+ "words": [
+  {
+   "word": "In",
+   "start": 0.08,
+   "end": 0.389
+  },
+  {
+   "word": "1977,",
+   "start": 0.389,
+   "end": 0.697
+  },
+  {
+   "word": "a",
+   "start": 0.697,
+   "end": 1.006
+  },
+  {
+   "word": "telescope",
+   "start": 1.006,
+   "end": 1.931
+  },
+  {
+   "word": "caught",
+   "start": 1.931,
+   "end": 2.24
+  },
+  {
+   "word": "a",
+   "start": 2.24,
+   "end": 2.548
+  },
+  {
+   "word": "signal",
+   "start": 2.548,
+   "end": 3.165
+  },
+  {
+   "word": "from",
+   "start": 3.165,
+   "end": 3.474
+  },
+  {
+   "word": "space",
+   "start": 3.474,
+   "end": 3.782
+  },
+  {
+   "word": "so",
+   "start": 3.782,
+   "end": 4.091
+  },
+  {
+   "word": "strange",
+   "start": 4.091,
+   "end": 4.399
+  },
+  {
+   "word": "that",
+   "start": 4.399,
+   "end": 4.708
+  },
+  {
+   "word": "an",
+   "start": 4.708,
+   "end": 5.016
+  },
+  {
+   "word": "astronomer",
+   "start": 5.016,
+   "end": 6.25
+  },
+  {
+   "word": "wrote",
+   "start": 6.25,
+   "end": 6.559
+  },
+  {
+   "word": "one",
+   "start": 6.559,
+   "end": 7.176
+  },
+  {
+   "word": "word",
+   "start": 7.176,
+   "end": 7.484
+  },
+  {
+   "word": "next",
+   "start": 7.484,
+   "end": 7.793
+  },
+  {
+   "word": "to",
+   "start": 7.793,
+   "end": 8.101
+  },
+  {
+   "word": "it:",
+   "start": 8.101,
+   "end": 8.41
+  },
+  {
+   "word": "Wow!",
+   "start": 8.82,
+   "end": 9.58
+  },
+  {
+   "word": "You",
+   "start": 10.16,
+   "end": 10.53
+  },
+  {
+   "word": "see,",
+   "start": 10.53,
+   "end": 10.9
+  },
+  {
+   "word": "Ohio's",
+   "start": 10.98,
+   "end": 11.499
+  },
+  {
+   "word": "Big",
+   "start": 11.499,
+   "end": 11.759
+  },
+  {
+   "word": "Ear",
+   "start": 11.759,
+   "end": 12.018
+  },
+  {
+   "word": "telescope",
+   "start": 12.018,
+   "end": 12.796
+  },
+  {
+   "word": "was",
+   "start": 12.796,
+   "end": 13.056
+  },
+  {
+   "word": "listening",
+   "start": 13.056,
+   "end": 13.835
+  },
+  {
+   "word": "to",
+   "start": 13.835,
+   "end": 14.094
+  },
+  {
+   "word": "the",
+   "start": 14.094,
+   "end": 14.354
+  },
+  {
+   "word": "sky",
+   "start": 14.354,
+   "end": 14.613
+  },
+  {
+   "word": "for",
+   "start": 14.613,
+   "end": 14.873
+  },
+  {
+   "word": "alien",
+   "start": 14.873,
+   "end": 15.392
+  },
+  {
+   "word": "messages.",
+   "start": 15.392,
+   "end": 16.17
+  },
+  {
+   "word": "On",
+   "start": 16.57,
+   "end": 16.825
+  },
+  {
+   "word": "August",
+   "start": 16.825,
+   "end": 17.335
+  },
+  {
+   "word": "fifteenth,",
+   "start": 17.335,
+   "end": 17.845
+  },
+  {
+   "word": "it",
+   "start": 17.845,
+   "end": 18.1
+  },
+  {
+   "word": "picked",
+   "start": 18.1,
+   "end": 18.61
+  },
+  {
+   "word": "up",
+   "start": 18.61,
+   "end": 18.865
+  },
+  {
+   "word": "a",
+   "start": 18.865,
+   "end": 19.12
+  },
+  {
+   "word": "burst",
+   "start": 19.12,
+   "end": 19.375
+  },
+  {
+   "word": "thirty",
+   "start": 19.375,
+   "end": 19.885
+  },
+  {
+   "word": "times",
+   "start": 19.885,
+   "end": 20.395
+  },
+  {
+   "word": "louder",
+   "start": 20.395,
+   "end": 20.905
+  },
+  {
+   "word": "than",
+   "start": 20.905,
+   "end": 21.16
+  },
+  {
+   "word": "the",
+   "start": 21.16,
+   "end": 21.415
+  },
+  {
+   "word": "background",
+   "start": 21.415,
+   "end": 21.925
+  },
+  {
+   "word": "noise.",
+   "start": 21.925,
+   "end": 22.18
+  },
+  {
+   "word": "It",
+   "start": 22.43,
+   "end": 22.697
+  },
+  {
+   "word": "lasted",
+   "start": 22.697,
+   "end": 23.23
+  },
+  {
+   "word": "seventy-two",
+   "start": 23.23,
+   "end": 24.297
+  },
+  {
+   "word": "seconds,",
+   "start": 24.297,
+   "end": 24.83
+  },
+  {
+   "word": "right",
+   "start": 24.95,
+   "end": 25.153
+  },
+  {
+   "word": "on",
+   "start": 25.153,
+   "end": 25.356
+  },
+  {
+   "word": "the",
+   "start": 25.356,
+   "end": 25.559
+  },
+  {
+   "word": "frequency",
+   "start": 25.559,
+   "end": 26.168
+  },
+  {
+   "word": "of",
+   "start": 26.168,
+   "end": 26.371
+  },
+  {
+   "word": "hydrogen,",
+   "start": 26.371,
+   "end": 26.98
+  },
+  {
+   "word": "the",
+   "start": 27.07,
+   "end": 27.33
+  },
+  {
+   "word": "channel",
+   "start": 27.33,
+   "end": 27.85
+  },
+  {
+   "word": "scientists",
+   "start": 27.85,
+   "end": 28.37
+  },
+  {
+   "word": "expected",
+   "start": 28.37,
+   "end": 29.15
+  },
+  {
+   "word": "aliens",
+   "start": 29.15,
+   "end": 29.67
+  },
+  {
+   "word": "to",
+   "start": 29.67,
+   "end": 29.93
+  },
+  {
+   "word": "use.",
+   "start": 29.93,
+   "end": 30.45
+  },
+  {
+   "word": "Astronomers",
+   "start": 30.98,
+   "end": 31.909
+  },
+  {
+   "word": "pointed",
+   "start": 31.909,
+   "end": 32.374
+  },
+  {
+   "word": "their",
+   "start": 32.374,
+   "end": 32.606
+  },
+  {
+   "word": "telescopes",
+   "start": 32.606,
+   "end": 33.536
+  },
+  {
+   "word": "back",
+   "start": 33.536,
+   "end": 33.768
+  },
+  {
+   "word": "again",
+   "start": 33.768,
+   "end": 34.233
+  },
+  {
+   "word": "and",
+   "start": 34.233,
+   "end": 34.465
+  },
+  {
+   "word": "again.",
+   "start": 34.465,
+   "end": 34.93
+  },
+  {
+   "word": "The",
+   "start": 35.39,
+   "end": 35.638
+  },
+  {
+   "word": "signal",
+   "start": 35.638,
+   "end": 36.133
+  },
+  {
+   "word": "never",
+   "start": 36.133,
+   "end": 36.627
+  },
+  {
+   "word": "returned.",
+   "start": 36.627,
+   "end": 37.37
+  },
+  {
+   "word": "In",
+   "start": 37.97,
+   "end": 38.256
+  },
+  {
+   "word": "2024,",
+   "start": 38.256,
+   "end": 38.542
+  },
+  {
+   "word": "researchers",
+   "start": 38.542,
+   "end": 39.401
+  },
+  {
+   "word": "suggested",
+   "start": 39.401,
+   "end": 40.259
+  },
+  {
+   "word": "a",
+   "start": 40.259,
+   "end": 40.545
+  },
+  {
+   "word": "natural",
+   "start": 40.545,
+   "end": 41.404
+  },
+  {
+   "word": "cause:",
+   "start": 41.404,
+   "end": 41.69
+  },
+  {
+   "word": "a",
+   "start": 42.04,
+   "end": 42.294
+  },
+  {
+   "word": "hydrogen",
+   "start": 42.294,
+   "end": 43.056
+  },
+  {
+   "word": "cloud",
+   "start": 43.056,
+   "end": 43.31
+  },
+  {
+   "word": "suddenly",
+   "start": 43.31,
+   "end": 44.072
+  },
+  {
+   "word": "flaring.",
+   "start": 44.072,
+   "end": 44.58
+  },
+  {
+   "word": "But",
+   "start": 44.72,
+   "end": 45.011
+  },
+  {
+   "word": "nobody",
+   "start": 45.011,
+   "end": 45.885
+  },
+  {
+   "word": "can",
+   "start": 45.885,
+   "end": 46.176
+  },
+  {
+   "word": "prove",
+   "start": 46.176,
+   "end": 46.468
+  },
+  {
+   "word": "it",
+   "start": 46.468,
+   "end": 46.759
+  },
+  {
+   "word": "yet.",
+   "start": 46.759,
+   "end": 47.05
+  }
+ ],
+ "duration": 47.229
+}
