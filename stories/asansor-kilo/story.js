@@ -311,7 +311,7 @@ function buildSpace(scene) {
 // ---------------------------------------------------------------- CAST
 export const LOOK = {
   man: { hat: 'cap', capBack: true, hatColor: '#2f6fd0', cloth: '#f0b83a', collar: false, height: 1.7, hair: '#3a2418', headW: 270, headH: 252, bodyW: 192, pocket: true },
-  girl: { cloth: '#e0345a', collar: false, height: 1.64, headW: 262, headH: 250, bodyW: 166, longHair: '#6a2a1e', lips: '#e3164a', lashes: true, blush: '#ff7f9a', earrings: '#f4c542' },
+  girl: { cloth: '#d8203f', collar: false, height: 1.64, headW: 262, headH: 250, bodyW: 176, figure: 'hourglass', neckline: 'sweetheart', longHair: '#7a2a1a', lips: '#e3104a', lashes: true, eyeshadow: '#b05ad8', blush: '#ff7f9a', earrings: '#f4c542' },
 };
 
 // ---------------------------------------------------------------- CAMERA
@@ -477,6 +477,7 @@ export function frame(t, ctx) {
     const cheer = talk2 || (t > T('baby') && t < T('Two') + .1);
     let armL = [16, 10], armR = [102, -26], propR = 'phone';
     if (carry) armL = [38, -96];
+    if (t < T('with')) { armR = [18, 10]; propR = null; }                                           // the hook: phone away, so the girl's face is clear
     if (cheer) { armL = [160, 10]; armR = [152, 18]; }
     if (t > T('Here\'s') - .1 && t < T('He', 2)) { armR = [16, 10]; propR = null; }                 // the explanation: hands down
     if (t > T('Only') + .2) { armR = [20, 10]; propR = null; armL = carry ? [38, -96] : [16, 10]; }
@@ -492,11 +493,11 @@ export function frame(t, ctx) {
     if (carry) { const h = M.hand(-1); if (h) { sc.visible = true; sc.position.set(h.x - .02, h.y - .12, h.z + .04); sc.rotation.set(0, 0, -1.25); } } else sc.rotation.set(0, 0, 0);
     // the hook: a glamorous girl walks out of the car as he walks in; she glances back at him with a wink
     if (t < T('with') + .05) {
-      const k = ramp(t, 0, T('with') + .05), G = cast.girl; G.show();
+      const k = ramp(t, .45, T('with') + .1), walking = k > 0 && k < 1, G = cast.girl; G.show();   // she stands inside, sees him coming, then walks out past him
       const gx = lerpN(.25, 1.25, k), gz = lerpN(CAR.front - .45, CAR.front + 2.4, k);
       G.place(gx, 0, gz, cam, tint);
-      G.draw({ expr: 'smug', look: -.7, lookY: .1, wink: t > T('man') && t < T('into') + .1 ? 1 : 0, bob: -Math.abs(Math.sin(t * 9 + 1)) * 10,
-        armL: [14 + 10 * Math.sin(t * 9), 10], armR: [100, -150], blink: bl(7), lit: -1, shade: COOL, rim: { color: WARM, a: .35 } });
+      G.draw({ expr: 'smug', lid: .08, look: -.7, lookY: .1, bob: walking ? -Math.abs(Math.sin(t * 9 + 1)) * 10 : 0,
+        armL: [14 + (walking ? 10 * Math.sin(t * 9) : 0), 10], armR: [100, -150], blink: bl(7), lit: -1, shade: COOL, rim: { color: WARM, a: .35 } });
       G.castFrom(dyn.sconces[1].position);
     }
     // anchors for the 2D overlay (projected): his feet on the scale, his chest, his phone
@@ -520,10 +521,10 @@ export function frame(t, ctx) {
     // the girl in the next seat (one seat round the ring, toward the camera's left); she loves the drop
     { const a = Math.PI / 2 + TAU / 8, gp = V(TW.x + Math.cos(a) * TW.r, seatY, TW.z + Math.sin(a) * TW.r), G = cast.girlRider; G.show();
       G.place(gp.x, gp.y - .12 - (1000 - 640) * G.px + lift, gp.z + .05, cam, tint);
-      G.draw({ noLegs: true, pivot: 640, expr: t < T('stomach') ? 'smile' : free ? 'grin' : fall > .5 ? 'laugh' : 'smug', look: .5, lookY: -.1,
-        hairUp: floaty > .3 ? .12 + .04 * Math.sin(t * 8) : 0, hairT: t, laughMarks: fall > .5 ? .8 : 0,
-        armL: floaty > .3 ? [160 + 8 * Math.sin(t * 6 + 2), 20] : [40, -60], armR: floaty > .3 ? [155 + 8 * Math.sin(t * 6 + 3), 20] : [40, -60],
-        bob: floaty > .3 ? -6 * Math.sin(t * 8 + 1) : 0, blink: bl(8, A('stomach')), lit: 1, shade: '#d0c8f0', rim: { color: '#ff8ac8', a: .4 } });
+      G.draw({ noLegs: true, pivot: 640, expr: 'smug', lid: .08, look: .5, lookY: -.1,                 // she never laughs: the same cool look, even in the drop
+        hairUp: floaty > .3 ? .12 + .04 * Math.sin(t * 8) : 0, hairT: t,
+        armL: [40, -60], armR: floaty > .3 ? [150, -150] : [40, -60],                                  // one hand smoothing her hair as it lifts
+        blink: bl(8, A('stomach')), lit: 1, shade: '#d0c8f0', rim: { color: '#ff8ac8', a: .4 } });
       G.shadow.visible = false; }
     // the 2D overlay: the stomach that floats, the scale on his lap reads zero in free fall
     cam.updateMatrixWorld(); const P = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * ctx.W, (1 - p.y) / 2 * ctx.H]; };

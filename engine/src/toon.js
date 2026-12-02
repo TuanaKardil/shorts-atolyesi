@@ -210,6 +210,11 @@ function face(g, w, h, f, L) {
     g.strokeStyle = PLUM; g.lineWidth = lw * .75; g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo(cxm, cym, xo, yo); g.stroke();
     g.lineWidth = lw * 1.3; g.beginPath(); for (let k = 0; k <= 6; k++) { const p = Q(.12 + k * .11); k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
     // eye
+    if (L.eyeshadow) {                                                        // a soft eyeshadow between the eye and the brow
+      g.save(); g.globalAlpha = .6; const eg = g.createRadialGradient(x + s * w * .02, ey - w * .06, 0, x + s * w * .02, ey - w * .06, w * .1);
+      eg.addColorStop(0, L.eyeshadow); eg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = eg;
+      g.beginPath(); g.ellipse(x + s * w * .02, ey - w * .055, w * .1 * q, w * .06, 0, 0, 6.29); g.fill(); g.restore(); g.fillStyle = PLUM; g.strokeStyle = PLUM;
+    }
     if (winkHere) {                                                           // a wink: this eye pressed shut in a smiling arc
       g.lineWidth = lw * 1.1; g.beginPath(); g.moveTo(x - w * .07 * q, ey + w * .005); g.quadraticCurveTo(x, ey + w * .05, x + w * .07 * q, ey + w * .005); g.stroke();
       g.beginPath(); g.moveTo(x + s * w * .07 * q, ey + w * .005); g.lineTo(x + s * w * .1 * q, ey - w * .02); g.stroke();
@@ -222,6 +227,7 @@ function face(g, w, h, f, L) {
         g.save(); g.beginPath(); g.rect(-rx * 3, 0, rx * 6, ry * 3); g.clip();
         g.beginPath(); g.ellipse(gx * q * 1.4, gy * .5, rx, ry, 0, 0, 6.29); g.fill(); g.restore();   // the lower half of a disc
         g.lineWidth = lw; g.beginPath(); g.moveTo(-hl, 0); g.lineTo(hl, 0); g.stroke();
+        if (L.lashes) { g.beginPath(); g.moveTo(s * hl * .7, -lw * .3); g.lineTo(s * (hl + w * .035), -w * .03); g.lineTo(s * hl, lw * .4); g.closePath(); g.fill(); }   // a winged liner
       }
       g.restore();
     } else if (E.eye === 'round') {                                           // wide open: two white discs that touch
@@ -239,8 +245,8 @@ function face(g, w, h, f, L) {
       else if (E.eye === 'round') { const r = w * E.r; ax = fx + s * r * 1.75 + turn * w * .01; ay = ey - r * .7; }
       else if (E.eye === 'arc') { ax = x + s * w * .062 * q; ay = ey + w * .01; }
       else { ax = x + s * w * .04 * q; ay = ey - w * .06; }
-      g.lineWidth = lw * .55;
-      for (const [deg, len] of [[15, .055], [42, .05], [70, .04]]) { const r = deg * Math.PI / 180;
+      g.lineWidth = lw * .7;
+      for (const [deg, len] of [[12, .07], [35, .068], [58, .058], [80, .045]]) { const r = deg * Math.PI / 180;
         g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + s * Math.cos(r) * w * len, ay - Math.sin(r) * w * len); g.stroke(); }
     }
   }
@@ -253,17 +259,28 @@ function face(g, w, h, f, L) {
   const mx = fx + turn * w * .03, my = fy + h * .2, m = clamp(f.mouth || 0, 0, 1), sg = turn < 0 ? -1 : 1;
   g.strokeStyle = PLUM; g.lineWidth = lw * .95;
   const kind = E.mouth;
-  if (L.lips && kind !== 'grin' && !(m > .08 || kind === 'o')) {           // closed mouth with lipstick: a full bow-shaped pair of lips
-    const lwid = w * (kind === 'smile' ? .1 : .088), up = kind === 'smile' ? -.012 : kind === 'frown' ? .012 : 0, tw = kind === 'smirk' ? sg * w * .012 : 0;
+  if (L.lips && kind === 'smile' && m <= .08) {                              // a lipstick smile that shows the teeth
+    const mw = w * .1, X = mx, Y = my - w * .01;
+    const outer = () => { g.beginPath(); g.moveTo(X - mw, Y); g.bezierCurveTo(X - mw * .5, Y - w * .04, X - mw * .15, Y - w * .03, X, Y - w * .018);
+      g.bezierCurveTo(X + mw * .15, Y - w * .03, X + mw * .5, Y - w * .04, X + mw, Y); g.bezierCurveTo(X + mw * .6, Y + w * .085, X - mw * .6, Y + w * .085, X - mw, Y); g.closePath(); };
+    const inner = () => { g.beginPath(); g.moveTo(X - mw * .78, Y + w * .006); g.quadraticCurveTo(X, Y - w * .004, X + mw * .78, Y + w * .006); g.quadraticCurveTo(X, Y + w * .058, X - mw * .78, Y + w * .006); g.closePath(); };
+    g.fillStyle = L.lips; outer(); g.fill(); g.strokeStyle = PLUM; g.lineWidth = lw * .55; g.stroke();
+    g.fillStyle = '#ffffff'; inner(); g.fill(); g.save(); inner(); g.clip(); g.fillStyle = '#5a1f2e'; g.fillRect(X - mw, Y + w * .03, mw * 2, w * .05);
+    g.strokeStyle = '#d8d2e6'; g.lineWidth = lw * .25; for (const k of [-.4, 0, .4]) { g.beginPath(); g.moveTo(X + k * mw, Y); g.lineTo(X + k * mw, Y + w * .03); g.stroke(); } g.restore();
+    g.strokeStyle = PLUM; g.lineWidth = lw * .45; inner(); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(X + mw * .35, Y + w * .062, mw * .2, w * .008, 0, 0, 6.29); g.fill();
+    g.fillStyle = PLUM; g.strokeStyle = PLUM; g.lineWidth = lw * .95;
+  } else if (L.lips && kind !== 'grin' && !(m > .08 || kind === 'o')) {           // closed mouth with lipstick: a full bow-shaped pair of lips
+    const lwid = w * (kind === 'smile' ? .11 : .1), up = kind === 'smile' ? -.012 : kind === 'frown' ? .012 : 0, tw = kind === 'smirk' ? sg * w * .012 : 0;
     const X = mx + tw, Y = my + w * .008;
     g.fillStyle = L.lips; g.strokeStyle = PLUM; g.lineWidth = lw * .55;
     g.beginPath(); g.moveTo(X - lwid, Y + up * w * 2);
     g.bezierCurveTo(X - lwid * .6, Y - w * .045, X - lwid * .2, Y - w * .05, X, Y - w * .022);
     g.bezierCurveTo(X + lwid * .2, Y - w * .05, X + lwid * .6, Y - w * .045, X + lwid, Y + up * w * 2);
-    g.bezierCurveTo(X + lwid * .6, Y + w * .065, X - lwid * .6, Y + w * .065, X - lwid, Y + up * w * 2);
+    g.bezierCurveTo(X + lwid * .6, Y + w * .08, X - lwid * .6, Y + w * .08, X - lwid, Y + up * w * 2);
     g.closePath(); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(X - lwid * .85, Y + up * w * 1.5); g.quadraticCurveTo(X, Y + w * .006, X + lwid * .85, Y + up * w * 1.5); g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(X + lwid * .25, Y + w * .026, lwid * .22, w * .007, 0, 0, 6.29); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.ellipse(X + lwid * .3, Y + w * .034, lwid * .24, w * .009, -.1, 0, 6.29); g.fill();
     g.fillStyle = PLUM; g.strokeStyle = PLUM; g.lineWidth = lw * .95;
   } else if (kind === 'grin') {
     const k = .55 + .45 * Math.max(m, f.expr === 'laugh' ? .5 : .3), mw = w * .135, mh = w * .13 * k;
@@ -398,7 +415,19 @@ export class Toon {
     } else if (!sit) for (const s of [-1, 1]) { g.fillStyle = PLUM; g.beginPath(); g.ellipse(cx + s * 50, SOLE - 12, 30, 14, 0, 0, 6.29); g.fill(); }
     // body: a pill (coat) or a bell (robe)
     const tw = bw * (robe ? .8 : .86), bwid = sit ? bw * 1.85 : robe ? bw * 1.3 : bw;
-    const bodyPath = () => {
+    const bodyPath = L.figure === 'hourglass' ? () => {                      // bust, a narrow waist, hips (a fitted dress)
+      const bu = bwid * .56, wa = bwid * .36, hi = bwid * .56, yB = bodyTop + 78, yW = bodyTop + 178, yH = bodyBot - 70;
+      g.beginPath(); g.moveTo(cx - tw / 2, bodyTop + 20);
+      g.quadraticCurveTo(cx - tw / 2, bodyTop - 8, cx, bodyTop - 8); g.quadraticCurveTo(cx + tw / 2, bodyTop - 8, cx + tw / 2, bodyTop + 20);
+      g.bezierCurveTo(cx + bu, bodyTop + 30, cx + bu + 8, yB + 30, cx + wa + 10, yW - 22);
+      g.quadraticCurveTo(cx + wa, yW, cx + wa + 8, yW + 26);
+      g.bezierCurveTo(cx + hi + 6, yH - 40, cx + hi + 4, yH + 20, cx + hi - 14, bodyBot - 10);
+      g.quadraticCurveTo(cx, bodyBot + 14, cx - hi + 14, bodyBot - 10);
+      g.bezierCurveTo(cx - hi - 4, yH + 20, cx - hi - 6, yH - 40, cx - wa - 8, yW + 26);
+      g.quadraticCurveTo(cx - wa, yW, cx - wa - 10, yW - 22);
+      g.bezierCurveTo(cx - bu - 8, yB + 30, cx - bu, bodyTop + 30, cx - tw / 2, bodyTop + 20);
+      g.closePath();
+    } : () => {
       g.beginPath();
       g.moveTo(cx - tw / 2, bodyTop + 26);
       g.quadraticCurveTo(cx - tw / 2, bodyTop - 8, cx, bodyTop - 8); g.quadraticCurveTo(cx + tw / 2, bodyTop - 8, cx + tw / 2, bodyTop + 26);
@@ -431,6 +460,20 @@ export class Toon {
     if (L.apron) { g.fillStyle = '#f7f3ea'; g.strokeStyle = shade('#f7f3ea', .7); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .34, bodyTop + 100, bw * .68, bodyBot - bodyTop - 112, 16); g.fill(); g.stroke();
       g.beginPath(); g.roundRect(cx - 26, bodyTop + 190, 52, 42, 8); g.stroke(); }
     if (L.buttons) { g.fillStyle = L.buttons; g.strokeStyle = shade(L.buttons, .55); g.lineWidth = 3; for (let y = bodyTop + 84; y < bodyBot - 50; y += 50) { g.beginPath(); g.arc(cx + 2, y, 8, 0, 6.29); g.fill(); g.stroke(); } }
+    if (L.neckline === 'sweetheart') {                                        // a sweetheart neckline: skin above two soft curves
+      const ny = bodyTop + 92, nw = tw * .62;
+      const nk = () => { g.beginPath(); g.moveTo(cx - bwid, bodyTop - 20); g.lineTo(cx - bwid, ny - 26);
+        g.lineTo(cx - nw - 6, ny - 26); g.bezierCurveTo(cx - nw + 4, ny + 14, cx - 14, ny + 18, cx, ny - 2);
+        g.bezierCurveTo(cx + 14, ny + 18, cx + nw - 4, ny + 14, cx + nw + 6, ny - 26); g.lineTo(cx + bwid, ny - 26); g.lineTo(cx + bwid, bodyTop - 20); g.closePath(); };
+      const gr = g.createLinearGradient(cx - nw, 0, cx + nw, 0); gr.addColorStop(0, lit < 0 ? '#ffffff' : '#e6e1f4'); gr.addColorStop(1, lit < 0 ? '#e6e1f4' : '#ffffff');
+      g.fillStyle = gr; nk(); g.fill();
+      g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(cx - nw - 6, ny - 26); g.bezierCurveTo(cx - nw + 4, ny + 14, cx - 14, ny + 18, cx, ny - 2);
+      g.bezierCurveTo(cx + 14, ny + 18, cx + nw - 4, ny + 14, cx + nw + 6, ny - 26); g.stroke();
+      g.lineWidth = 4; g.beginPath(); g.moveTo(cx, ny - 2); g.lineTo(cx, ny - 18); g.stroke();
+      g.strokeStyle = shade(cloth, 1.3); g.lineWidth = 5; g.globalAlpha = .5;                                  // a satin sheen on the dress
+      g.beginPath(); g.moveTo(cx - nw * .9, ny + 30); g.quadraticCurveTo(cx - nw * .6, ny + 120, cx - nw * .8, ny + 220); g.stroke(); g.globalAlpha = 1;
+    }
     if (L.pocket) { g.strokeStyle = shade(cloth, .55); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .32, bodyTop + 200, 44, 40, 6); g.stroke(); }
     if (p.soot) { g.fillStyle = '#2a2234'; g.globalAlpha = .35 * p.soot; for (let k = 0; k < 9; k++) { g.beginPath(); g.ellipse(cx - 70 + (k * 47) % 150, bodyTop + 80 + (k * 71) % 240, 24, 15, k, 0, 6.29); g.fill(); } g.globalAlpha = 1; }
     g.restore();
@@ -456,16 +499,20 @@ export class Toon {
       const c = L.longHair, sw = Math.sin((p.hairT || 0) * 5) * 6, lift = p.hairUp || 0;
       g.fillStyle = c; g.strokeStyle = PLUM; g.lineWidth = OUT - 3; g.lineJoin = 'round';
       g.beginPath(); g.moveTo(-hw * .5, -hh * .3);
-      g.bezierCurveTo(-hw * .78, hh * (.1 - lift), -hw * .62 + sw, hh * (.55 - lift * 1.4), -hw * .72 + sw, hh * (1.02 - lift * 2));
+      g.bezierCurveTo(-hw * .9, hh * (.05 - lift), -hw * .7 + sw, hh * (.55 - lift * 1.4), -hw * .8 + sw, hh * (1.05 - lift * 2));
       g.quadraticCurveTo(-hw * .55, hh * (.92 - lift * 2), -hw * .45, hh * (1.0 - lift * 2));
       g.quadraticCurveTo(-hw * .3, hh * .7, -hw * .2, hh * .55);
       g.lineTo(hw * .2, hh * .55);
       g.quadraticCurveTo(hw * .3, hh * .7, hw * .45, hh * (1.0 - lift * 2));
-      g.quadraticCurveTo(hw * .55, hh * (.92 - lift * 2), hw * .72 - sw, hh * (1.02 - lift * 2));
-      g.bezierCurveTo(hw * .62 - sw, hh * (.55 - lift * 1.4), hw * .78, hh * (.1 - lift), hw * .5, -hh * .3);
-      g.bezierCurveTo(hw * .4, -hh * .72, -hw * .4, -hh * .72, -hw * .5, -hh * .3);
+      g.quadraticCurveTo(hw * .55, hh * (.92 - lift * 2), hw * .8 - sw, hh * (1.05 - lift * 2));
+      g.bezierCurveTo(hw * .7 - sw, hh * (.55 - lift * 1.4), hw * .9, hh * (.05 - lift), hw * .5, -hh * .3);
+      g.bezierCurveTo(hw * .45, -hh * .8, -hw * .45, -hh * .8, -hw * .5, -hh * .3);
       g.closePath(); g.fill(); g.stroke();
       g.strokeStyle = shade(c, .7); g.lineWidth = 5; g.lineCap = 'round';
+      for (const sx of [-1, 1]) {                                             // curled ends and a glossy streak
+        g.strokeStyle = PLUM; g.lineWidth = 6; g.beginPath(); g.arc(sx * hw * .7 + sw * sx * .3, hh * (.98 - lift * 2), hw * .07, sx > 0 ? -1.2 : 4.3, sx > 0 ? 2.4 : .7 + Math.PI); g.stroke();
+        g.strokeStyle = 'rgba(255,220,200,.4)'; g.lineWidth = 10; g.beginPath(); g.moveTo(sx * hw * .62, -hh * .2); g.quadraticCurveTo(sx * hw * .8, hh * .3, sx * hw * .68 + sw * .4, hh * (.75 - lift * 2)); g.stroke(); }
+      g.strokeStyle = shade(c, .7); g.lineWidth = 5;
       for (const sx of [-1, 1]) for (const k of [0, 1]) { g.beginPath(); g.moveTo(sx * hw * (.56 + k * .08), hh * .1); g.quadraticCurveTo(sx * hw * (.66 + k * .06) + sw * .5, hh * .5, sx * hw * (.6 + k * .05), hh * (.85 - lift * 2)); g.stroke(); }
     }
     if (L.ponytail) {                                                         // a ponytail behind the head, on the side away from the look
