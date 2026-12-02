@@ -146,6 +146,24 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(-w, y - bh / 2); g.quadraticCurveTo(0, y - bh * .62, w, y - bh / 2); g.stroke();
     g.beginPath(); g.moveTo(-w, y + bh / 2); g.quadraticCurveTo(0, y + bh * .4, w, y + bh / 2); g.stroke();
     g.restore();
+  } else if (kind === 'cap') {                        // a baseball cap; look.capBack: worn backwards (the strap opening shows)
+    const col = look.hatColor || '#2f6fd0', y = -h * .27;
+    g.save(); headPath(g, w * 1.05, h * 1.05, 0, {}); g.clip();
+    const gr = g.createLinearGradient(lit * w * .5, -h * .55, -lit * w * .5, y);
+    gr.addColorStop(0, shade(col, 1.18)); gr.addColorStop(1, shade(col, .78));
+    g.fillStyle = gr; g.beginPath(); g.moveTo(-w, y); g.quadraticCurveTo(0, y - h * .07, w, y); g.lineTo(w, -h); g.lineTo(-w, -h); g.closePath(); g.fill();
+    g.strokeStyle = shade(col, .6); g.lineWidth = 4;                          // panel seams to the button
+    for (const s of [-.28, .28]) { g.beginPath(); g.moveTo(w * s, y - h * .04); g.quadraticCurveTo(w * s * .5, -h * .45, 0, -h * .53); g.stroke(); }
+    g.restore();
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 3; g.beginPath(); g.moveTo(-w * .5, y + h * .005); g.quadraticCurveTo(0, y - h * .075, w * .5, y + h * .005); g.stroke();
+    g.fillStyle = shade(col, .9); g.beginPath(); g.ellipse(0, -h * .525, w * .045, h * .028, 0, 0, 6.29); g.fill(); g.stroke();
+    if (look.capBack) {                                                       // the strap opening above the forehead
+      g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(-w * .11, y - h * .035); g.quadraticCurveTo(0, y - h * .2, w * .11, y - h * .035); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = shade(col, .6); g.lineWidth = 7; g.beginPath(); g.moveTo(-w * .12, y - h * .05); g.lineTo(w * .12, y - h * .05); g.stroke();
+    } else {                                                                  // the brim, flat over the forehead
+      g.fillStyle = shade(col, .7); g.strokeStyle = PLUM; g.lineWidth = OUT - 3;
+      g.beginPath(); g.ellipse(0, y + h * .02, w * .44, h * .06, 0, 0, 6.29); g.fill(); g.stroke();
+    }
   } else if (kind === 'cook') {                        // a toque: puffy top, straight band
     const o = -h * .1;
     const puff = () => { g.beginPath(); g.moveTo(-w * .3, o - h * .5); g.bezierCurveTo(-w * .62, o - h * .62, -w * .46, o - h * 1.12, -w * .12, o - h * .98);
