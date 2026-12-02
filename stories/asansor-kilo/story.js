@@ -59,13 +59,15 @@ class SeatLegs {
     this.mat = new THREE.MeshBasicMaterial({ color: PLUM }); this.parts = []; this.boot = boot;
     const bm = boot ? new THREE.MeshLambertMaterial({ color: boot, emissive: '#40305a' }) : null;
     for (let i = 0; i < 2; i++) {
-      const th = new THREE.Mesh(new THREE.CylinderGeometry(.021, .021, 1, 8), this.mat), sh = new THREE.Mesh(boot ? new THREE.CylinderGeometry(.036, .03, 1, 12) : new THREE.CylinderGeometry(.021, .021, 1, 8), bm || this.mat);
+      const th = new THREE.Mesh(new THREE.CylinderGeometry(.021, .021, 1, 8), this.mat), sh = new THREE.Mesh(new THREE.CylinderGeometry(.021, .021, 1, 8), this.mat);
+      const bt = boot ? new THREE.Mesh(new THREE.CylinderGeometry(.03, .024, 1, 12), bm) : null;   // the boot over the lower shin
+      if (bt) { bt.layers.set(1); scene.add(bt); }
       const kn = new THREE.Mesh(new THREE.SphereGeometry(.021, 10, 8), this.mat);
-      const ft = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), bm || (shoe ? new THREE.MeshBasicMaterial({ color: shoe }) : this.mat)); ft.scale.set(.7, .5, 1.5);
-      const kn2 = boot ? new THREE.Mesh(new THREE.SphereGeometry(.038, 12, 8), bm) : null;   // the boot's knee cuff
+      const ft = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), bm || (shoe ? new THREE.MeshBasicMaterial({ color: shoe }) : this.mat)); ft.scale.set(.6, .45, 1.6);
+      const kn2 = boot ? new THREE.Mesh(new THREE.CylinderGeometry(.036, .036, .03, 12), bm) : null;   // the boot's cuff
       if (kn2) { kn2.layers.set(1); scene.add(kn2); }
       for (const m of [th, sh, kn, ft]) { m.layers.set(1); scene.add(m); }
-      this.parts.push(kn2 ? { th, sh, kn, ft, kn2 } : { th, sh, kn, ft });
+      this.parts.push(bt ? { th, sh, kn, ft, kn2, bt } : { th, sh, kn, ft });
     }
   }
   static rodTo(m, A, B) { m.position.copy(A).lerp(B, .5); m.scale.set(1, A.distanceTo(B), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); }
@@ -75,7 +77,7 @@ class SeatLegs {
     this.parts.forEach((p, i) => {
       const s = i ? 1 : -1, h = hip.clone().add(V(s * .07, 0, 0)), knee = h.clone().add(V(s * .01, .02 * lift, .3));
       const sw = swing * (i ? 1 : -.8), foot = knee.clone().add(V(s * .02, -.42 + .3 * lift, .08 + .25 * lift + Math.sin(sw) * .06));
-      SeatLegs.rodTo(p.th, h, knee); SeatLegs.rodTo(p.sh, knee, foot); p.kn.position.copy(knee); p.ft.position.copy(foot).add(V(0, -.02, .03)); if (p.kn2) p.kn2.position.copy(knee);
+      SeatLegs.rodTo(p.th, h, knee); SeatLegs.rodTo(p.sh, knee, foot); p.kn.position.copy(knee); p.ft.position.copy(foot).add(V(0, -.02, .03)); if (p.bt) { const c = knee.clone().lerp(foot, .42); SeatLegs.rodTo(p.bt, c, foot); p.kn2.position.copy(c); p.kn2.quaternion.copy(p.bt.quaternion); }
       for (const m of Object.values(p)) m.visible = true;
     });
   }

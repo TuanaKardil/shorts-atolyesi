@@ -412,16 +412,19 @@ export class Toon {
       g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
       const fx = cx + s * 40; g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20); g.lineTo(fx, SOLE - 14); g.stroke();
       g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill();
-      if (L.boots) {                                                          // over-the-knee heeled boots, glossy
-        const top = bodyBot + 40, hx = cx + s * 36, k = (top - (bodyBot - 20)) / (SOLE - 14 - (bodyBot - 20)), tx = hx + (fx - hx) * k;
-        const shaft = () => { g.beginPath(); g.moveTo(tx - 25, top); g.lineTo(tx + 25, top); g.lineTo(fx + 17, SOLE - 40); g.lineTo(fx - 17, SOLE - 40); g.closePath(); };
-        g.fillStyle = L.boots; g.strokeStyle = PLUM; g.lineWidth = 5; shaft(); g.fill(); g.stroke();
-        g.beginPath(); g.ellipse(tx, top, 27, 9, 0, 0, 6.29); g.fill(); g.stroke();                           // the cuff
-        g.beginPath(); g.moveTo(fx - 16, SOLE - 44); g.quadraticCurveTo(fx + s * 46, SOLE - 40, fx + s * 42, SOLE - 16);    // the foot, pointed toe
-        g.lineTo(fx - s * 4, SOLE - 16); g.closePath(); g.fill(); g.stroke();
-        g.beginPath(); g.moveTo(fx - s * 14, SOLE - 22); g.lineTo(fx - s * 10, SOLE - 2); g.lineTo(fx - s * 2, SOLE - 2); g.lineTo(fx + s * 2, SOLE - 20); g.closePath(); g.fill(); g.stroke();   // the heel
-        g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 7; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(tx - s * 9, top + 18); g.lineTo(fx - s * 6, SOLE - 58); g.stroke();
+      if (L.boots) {                                                          // knee-high stiletto boots: calf curve, slim ankle, pointed toe
+        const hx = cx + s * 36, y0 = bodyBot - 20, y1 = SOLE - 14, at = y => hx + (fx - hx) * (y - y0) / (y1 - y0);
+        const top = y0 + (y1 - y0) * .52, ank = SOLE - 46, xt = at(top), xa = at(ank), cf = at(top + 70);
+        const shaft = () => { g.beginPath(); g.moveTo(xt - 17, top);
+          g.quadraticCurveTo(cf - 21, top + 60, xa - 11, ank); g.lineTo(xa + 11, ank);
+          g.quadraticCurveTo(cf + 21, top + 60, xt + 17, top); g.closePath(); };
+        g.fillStyle = L.boots; g.strokeStyle = PLUM; g.lineWidth = 5; g.lineJoin = 'round'; shaft(); g.fill(); g.stroke();
+        g.beginPath(); g.moveTo(xt - 20, top - 4); g.lineTo(xt + 20, top - 4); g.lineTo(xt + 18, top + 10); g.lineTo(xt - 18, top + 10); g.closePath(); g.fill(); g.stroke();   // the cuff
+        g.beginPath(); g.moveTo(xa - 12, ank - 2); g.quadraticCurveTo(xa + s * 8, SOLE - 30, fx + s * 40, SOLE - 13);    // the foot: arched, a pointed toe
+        g.quadraticCurveTo(fx + s * 14, SOLE - 9, fx - s * 2, SOLE - 16); g.lineTo(xa + 12 * -s, ank - 2); g.closePath(); g.fill(); g.stroke();
+        g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(fx - s * 10, SOLE - 22); g.lineTo(fx - s * 12, SOLE - 1); g.stroke();   // the stiletto heel
+        g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 5;
+        g.beginPath(); g.moveTo(xt - s * 6, top + 18); g.quadraticCurveTo(cf - s * 10, top + 55, xa - s * 4, ank - 10); g.stroke();
       }
     } else if (!sit) for (const s of [-1, 1]) { g.fillStyle = PLUM; g.beginPath(); g.ellipse(cx + s * 50, SOLE - 12, 30, 14, 0, 0, 6.29); g.fill(); }
     // body: a pill (coat) or a bell (robe)
