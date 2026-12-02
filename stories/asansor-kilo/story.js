@@ -53,6 +53,31 @@ function rod(a, b, r, mat, seg = 10) {
   const A = V(...a), B = V(...b), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), seg), mat);
   m.position.copy(A).lerp(B, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); return m;
 }
+// Dangling legs for a seated card character (the card has noLegs): thigh forward from the seat, shin hanging down, a foot.
+class SeatLegs {
+  constructor(scene, shoe) {
+    this.mat = new THREE.MeshBasicMaterial({ color: PLUM }); this.parts = [];
+    for (let i = 0; i < 2; i++) {
+      const th = new THREE.Mesh(new THREE.CylinderGeometry(.021, .021, 1, 8), this.mat), sh = new THREE.Mesh(new THREE.CylinderGeometry(.021, .021, 1, 8), this.mat);
+      const kn = new THREE.Mesh(new THREE.SphereGeometry(.021, 10, 8), this.mat);
+      const ft = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), shoe ? new THREE.MeshBasicMaterial({ color: shoe }) : this.mat); ft.scale.set(.7, .5, 1.25);
+      for (const m of [th, sh, kn, ft]) { m.layers.set(1); scene.add(m); }
+      this.parts.push({ th, sh, kn, ft });
+    }
+  }
+  static rodTo(m, A, B) { m.position.copy(A).lerp(B, .5); m.scale.set(1, A.distanceTo(B), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); }
+  // hip: Vector3 at the middle of the seat front; lift 0..1 (legs float up in a drop); swing: radians of sway; tint like the card
+  set(hip, lift = 0, swing = 0, tint = [1, 1, 1]) {
+    this.mat.color.set(PLUM).multiply(new THREE.Color().setRGB(...tint));
+    this.parts.forEach((p, i) => {
+      const s = i ? 1 : -1, h = hip.clone().add(V(s * .07, 0, 0)), knee = h.clone().add(V(s * .01, .02 * lift, .3));
+      const sw = swing * (i ? 1 : -.8), foot = knee.clone().add(V(s * .02, -.42 + .3 * lift, .08 + .25 * lift + Math.sin(sw) * .06));
+      SeatLegs.rodTo(p.th, h, knee); SeatLegs.rodTo(p.sh, knee, foot); p.kn.position.copy(knee); p.ft.position.copy(foot).add(V(0, -.02, .03));
+      for (const m of Object.values(p)) m.visible = true;
+    });
+  }
+  hide() { this.parts.forEach(p => Object.values(p).forEach(m => m.visible = false)); }
+}
 function box(w, h, d, mat, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; }
 
 // ---------------------------------------------------------------- THE STORY'S NUMBERS (what the scale reads)
@@ -362,6 +387,7 @@ export async function setup(ctx) {
   cast.astro = new Toon(LOOK.man, scene);
   cast.girl = new Toon(LOOK.girl, scene);
   cast.girlRider = new Toon({ ...LOOK.girl, noLegs: true }, scene);
+  cast.riderLegs = new SeatLegs(scene); cast.girlLegs = new SeatLegs(scene, '#d8203f');
   dyn.hearts = [];
   dyn.cam = cameraPath();
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
@@ -419,8 +445,8 @@ export function frame(t, ctx) {
   const seatY = towerSeat(t);
   if (t > T('stomach') - .05 && t < T("that's") + .02) {
     const near = t < T('If') - .05 ? .9 : .95;
-    cam.position.set(TW.x - .15 + s.shake[0], seatY + .85 + s.shake[1], TW.z + TW.r + 2.9 * near + .3);
-    look = V(TW.x - .32, seatY + .55, TW.z + TW.r);
+    cam.position.set(TW.x - .15 + s.shake[0], seatY + .7 + s.shake[1], TW.z + TW.r + 3.2 * near + .3);
+    look = V(TW.x - .32, seatY + .33, TW.z + TW.r);
   }
   cam.up.set(0, 1, 0); cam.lookAt(look); if (s.roll) cam.rotateZ(s.roll * DEG);
   cam.fov = fov; cam.updateProjectionMatrix();
@@ -429,7 +455,7 @@ export function frame(t, ctx) {
   const A = (w, n) => T(w, n) - 2 / FPS;
   const tint = FACE[where].map((v, i) => v / GRADE[where][i]);
   const bl = (seed, ...sw) => blinkAt(t, seed, sw, FPS);
-  cast.man.hide(); cast.rider.hide(); cast.astro.hide(); cast.girl.hide(); cast.girlRider.hide();
+  cast.man.hide(); cast.rider.hide(); cast.astro.hide(); cast.girl.hide(); cast.girlRider.hide(); cast.riderLegs.hide(); cast.girlLegs.hide();
   const lb = Math.round(reading(t));
   dyn.proj = null;
   // the explanation: the car dims, a spot stays on him, the right wall goes so we see him from the side
@@ -518,6 +544,7 @@ export function frame(t, ctx) {
       bob: floaty > .3 ? -6 * Math.sin(t * 8) : 0, sweat: free ? .6 : 0,
       blink: bl(4, A('stomach'), A('If')), lit: 1, shade: '#d0c8f0', rim: { color: '#ff8ac8', a: .4 } });
     R.shadow.visible = false;
+    cast.riderLegs.set(V(sp.x, sp.y - .14 + lift, sp.z + .12), floaty, Math.sin(t * 7) * floaty, tint);
     // the girl in the next seat (one seat round the ring, toward the camera's left); she loves the drop
     { const a = Math.PI / 2 + TAU / 8, gp = V(TW.x + Math.cos(a) * TW.r, seatY, TW.z + Math.sin(a) * TW.r), G = cast.girlRider; G.show();
       G.place(gp.x, gp.y - .12 - (1000 - 640) * G.px + lift, gp.z + .05, cam, tint);
@@ -525,7 +552,9 @@ export function frame(t, ctx) {
         hairUp: floaty > .3 ? .12 + .04 * Math.sin(t * 8) : 0, hairT: t,
         armL: [40, -60], armR: floaty > .3 ? [150, -150] : [40, -60],                                  // one hand smoothing her hair as it lifts
         blink: bl(8, A('stomach')), lit: 1, shade: '#d0c8f0', rim: { color: '#ff8ac8', a: .4 } });
-      G.shadow.visible = false; }
+      G.shadow.visible = false;
+      const ga = Math.PI / 2 + TAU / 8, nrm = V(Math.cos(ga), 0, Math.sin(ga));
+      cast.girlLegs.set(V(gp.x, gp.y - .14 + lift, gp.z).add(nrm.clone().multiplyScalar(.12)), floaty * .6, Math.sin(t * 6 + 1) * floaty * .5, tint); }
     // the 2D overlay: the stomach that floats, the scale on his lap reads zero in free fall
     cam.updateMatrixWorld(); const P = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * ctx.W, (1 - p.y) / 2 * ctx.H]; };
     dyn.proj = { chest: P(V(sp.x, sp.y + .3, sp.z + .1)), head: P(V(sp.x, sp.y + .85, sp.z + .1)) };
