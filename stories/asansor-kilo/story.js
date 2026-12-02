@@ -311,6 +311,7 @@ function buildSpace(scene) {
 // ---------------------------------------------------------------- CAST
 export const LOOK = {
   man: { hat: 'cap', capBack: true, hatColor: '#2f6fd0', cloth: '#f0b83a', collar: false, height: 1.7, hair: '#3a2418', headW: 270, headH: 252, bodyW: 192, pocket: true },
+  girl: { cloth: '#e0345a', collar: false, height: 1.64, headW: 262, headH: 250, bodyW: 166, longHair: '#6a2a1e', lips: '#e3164a', lashes: true, blush: '#ff7f9a', earrings: '#f4c542' },
 };
 
 // ---------------------------------------------------------------- CAMERA
@@ -359,6 +360,8 @@ export async function setup(ctx) {
   cast.man = new Toon(LOOK.man, scene);
   cast.rider = new Toon({ ...LOOK.man, noLegs: true }, scene);                 // the same man in the drop tower seat (no legs: the seat hides them)
   cast.astro = new Toon(LOOK.man, scene);
+  cast.girl = new Toon(LOOK.girl, scene);
+  cast.girlRider = new Toon({ ...LOOK.girl, noLegs: true }, scene);
   dyn.hearts = [];
   dyn.cam = cameraPath();
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
@@ -415,9 +418,9 @@ export function frame(t, ctx) {
   // the drop tower ride: the camera rides with the seat (two drops: the real ride, then the free-fall 'what if')
   const seatY = towerSeat(t);
   if (t > T('stomach') - .05 && t < T("that's") + .02) {
-    const near = t < T('If') - .05 ? .9 : .75;
-    cam.position.set(TW.x + .25 + s.shake[0], seatY + .85 + s.shake[1], TW.z + TW.r + 2.6 * near + .3);
-    look = V(TW.x, seatY + .55, TW.z + TW.r);
+    const near = t < T('If') - .05 ? .9 : .95;
+    cam.position.set(TW.x - .15 + s.shake[0], seatY + .85 + s.shake[1], TW.z + TW.r + 2.9 * near + .3);
+    look = V(TW.x - .32, seatY + .55, TW.z + TW.r);
   }
   cam.up.set(0, 1, 0); cam.lookAt(look); if (s.roll) cam.rotateZ(s.roll * DEG);
   cam.fov = fov; cam.updateProjectionMatrix();
@@ -426,7 +429,7 @@ export function frame(t, ctx) {
   const A = (w, n) => T(w, n) - 2 / FPS;
   const tint = FACE[where].map((v, i) => v / GRADE[where][i]);
   const bl = (seed, ...sw) => blinkAt(t, seed, sw, FPS);
-  cast.man.hide(); cast.rider.hide(); cast.astro.hide();
+  cast.man.hide(); cast.rider.hide(); cast.astro.hide(); cast.girl.hide(); cast.girlRider.hide();
   const lb = Math.round(reading(t));
   dyn.proj = null;
   // the explanation: the car dims, a spot stays on him, the right wall goes so we see him from the side
@@ -487,6 +490,15 @@ export function frame(t, ctx) {
     M.castFrom(where === 'lift' && mz > CAR.front ? dyn.sconces[1].position : dyn.carKey.position);
     // the carried scale sits in his left hand
     if (carry) { const h = M.hand(-1); if (h) { sc.visible = true; sc.position.set(h.x - .02, h.y - .12, h.z + .04); sc.rotation.set(0, 0, -1.25); } } else sc.rotation.set(0, 0, 0);
+    // the hook: a glamorous girl walks out of the car as he walks in; she glances back at him with a wink
+    if (t < T('with') + .05) {
+      const k = ramp(t, 0, T('with') + .05), G = cast.girl; G.show();
+      const gx = lerpN(.25, 1.25, k), gz = lerpN(CAR.front - .45, CAR.front + 2.4, k);
+      G.place(gx, 0, gz, cam, tint);
+      G.draw({ expr: 'smug', look: -.7, lookY: .1, wink: t > T('man') && t < T('into') + .1 ? 1 : 0, bob: -Math.abs(Math.sin(t * 9 + 1)) * 10,
+        armL: [14 + 10 * Math.sin(t * 9), 10], armR: [100, -150], blink: bl(7), lit: -1, shade: COOL, rim: { color: WARM, a: .35 } });
+      G.castFrom(dyn.sconces[1].position);
+    }
     // anchors for the 2D overlay (projected): his feet on the scale, his chest, his phone
     cam.updateMatrixWorld(); const P = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * ctx.W, (1 - p.y) / 2 * ctx.H]; };
     dyn.proj = { feet: P(V(mx, footY + .02, mz)), chest: P(V(mx, footY + 1.15, mz)), head: P(V(mx, footY + 1.55, mz)), phone: M.hand(1) ? P(M.hand(1)) : null };
@@ -500,11 +512,19 @@ export function frame(t, ctx) {
     const lift = free ? .06 + .02 * Math.sin(t * 7) : fall * .03;
     R.place(sp.x, sp.y - .12 - (1000 - 640) * R.px + lift, sp.z + .05, cam, tint);
     const floaty = Math.max(fall, free ? 1 : 0);
-    R.draw({ noLegs: true, pivot: 640, expr: t < T('stomach') ? 'grin' : free ? 'surprised' : fall > .5 ? 'surprised' : 'laugh', look: 0, lookY: -.1,
+    R.draw({ noLegs: true, pivot: 640, expr: t < T('stomach') ? 'grin' : free ? 'surprised' : fall > .5 ? 'surprised' : 'laugh', look: t < T('stomach') ? -.6 : 0, lookY: -.1,
       armL: floaty > .3 ? [150 + 10 * Math.sin(t * 6), 30] : [40, -60], armR: floaty > .3 ? [145 + 10 * Math.sin(t * 6 + 1), 30] : [40, -60],
       bob: floaty > .3 ? -6 * Math.sin(t * 8) : 0, sweat: free ? .6 : 0,
       blink: bl(4, A('stomach'), A('If')), lit: 1, shade: '#d0c8f0', rim: { color: '#ff8ac8', a: .4 } });
     R.shadow.visible = false;
+    // the girl in the next seat (one seat round the ring, toward the camera's left); she loves the drop
+    { const a = Math.PI / 2 + TAU / 8, gp = V(TW.x + Math.cos(a) * TW.r, seatY, TW.z + Math.sin(a) * TW.r), G = cast.girlRider; G.show();
+      G.place(gp.x, gp.y - .12 - (1000 - 640) * G.px + lift, gp.z + .05, cam, tint);
+      G.draw({ noLegs: true, pivot: 640, expr: t < T('stomach') ? 'smile' : free ? 'grin' : fall > .5 ? 'laugh' : 'smug', look: .5, lookY: -.1,
+        hairUp: floaty > .3 ? .12 + .04 * Math.sin(t * 8) : 0, hairT: t, laughMarks: fall > .5 ? .8 : 0,
+        armL: floaty > .3 ? [160 + 8 * Math.sin(t * 6 + 2), 20] : [40, -60], armR: floaty > .3 ? [155 + 8 * Math.sin(t * 6 + 3), 20] : [40, -60],
+        bob: floaty > .3 ? -6 * Math.sin(t * 8 + 1) : 0, blink: bl(8, A('stomach')), lit: 1, shade: '#d0c8f0', rim: { color: '#ff8ac8', a: .4 } });
+      G.shadow.visible = false; }
     // the 2D overlay: the stomach that floats, the scale on his lap reads zero in free fall
     cam.updateMatrixWorld(); const P = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * ctx.W, (1 - p.y) / 2 * ctx.H]; };
     dyn.proj = { chest: P(V(sp.x, sp.y + .3, sp.z + .1)), head: P(V(sp.x, sp.y + .85, sp.z + .1)) };
