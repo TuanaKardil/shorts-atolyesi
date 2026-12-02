@@ -23,11 +23,11 @@ F04'te kullanılan sıra (iki ses, ×1,12 hız):
 
 ```bash
 cd stories/<ad>
-python ../../tools/hizala.py voice/narrator.mp3 voice/narrator.txt voice/n_words.json
+python ../../tools/hece_hizala.py voice/narrator.mp3 voice/narrator.txt voice/n_words.json
 python ../../tools/birlestir.py voice/narrator.mp3 voice/n_words.json voice/man.mp3 camera voice/raw.wav .22
-python ../../tools/hizala.py voice/raw.wav voice/script.txt voice/raw_words.json
+python ../../tools/hece_hizala.py voice/raw.wav voice/script.txt voice/raw_words.json
 python ../../tools/bosluk_kes.py voice/raw.wav voice/raw_words.json voice/voice.wav 1.12
-python ../../tools/hizala.py voice/voice.wav voice/script.txt voice/words.json
+python ../../tools/hece_hizala.py voice/voice.wav voice/script.txt voice/words.json
 python ../../tools/zarf.py voice/voice.wav voice/env.json
 ```
 
