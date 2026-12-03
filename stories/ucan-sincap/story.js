@@ -248,22 +248,22 @@ export async function setup(ctx) {
   acorn.layers.enable(1); acorn.traverse(o => o.layers.set(1)); scene.add(acorn); dyn.acorn = acorn;
   dyn.cam = cameraPath();
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
-  cue(0, 'score', { name: 'cafe' }); cue(0, 'sfxlevel', { db: 1 });
+  cue(0, 'score', { name: 'cafe' }); cue(0, 'sfxlevel', { db: -15 }); cue(0, 'musiclevel', { db: -23 }); cue(0, 'sfxduck', { k: .5 });
   cue(0, 'crickets', { dur: 4 });
-  cue(.12, 'wind', { dur: 3.2, gain: 1.3 }); cue(.15, 'whistle', { dur: 1.4, f0: 1300, f1: 700 }); cue(T('backyard') + .02, 'thud', { gain: 1.0 });
+  cue(.12, 'wind', { dur: 3.2, gain: .7 }); cue(.15, 'whistle', { dur: 1.4, f0: 1300, f1: 700 }); cue(T('backyard') + .02, 'thud', { gain: 1.0 });
   cue(T('points') + .05, 'pop');
   cue(T('jumps') - .05, 'whoosh');                                         // whoosh [0]: the intro section ends
   cue(T('jumps') + .05, 'boing', { f: 200, gain: .8 });
   cue(T('spreads') + .1, 'shutter', { gain: .6 }); cue(T('stretches') + .05, 'shimmer');
   cue(T('carpet') + .05, 'ding', { gain: .8 });
-  cue(T('Instead') - .1, 'wind', { dur: T('lands') - T('Instead') + .3, gain: 1.3 });
+  cue(T('Instead') - .1, 'wind', { dur: T('lands') - T('Instead') + .3, gain: .7 });
   cue(T('steers') - .05, 'whistle', { dur: .6, f0: 700, f1: 1100 }); cue(T('lands') + .1, 'thud', { gain: 1.1 });
   cue(T('Here\'s') - .2, 'whoosh');                                        // whoosh [1]: the explanation
   cue(T('Here\'s') - .05, 'scratch');
   cue(T('two', 2) + .05, 'pop'); cue(T('foot') + .05, 'pop');
   cue(T('It\'s', 3) + .05, 'whistle', { dur: 1.2, f0: 900, f1: 500 });
   cue(T('Wingsuit') - .1, 'whoosh');                                        // whoosh [2]: the analogy
-  cue(T('Wingsuit') + .1, 'wind', { dur: 2.6, gain: 1.4 });
+  cue(T('Wingsuit') + .1, 'wind', { dur: 2.6, gain: .8 });
   cue(T('Nature') - .05, 'rise', { dur: .6, gain: .5 });                   // the finale starts
   cue(T('For', 2) - .05, 'ding', { gain: .8 });
   cue(T('around') + .0, 'thud', { gain: 1.2 }); cue(T('around') + .25, 'rimshot', { dur: 1.1 });

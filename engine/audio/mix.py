@@ -297,9 +297,12 @@ active = np.convolve((ve > .02).astype(float), np.ones(int(.25 * SR)) / int(.25 
 duck = 1 - .45 * np.clip(active, 0, 1)
 def rms(x): return np.sqrt(np.mean(x[np.abs(x) > 1e-5] ** 2)) if np.any(np.abs(x) > 1e-5) else 1
 vr = rms(voice)
-music *= (vr / rms(music)) * 10 ** (-17 / 20)        # music ~17 dB under the voice (before ducking)
+MUSIC_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'musiclevel'), -17)   # a story can lower its music
+music *= (vr / rms(music)) * 10 ** (MUSIC_DB / 20)    # music ~17 dB under the voice by default (before ducking)
 SFX_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'sfxlevel'), -16)   # a story can raise its effects
 sfx *= (vr / max(rms(sfx), 1e-6)) * 10 ** (SFX_DB / 20)  # default: effects ~11 dB under in LUFS terms
+SFX_DUCK = next((c.get('k') for c in cues['cues'] if c['type'] == 'sfxduck'), 0)   # a story can tuck its effects under the voice too
+sfx *= 1 - SFX_DUCK * np.clip(active, 0, 1)
 mix = voice + music * duck + sfx
 fade = np.ones(N); fl = int(.3 * SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade
 out = story / 'audio'
