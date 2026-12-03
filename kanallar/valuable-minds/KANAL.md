@@ -19,10 +19,12 @@ Bu dosya, bu kanal için yapılan her videoda geçerli olan kuralları tutar. Mo
 ## Dil ve ses
 
 - Videolar **İngilizce**, bütün dünya için. İngilizce sade kalır: herkesin anlayacağı kelimeler, yerel argo ya da zor deyim yok.
-- Anlatıcı: ElevenLabs "Brian - Deep, Resonant and Comforting" (Eleven Multilingual v2). F02'de "Jarnathan" kullanıldı.
+- Anlatıcı: **Abdullah'ın kendi sesi**, ElevenLabs profesyonel klonu "Berke" (Eleven v4, Stability %50, Similarity %75, dil English). F05'ten itibaren. Eski videolar: F02 "Jarnathan", F03–F04 "Brian - Deep, Resonant and Comforting".
+- Yan karakterli videolar v4'ün çoklu konuşmacı özelliğiyle tek seferde üretilir (Berke + yan karakter, aynı dosyada): replik anlatımın içinde doğal yerine oturur, sonradan ekleme gerekmez. Not: çoklu konuşmacıda ElevenLabs klon gücünü %0'a çeker; ses Berke'ye az benzerse anlatıcı tek konuşmacıyla ayrı üretilir.
 - Yan karakterlerin sempatik bir yerel aksanı olabilir (Güneyli komşu "Bubba Marshal", Brooklynli adam "Pauly - Brooklyn Wise Guy"). Aksan seste olur, metin yine düz İngilizcedir.
-- Konuşma hızı yaklaşık 3,6–3,7 kelime/sn (ElevenLabs çıktısı genelde ×1,12–1,22 hızlandırılır; `docs/SES.md`).
-- ElevenLabs kredisi harcamadan önce Abdullah'a sorulur. Metin kutusu her seferinde temizlenir (içinde eski metin kalıp kredi yakmıştı).
+- Konuşma hızı: Berke'nin ham hızı ~2,6 kelime/sn. **×1,20** hızlandırılır (`bosluk_kes.py ... 1.2`), sonuç ~3,3 kelime/sn: tonu bozmadan Shorts temposu. (Brian'la hedef 3,6–3,7 idi.) Kelime saatleri her zaman `tools/hece_hizala.py` ile çıkarılır (`docs/SES.md`).
+- Ses dengesi: efektler anlatıcının ~16 dB, müzik ~24 dB altında; konuşurken efektler yarıya iner. Hikâyede: `cue(0, 'sfxlevel', { db: -15 }); cue(0, 'musiclevel', { db: -23 }); cue(0, 'sfxduck', { k: .5 })`. Abdullah'ın notu: "benim sesim az, efektler çok fazla" (F06).
+- ElevenLabs kredisi harcamadan önce **her seferinde** Abdullah'a sorulur ("üret" demesi krediye onay sayılmaz; tahmini kredi miktarı söylenir). Metin kutusu her seferinde temizlenir (içinde eski metin kalıp kredi yakmıştı).
 
 ## Mekân ve görünüm
 

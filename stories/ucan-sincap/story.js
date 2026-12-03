@@ -254,10 +254,10 @@ function cameraPath() {
     // on branch A: a slow two-shot; a low angle on the doubter; his POV pushes in on the far tree; his line; the hero's shrug
     { t: t('Two') - .05, move: 'cut', pos: [-3.3, 6.42, 1.4], look: [-3.32, 6.6, -2], fov: 44, creep: .5, drift: .05 },
     { t: t('One') - .08, dur: .3, pos: [-3.9, 6.0, -.6], look: [-3.6, 6.75, -2], fov: 46, creep: .35, drift: .04 },
-    { t: t('far', 1) - .15, dur: .35, move: 'whip', pos: [-3.9, 6.95, -.6], look: [3.5, 4.6, -2.4], fov: 52, creep: .1, drift: .02 },
+    { t: t('far', 1) - .15, dur: .35, move: 'cut', pos: [-3.9, 6.95, -.6], look: [3.5, 4.6, -2.4], fov: 52, creep: .1, drift: .02 },
     { t: t('tree', 1) + .05, dur: .8, pos: [-3.9, 6.95, -.6], look: [3.7, 4.4, -2.4], fov: 22, creep: .05, drift: .01 },
-    { t: t('bro') - .08, dur: .3, move: 'whip', pos: [-3.55, 6.5, -.5], look: [-3.6, 6.62, -2], fov: 42, creep: .4, drift: .02 },
-    { t: t('other') - .08, dur: .25, move: 'whip', pos: [-2.85, 6.55, -.9], look: [-3.0, 6.62, -2], fov: 42, creep: .35, drift: .02 },
+    { t: t('bro') - .08, dur: .3, move: 'cut', pos: [-3.55, 6.5, -.5], look: [-3.6, 6.62, -2], fov: 42, creep: .4, drift: .02 },
+    { t: t('other') - .08, dur: .25, move: 'cut', pos: [-2.85, 6.55, -.9], look: [-3.0, 6.62, -2], fov: 42, creep: .35, drift: .02 },
     { t: t('jumps') - .1, dur: .25, pos: [-2.7, 6.1, 1.4], look: [-2.6, 6.6, -2], fov: 52, creep: .2, drift: .03 },
     // the explanation: wide on the whole glide, a push-in for AIR, back out for the path, a drift for HEIGHT
     { t: t('Here\'s') - .15, move: 'cut', pos: [-1.5, 4.2, 13.5], look: [.5, 4.6, -2.2], fov: 46, creep: .15, drift: .03 },
@@ -319,6 +319,8 @@ export async function setup(ctx) {
   const capA = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 8, 0, TAU, 0, Math.PI / 2), flat('#6a4428')); capA.position.y = .045; acorn.add(capA);
   acorn.layers.enable(1); acorn.traverse(o => o.layers.set(1)); scene.add(acorn); dyn.acorn = acorn;
   dyn.cam = cameraPath();
+  dyn.switches = [T('wings') - .05, T('flew'), T('Two') - .05, T('far', 1) - .15, T('bro') - .08, T('other') - .08, T('jumps') + .15, T('sheet') - .05, T('Now') - .05,
+    T('Instead') - .05, T('steers') - .1, T('lands') - .05, T('Wingsuit') - .05, T('trick') - .05, T('Nature') - .05, T('For', 2) - .05].sort((a, b) => a - b);
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
   cue(0, 'score', { name: 'cafe' }); cue(0, 'sfxlevel', { db: -15 }); cue(0, 'musiclevel', { db: -23 }); cue(0, 'sfxduck', { k: .5 });
   cue(0, 'crickets', { dur: 4 });
@@ -345,19 +347,28 @@ export async function setup(ctx) {
 const WARM = '#ffc888', COOL = '#d8d8f4';
 function vis(name, on) { const s = sets[name]; s.g.visible = s.L.visible = on; }
 
+const WHIP = 7 / FPS;
+const whipE = x => x <= 0 ? 0 : x >= 1 ? 1 : (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+function rawCam(t) {                     // the camera of the shot that is on at time t (no shake, no whip)
+  const fs = followShot(t, hero(t).p.clone().add(V(0, .42, 0)));
+  if (fs) return { pos: fs.pos.clone(), look: fs.look.clone(), fov: fs.fov, back: !!fs.back };
+  const c = dyn.cam.at(t); return { pos: c.pos.clone(), look: c.look.clone(), fov: c.fov, back: false };
+}
 export function frame(t, ctx) {
   const { cam } = ctx, T = W;
   const s = dyn.cam.at(t);
-  cam.position.copy(s.pos); cam.position.x += s.shake[0]; cam.position.y += s.shake[1];
-  let look = s.look.clone(), fov = s.fov;
   const H = hero(t), hp = H.p;
   const ctr = hp.clone().add(V(0, .42, 0));                              // the middle of the squirrel
-  // follow shots
-  const fs = followShot(t, ctr); dyn.back = false;
-  if (fs) {
-    cam.position.copy(fs.pos); cam.position.x += s.shake[0]; cam.position.y += s.shake[1]; look = fs.look; fov = fs.fov; dyn.back = !!fs.back;
-    if (fs.t0 !== undefined && fs.i === 0) { const k = ramp(t, T('jumps') + .15, T('jumps') + .5); cam.position.lerp(s.pos, 1 - k); look.lerp(s.look, 1 - k); }
+  // Every change of shot is a 7-frame whip (motion blur) from where the last shot ended, except one hard cut
+  // (into the explanation): the style book allows at most one.
+  const rc = rawCam(t);
+  let pos = rc.pos, look = rc.look, fov = rc.fov; dyn.back = rc.back; dyn.whipping = false;
+  const sw = dyn.switches.filter(x => x <= t && t - x < WHIP).pop();
+  if (sw !== undefined) {
+    const a0 = rawCam(sw - 1 / FPS), k = whipE((t - sw) / WHIP);
+    pos = a0.pos.clone().lerp(pos, k); look = a0.look.clone().lerp(look, k); fov = lerpN(a0.fov, fov, k); dyn.whipping = true; if (k < .5) dyn.back = a0.back;
   }
+  cam.position.copy(pos); cam.position.x += s.shake[0]; cam.position.y += s.shake[1];
   cam.up.set(0, 1, 0); cam.lookAt(look); if (s.roll) cam.rotateZ(s.roll * DEG);
   const where = cam.position.x < 500 ? 'yard' : 'peak';
   cam.far = where === 'peak' ? 2500 : 300; ctx.scene.fog = where === 'peak' ? dyn.fog : null;
@@ -437,7 +448,7 @@ export function frame(t, ctx) {
   if (where === 'yard') L = { ...focusOn(ctr, 3, 3), sat: 1.2, lift: [.06, .06, .1], gamma: .9 - .08 * ex, bloom: .7, vignette: .08 + .16 * ex, contrast: 1.02 };
   else L = { ...focusOn(flyerPos(t), 2, 8), sat: 1.18, lift: [.08, .09, .14], gamma: .86, bloom: .8, vignette: .1, contrast: 1.0 };
   L.tint = [1, 1, 1];
-  L.blur = s.moving > .15 ? 16 : 0;
+  L.blur = s.moving > .15 || dyn.whipping ? 16 : 0;
   dyn.where = where; dyn.ex = ex;
   return L;
 }

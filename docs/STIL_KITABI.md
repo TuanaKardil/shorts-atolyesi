@@ -163,7 +163,7 @@ Kareleri tek tek inceleyince görülen kurallar:
 
 1. Remotion ve Blender yok. Dünya three.js ile tarayıcıda çiziliyor, karakterler Canvas 2D ile. Kareler tek tek yakalanıyor, ffmpeg birleştiriyor.
 2. Hikâye, karakterler ve ses tamamen bizim. Referanstan yalnızca ölçülen sayılar alınıyor.
-3. Kamera hiçbir zaman sabit durmuyor: her an kare başına %0,2–0,35 itme. Sahne geçişleri ya 18–40 karelik süzülme ya da 5–8 karelik hızlı zoom (hareket bulanıklığıyla). En fazla 1 sert kesme.
+3. Kamera hiçbir zaman sabit durmuyor: her an kare başına %0,2–0,35 itme. Sahne geçişleri ya 18–40 karelik süzülme ya da 5–8 karelik hızlı zoom (hareket bulanıklığıyla). En fazla 1 sert kesme. Çok açılı videolarda (F06) her açı değişimi 7 karelik hareket bulanıklıklı hızlı zoom olur; tek sert kesme açıklamaya geçiştir (`dyn.switches` + `rawCam`, `stories/ucan-sincap/story.js`).
 4. Konuşan karakterin ağzı sesin genliğine göre açılıp kapanıyor. Her karakter 0,9 – 2,4 sn'de bir ve her ifade değişiminde göz kırpıyor. Oynamayan karakter sabit duruyor; tepkiler kelimeden iki kare önce geliyor.
 5. Altyazı tek tek kelime, ekranın %70 yüksekliğinde.
 6. Saf siyah yok: en koyu ton lacivert/mor. Mürekkep çizgileri `#0b0a0c`, karakter çizgisi mürdüm `#2a1a2c`. Dünya çizgisi ince: 1080 genişlikte yakında 3,4 px, uzakta 2,2 px. Dokuya boyanan çizgiler bundan da ince ve açık.
