@@ -1,0 +1,674 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.03,
+   "end": 0.49
+  },
+  {
+   "word": "squirrel",
+   "start": 0.49,
+   "end": 0.88
+  },
+  {
+   "word": "has",
+   "start": 0.88,
+   "end": 1.18
+  },
+  {
+   "word": "no",
+   "start": 1.18,
+   "end": 1.3
+  },
+  {
+   "word": "wings,",
+   "start": 1.3,
+   "end": 1.38
+  },
+  {
+   "word": "but",
+   "start": 1.38,
+   "end": 1.59
+  },
+  {
+   "word": "it",
+   "start": 1.89,
+   "end": 1.96
+  },
+  {
+   "word": "just",
+   "start": 1.96,
+   "end": 2.07
+  },
+  {
+   "word": "flew",
+   "start": 2.07,
+   "end": 2.3
+  },
+  {
+   "word": "across",
+   "start": 2.39,
+   "end": 2.9
+  },
+  {
+   "word": "the",
+   "start": 2.98,
+   "end": 3.14
+  },
+  {
+   "word": "whole",
+   "start": 3.14,
+   "end": 3.52
+  },
+  {
+   "word": "backyard.",
+   "start": 3.52,
+   "end": 4.03
+  },
+  {
+   "word": "Two",
+   "start": 4.3,
+   "end": 4.57
+  },
+  {
+   "word": "squirrels",
+   "start": 4.62,
+   "end": 4.81
+  },
+  {
+   "word": "reach",
+   "start": 4.81,
+   "end": 5.02
+  },
+  {
+   "word": "the",
+   "start": 5.05,
+   "end": 5.28
+  },
+  {
+   "word": "end",
+   "start": 5.37,
+   "end": 5.53
+  },
+  {
+   "word": "of",
+   "start": 5.53,
+   "end": 5.76
+  },
+  {
+   "word": "a",
+   "start": 5.76,
+   "end": 6.02
+  },
+  {
+   "word": "high",
+   "start": 6.02,
+   "end": 6.26
+  },
+  {
+   "word": "branch.",
+   "start": 6.26,
+   "end": 6.47
+  },
+  {
+   "word": "One",
+   "start": 7.04,
+   "end": 7.22
+  },
+  {
+   "word": "points",
+   "start": 7.22,
+   "end": 7.42
+  },
+  {
+   "word": "at",
+   "start": 7.53,
+   "end": 7.76
+  },
+  {
+   "word": "the",
+   "start": 7.82,
+   "end": 8.08
+  },
+  {
+   "word": "far",
+   "start": 8.18,
+   "end": 8.4
+  },
+  {
+   "word": "tree.",
+   "start": 8.4,
+   "end": 8.7
+  },
+  {
+   "word": "\"Bro,",
+   "start": 9.0,
+   "end": 9.11
+  },
+  {
+   "word": "that's",
+   "start": 9.11,
+   "end": 9.22
+  },
+  {
+   "word": "way",
+   "start": 9.22,
+   "end": 9.45
+  },
+  {
+   "word": "too",
+   "start": 9.59,
+   "end": 9.73
+  },
+  {
+   "word": "far!\"",
+   "start": 9.73,
+   "end": 9.91
+  },
+  {
+   "word": "The",
+   "start": 9.91,
+   "end": 10.05
+  },
+  {
+   "word": "other",
+   "start": 10.05,
+   "end": 10.22
+  },
+  {
+   "word": "one",
+   "start": 10.22,
+   "end": 10.42
+  },
+  {
+   "word": "jumps",
+   "start": 10.42,
+   "end": 10.57
+  },
+  {
+   "word": "anyway.",
+   "start": 10.57,
+   "end": 10.87
+  },
+  {
+   "word": "It",
+   "start": 11.09,
+   "end": 11.42
+  },
+  {
+   "word": "spreads",
+   "start": 11.42,
+   "end": 11.91
+  },
+  {
+   "word": "its",
+   "start": 11.91,
+   "end": 12.13
+  },
+  {
+   "word": "legs,",
+   "start": 12.13,
+   "end": 12.35
+  },
+  {
+   "word": "and",
+   "start": 12.58,
+   "end": 13.03
+  },
+  {
+   "word": "a",
+   "start": 13.03,
+   "end": 13.25
+  },
+  {
+   "word": "sheet",
+   "start": 13.25,
+   "end": 13.63
+  },
+  {
+   "word": "of",
+   "start": 13.8,
+   "end": 13.97
+  },
+  {
+   "word": "skin",
+   "start": 13.97,
+   "end": 14.13
+  },
+  {
+   "word": "stretches",
+   "start": 14.13,
+   "end": 14.89
+  },
+  {
+   "word": "between",
+   "start": 14.99,
+   "end": 15.56
+  },
+  {
+   "word": "them.",
+   "start": 15.59,
+   "end": 15.95
+  },
+  {
+   "word": "Now",
+   "start": 16.19,
+   "end": 16.4
+  },
+  {
+   "word": "its",
+   "start": 16.4,
+   "end": 16.76
+  },
+  {
+   "word": "body",
+   "start": 16.82,
+   "end": 17.08
+  },
+  {
+   "word": "is",
+   "start": 17.08,
+   "end": 17.3
+  },
+  {
+   "word": "a",
+   "start": 17.3,
+   "end": 17.46
+  },
+  {
+   "word": "flying",
+   "start": 17.55,
+   "end": 17.72
+  },
+  {
+   "word": "carpet.",
+   "start": 17.72,
+   "end": 18.29
+  },
+  {
+   "word": "Instead",
+   "start": 18.6,
+   "end": 19.02
+  },
+  {
+   "word": "of",
+   "start": 19.02,
+   "end": 19.47
+  },
+  {
+   "word": "dropping",
+   "start": 19.47,
+   "end": 20.02
+  },
+  {
+   "word": "straight",
+   "start": 20.02,
+   "end": 20.52
+  },
+  {
+   "word": "down,",
+   "start": 20.6,
+   "end": 21.06
+  },
+  {
+   "word": "it",
+   "start": 21.45,
+   "end": 21.66
+  },
+  {
+   "word": "glides,",
+   "start": 21.66,
+   "end": 21.83
+  },
+  {
+   "word": "steers,",
+   "start": 21.99,
+   "end": 22.21
+  },
+  {
+   "word": "and",
+   "start": 22.21,
+   "end": 22.39
+  },
+  {
+   "word": "lands",
+   "start": 22.39,
+   "end": 22.57
+  },
+  {
+   "word": "on",
+   "start": 22.57,
+   "end": 22.79
+  },
+  {
+   "word": "the",
+   "start": 22.86,
+   "end": 22.95
+  },
+  {
+   "word": "far",
+   "start": 22.95,
+   "end": 23.12
+  },
+  {
+   "word": "tree.",
+   "start": 23.12,
+   "end": 23.38
+  },
+  {
+   "word": "Here's",
+   "start": 23.69,
+   "end": 23.86
+  },
+  {
+   "word": "why.",
+   "start": 23.86,
+   "end": 24.14
+  },
+  {
+   "word": "Air",
+   "start": 24.39,
+   "end": 24.54
+  },
+  {
+   "word": "pushes",
+   "start": 24.54,
+   "end": 24.87
+  },
+  {
+   "word": "up",
+   "start": 24.87,
+   "end": 25.02
+  },
+  {
+   "word": "on",
+   "start": 25.02,
+   "end": 25.23
+  },
+  {
+   "word": "a",
+   "start": 25.27,
+   "end": 25.53
+  },
+  {
+   "word": "wide,",
+   "start": 25.53,
+   "end": 25.73
+  },
+  {
+   "word": "flat",
+   "start": 25.73,
+   "end": 25.95
+  },
+  {
+   "word": "surface",
+   "start": 26.09,
+   "end": 26.58
+  },
+  {
+   "word": "falling",
+   "start": 26.64,
+   "end": 27.05
+  },
+  {
+   "word": "through",
+   "start": 27.05,
+   "end": 27.29
+  },
+  {
+   "word": "it.",
+   "start": 27.29,
+   "end": 27.59
+  },
+  {
+   "word": "That",
+   "start": 27.95,
+   "end": 28.14
+  },
+  {
+   "word": "push",
+   "start": 28.27,
+   "end": 28.54
+  },
+  {
+   "word": "bends",
+   "start": 28.54,
+   "end": 28.84
+  },
+  {
+   "word": "the",
+   "start": 28.84,
+   "end": 29.0
+  },
+  {
+   "word": "fall",
+   "start": 29.0,
+   "end": 29.16
+  },
+  {
+   "word": "sideways:",
+   "start": 29.24,
+   "end": 29.79
+  },
+  {
+   "word": "about",
+   "start": 29.79,
+   "end": 30.5
+  },
+  {
+   "word": "two",
+   "start": 30.6,
+   "end": 30.83
+  },
+  {
+   "word": "feet",
+   "start": 30.88,
+   "end": 31.06
+  },
+  {
+   "word": "forward",
+   "start": 31.14,
+   "end": 31.48
+  },
+  {
+   "word": "for",
+   "start": 31.59,
+   "end": 31.68
+  },
+  {
+   "word": "every",
+   "start": 31.76,
+   "end": 32.06
+  },
+  {
+   "word": "foot",
+   "start": 32.17,
+   "end": 32.29
+  },
+  {
+   "word": "down.",
+   "start": 32.39,
+   "end": 32.67
+  },
+  {
+   "word": "It's",
+   "start": 32.94,
+   "end": 33.12
+  },
+  {
+   "word": "still",
+   "start": 33.18,
+   "end": 33.33
+  },
+  {
+   "word": "losing",
+   "start": 33.33,
+   "end": 33.7
+  },
+  {
+   "word": "height",
+   "start": 33.7,
+   "end": 33.92
+  },
+  {
+   "word": "the",
+   "start": 34.0,
+   "end": 34.09
+  },
+  {
+   "word": "whole",
+   "start": 34.19,
+   "end": 34.42
+  },
+  {
+   "word": "time.",
+   "start": 34.42,
+   "end": 34.74
+  },
+  {
+   "word": "Wingsuit",
+   "start": 35.0,
+   "end": 35.64
+  },
+  {
+   "word": "flyers",
+   "start": 35.64,
+   "end": 35.84
+  },
+  {
+   "word": "use",
+   "start": 35.84,
+   "end": 36.03
+  },
+  {
+   "word": "the",
+   "start": 36.07,
+   "end": 36.23
+  },
+  {
+   "word": "same",
+   "start": 36.23,
+   "end": 36.39
+  },
+  {
+   "word": "trick",
+   "start": 36.39,
+   "end": 36.55
+  },
+  {
+   "word": "to",
+   "start": 36.55,
+   "end": 36.76
+  },
+  {
+   "word": "glide",
+   "start": 36.89,
+   "end": 36.99
+  },
+  {
+   "word": "off",
+   "start": 36.99,
+   "end": 37.16
+  },
+  {
+   "word": "mountains.",
+   "start": 37.16,
+   "end": 37.83
+  },
+  {
+   "word": "Nature",
+   "start": 38.16,
+   "end": 38.58
+  },
+  {
+   "word": "sewed",
+   "start": 38.58,
+   "end": 38.82
+  },
+  {
+   "word": "this",
+   "start": 38.82,
+   "end": 39.07
+  },
+  {
+   "word": "suit",
+   "start": 39.07,
+   "end": 39.31
+  },
+  {
+   "word": "long",
+   "start": 39.31,
+   "end": 39.47
+  },
+  {
+   "word": "before",
+   "start": 39.47,
+   "end": 39.91
+  },
+  {
+   "word": "we",
+   "start": 39.95,
+   "end": 40.1
+  },
+  {
+   "word": "did.",
+   "start": 40.1,
+   "end": 40.42
+  },
+  {
+   "word": "For",
+   "start": 40.8,
+   "end": 40.9
+  },
+  {
+   "word": "this",
+   "start": 40.9,
+   "end": 41.08
+  },
+  {
+   "word": "squirrel,",
+   "start": 41.16,
+   "end": 41.45
+  },
+  {
+   "word": "falling",
+   "start": 41.74,
+   "end": 42.13
+  },
+  {
+   "word": "is",
+   "start": 42.13,
+   "end": 42.35
+  },
+  {
+   "word": "just",
+   "start": 42.46,
+   "end": 42.59
+  },
+  {
+   "word": "a",
+   "start": 42.63,
+   "end": 42.73
+  },
+  {
+   "word": "way",
+   "start": 42.73,
+   "end": 42.84
+  },
+  {
+   "word": "to",
+   "start": 42.84,
+   "end": 42.95
+  },
+  {
+   "word": "get",
+   "start": 42.95,
+   "end": 43.04
+  },
+  {
+   "word": "around.",
+   "start": 43.04,
+   "end": 43.46
+  }
+ ]
+}

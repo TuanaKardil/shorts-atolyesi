@@ -255,6 +255,12 @@ function face(g, w, h, f, L) {
     for (const s of [-1, 1]) { g.beginPath(); g.ellipse(fx + s * w * .23, fy + h * .1, w * .07, w * .035, 0, 0, 6.29); g.fill(); }
     g.restore(); g.fillStyle = PLUM;
   }
+  if (L.snout) {                                                             // a squirrel nose and whiskers
+    const nx = fx + turn * w * .035, ny = fy + h * .135;
+    g.fillStyle = PLUM; g.beginPath(); g.moveTo(nx - w * .035, ny - w * .012); g.quadraticCurveTo(nx, ny - w * .03, nx + w * .035, ny - w * .012); g.quadraticCurveTo(nx, ny + w * .035, nx - w * .035, ny - w * .012); g.fill();
+    g.strokeStyle = PLUM; g.lineWidth = lw * .35; g.lineCap = 'round';
+    for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(nx + s * w * .06, ny + w * .01 + k * w * .015); g.quadraticCurveTo(nx + s * w * .14, ny + k * w * .03, nx + s * w * .22, ny - w * .005 + k * w * .05); g.stroke(); }
+  }
   // mouth
   const mx = fx + turn * w * .03, my = fy + h * .2, m = clamp(f.mouth || 0, 0, 1), sg = turn < 0 ? -1 : 1;
   g.strokeStyle = PLUM; g.lineWidth = lw * .95;
@@ -407,11 +413,30 @@ export class Toon {
     const sit = L.body === 'sit', robe = L.body === 'robe' || sit;
     const bodyTop = 306 + bob, bodyBot = sit ? 820 : robe ? 965 : 648 + bob * .5;
     const bw = L.bodyW || 184;
-    // legs
+    const sp = clamp(p.spread || 0, 0, 1);                                    // 0 standing .. 1 limbs flung out (a glide)
+    if (L.tail) {                                                             // a bushy squirrel tail behind the body
+      const ts = p.tailSide || 1, base = [cx + ts * bw * .3, bodyBot - 40];
+      const up = { c: [cx + ts * (bw * .95 + 40), bodyBot - 120], e: [cx + ts * (bw * .55), bodyTop - 120] };
+      const dn = { c: [cx + ts * 20, SOLE + 40], e: [cx - ts * 10, CH - TOP - 30] };
+      const c = [up.c[0] + (dn.c[0] - up.c[0]) * sp, up.c[1] + (dn.c[1] - up.c[1]) * sp], e = [up.e[0] + (dn.e[0] - up.e[0]) * sp, up.e[1] + (dn.e[1] - up.e[1]) * sp];
+      const wob = Math.sin((p.hairT || 0) * 6) * 10;
+      const pt = k => { const a = (1 - k) * (1 - k), b = 2 * k * (1 - k), d = k * k; return [a * base[0] + b * c[0] + d * e[0] + wob * k * k, a * base[1] + b * c[1] + d * e[1]]; };
+      const L1 = [], R1 = [];
+      for (let i = 0; i <= 20; i++) { const k = i / 20, [x, y] = pt(k), [x2, y2] = pt(Math.min(1, k + .02)), nx = -(y2 - y), ny = x2 - x, n = Math.hypot(nx, ny) || 1;
+        const wdt = (30 + 70 * Math.sin(Math.PI * Math.min(1, k * 1.15))) * (1 + .25 * (1 - sp)); L1.push([x + nx / n * wdt, y + ny / n * wdt]); R1.push([x - nx / n * wdt, y - ny / n * wdt]); }
+      const tp = () => { g.beginPath(); g.moveTo(...L1[0]); for (let i = 1; i < L1.length; i++) { const q = L1[i], r = L1[i - 1]; g.quadraticCurveTo(r[0] + (i % 2 ? 9 : -9), r[1], q[0], q[1]); }
+        for (let i = R1.length - 1; i >= 0; i--) g.lineTo(...R1[i]); g.closePath(); };
+      g.fillStyle = L.tail; g.strokeStyle = PLUM; g.lineWidth = OUT - 2; g.lineJoin = 'round'; tp(); g.fill(); g.stroke();
+      g.save(); tp(); g.clip(); g.strokeStyle = shade(L.tail, 1.3); g.lineWidth = 6; g.lineCap = 'round';
+      for (let i = 4; i < 20; i += 3) { const [x, y] = pt(i / 20); g.beginPath(); g.moveTo(x - 18, y + 10); g.lineTo(x + 14, y - 16); g.stroke(); }
+      g.restore();
+    }
+    const feet = {};
     if (!robe && !p.noLegs) for (const s of [-1, 1]) {
       g.strokeStyle = PLUM; g.lineWidth = LIMB; g.lineCap = 'round';
-      const fx = cx + s * 40; g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20); g.lineTo(fx, SOLE - 14); g.stroke();
-      g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13, SOLE - 12, 27, 13, 0, 0, 6.29); g.fill();
+      const fx = cx + s * (40 + sp * 175), fy = SOLE - 14 - sp * 300; feet[s] = [fx, fy];
+      g.beginPath(); g.moveTo(cx + s * 36, bodyBot - 20); g.quadraticCurveTo(cx + s * (40 + sp * 120), bodyBot + 60 - sp * 60, fx, fy); g.stroke();
+      g.fillStyle = PLUM; g.beginPath(); g.ellipse(fx + s * 13 * (1 - sp), fy + 2, 27, 13, s * sp * .9, 0, 6.29); g.fill();
       if (L.boots) {                                                          // knee-high stiletto boots: calf curve, slim ankle, pointed toe
         const hx = cx + s * 36, y0 = bodyBot - 20, y1 = SOLE - 14, at = y => hx + (fx - hx) * (y - y0) / (y1 - y0);
         const top = y0 + (y1 - y0) * .52, ank = SOLE - 46, xt = at(top), xa = at(ank), cf = at(top + 70);
@@ -474,6 +499,7 @@ export class Toon {
     if (L.apron) { g.fillStyle = '#f7f3ea'; g.strokeStyle = shade('#f7f3ea', .7); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .34, bodyTop + 100, bw * .68, bodyBot - bodyTop - 112, 16); g.fill(); g.stroke();
       g.beginPath(); g.roundRect(cx - 26, bodyTop + 190, 52, 42, 8); g.stroke(); }
     if (L.buttons) { g.fillStyle = L.buttons; g.strokeStyle = shade(L.buttons, .55); g.lineWidth = 3; for (let y = bodyTop + 84; y < bodyBot - 50; y += 50) { g.beginPath(); g.arc(cx + 2, y, 8, 0, 6.29); g.fill(); g.stroke(); } }
+    if (L.belly) { g.fillStyle = L.belly; g.beginPath(); g.ellipse(cx, (bodyTop + bodyBot) / 2 + 26, bw * .3, (bodyBot - bodyTop) * .38, 0, 0, 6.29); g.fill(); }
     if (L.neckline === 'sweetheart') {                                        // a sweetheart neckline: skin above two soft curves
       const ny = bodyTop + 92, nw = tw * .62;
       const nk = () => { g.beginPath(); g.moveTo(cx - bwid, bodyTop - 20); g.lineTo(cx - bwid, ny - 26);
@@ -504,11 +530,29 @@ export class Toon {
       mitten(g, h[0], h[1], s);
     }
     this.hands = { L: hL, R: hR }; this.shY = sh;
+    if (L.membrane && sp > .02 && feet[1]) {                                  // the gliding membrane: wrist to ankle, behind the body and limbs
+      g.save(); g.globalCompositeOperation = 'destination-over';
+      for (const [h, s] of [[hL, -1], [hR, 1]]) {
+        if (!h) continue; const [fx, fy] = feet[s], sx = cx + s * bw * .42, hx = cx + s * 36;
+        const hX = sx + (h[0] - sx) * sp, hY = sh + (h[1] - sh) * sp, fX = hx + (fx - hx) * sp, fY = bodyBot + (fy - bodyBot) * sp;
+        const mid = [(hX + fX) / 2 - s * 34 * sp, (hY + fY) / 2];                  // the free edge sags in toward the body
+        const mp = () => { g.beginPath(); g.moveTo(sx, sh - 10); g.lineTo(hX, hY); g.quadraticCurveTo(mid[0], mid[1], fX, fY); g.lineTo(cx + s * bw * .3, bodyBot - 10); g.closePath(); };
+        g.fillStyle = L.membrane; mp(); g.fill();
+        g.strokeStyle = PLUM; g.lineWidth = 12; mp(); g.stroke();
+      }
+      g.restore();
+    }
     // head
     g.save(); g.translate(cx, 200 + bob); g.rotate((p.tilt || 0) * D2R);
     const asym = clamp(p.look || 0, -1, 1) * .08, hv = this.hv ||= variation(L);
     const hb = { cx: 0, cy: 0, w: hw, h: hh }, hp = () => headPath(g, hw, hh, asym, hv);
     if (L.hat && L.hatBack) hat(g, L.hat, hw, hh, L, lit);
+    if (L.ears) for (const s of [-1, 1]) {                                    // rounded squirrel ears with a pink inside and a tuft
+      const ep = () => { g.beginPath(); g.moveTo(s * hw * .16, -hh * .4); g.bezierCurveTo(s * hw * .14, -hh * .7, s * hw * .36, -hh * .76, s * hw * .42, -hh * .56); g.quadraticCurveTo(s * hw * .46, -hh * .44, s * hw * .4, -hh * .34); g.closePath(); };
+      g.fillStyle = L.ears; g.strokeStyle = PLUM; g.lineWidth = OUT - 2; g.lineJoin = 'round'; ep(); g.fill(); g.stroke();
+      g.fillStyle = '#f4a6b4'; g.beginPath(); g.ellipse(s * hw * .3, -hh * .55, hw * .055, hh * .085, s * .4, 0, 6.29); g.fill();
+      g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; 
+    }
     if (L.longHair) {                                                         // long wavy hair behind the head, down past the shoulders
       const c = L.longHair, sw = Math.sin((p.hairT || 0) * 5) * 6, lift = p.hairUp || 0;
       g.fillStyle = c; g.strokeStyle = PLUM; g.lineWidth = OUT - 3; g.lineJoin = 'round';

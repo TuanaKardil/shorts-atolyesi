@@ -1,0 +1,138 @@
+{
+ "DUR": 43.93333333333333,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": 1
+  },
+  {
+   "t": 0,
+   "type": "crickets",
+   "dur": 4
+  },
+  {
+   "t": 0.12,
+   "type": "wind",
+   "dur": 3.2,
+   "gain": 1.3
+  },
+  {
+   "t": 0.15,
+   "type": "whistle",
+   "dur": 1.4,
+   "f0": 1300,
+   "f1": 700
+  },
+  {
+   "t": 3.54,
+   "type": "thud",
+   "gain": 1
+  },
+  {
+   "t": 7.27,
+   "type": "pop"
+  },
+  {
+   "t": 10.37,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.47,
+   "type": "boing",
+   "f": 200,
+   "gain": 0.8
+  },
+  {
+   "t": 11.52,
+   "type": "shutter",
+   "gain": 0.6
+  },
+  {
+   "t": 14.18,
+   "type": "shimmer"
+  },
+  {
+   "t": 17.77,
+   "type": "ding",
+   "gain": 0.8
+  },
+  {
+   "t": 18.5,
+   "type": "wind",
+   "dur": 4.089999999999999,
+   "gain": 1.3
+  },
+  {
+   "t": 21.94,
+   "type": "whistle",
+   "dur": 0.6,
+   "f0": 700,
+   "f1": 1100
+  },
+  {
+   "t": 22.49,
+   "type": "thud",
+   "gain": 1.1
+  },
+  {
+   "t": 23.49,
+   "type": "whoosh"
+  },
+  {
+   "t": 23.64,
+   "type": "scratch"
+  },
+  {
+   "t": 30.65,
+   "type": "pop"
+  },
+  {
+   "t": 32.22,
+   "type": "pop"
+  },
+  {
+   "t": 32.99,
+   "type": "whistle",
+   "dur": 1.2,
+   "f0": 900,
+   "f1": 500
+  },
+  {
+   "t": 34.9,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.1,
+   "type": "wind",
+   "dur": 2.6,
+   "gain": 1.4
+  },
+  {
+   "t": 38.11,
+   "type": "rise",
+   "dur": 0.6,
+   "gain": 0.5
+  },
+  {
+   "t": 40.75,
+   "type": "ding",
+   "gain": 0.8
+  },
+  {
+   "t": 43.04,
+   "type": "thud",
+   "gain": 1.2
+  },
+  {
+   "t": 43.29,
+   "type": "rimshot",
+   "dur": 1.1
+  }
+ ]
+}
