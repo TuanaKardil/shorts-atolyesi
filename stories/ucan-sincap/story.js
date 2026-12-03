@@ -150,28 +150,65 @@ function buildYard(scene) {
   sets.yard = { g, L };
 }
 
-// ---------------------------------------------------------------- PEAK (x ≈ 120): a snowy ridge, a wingsuit flyer
-const PK = { x: 120 };
+// ---------------------------------------------------------------- PEAK (x ≈ 1000): a mountain valley seen from a wingsuit
+// A heightfield valley along -z: a river on the floor, forest on the lower slopes, rock above, snow on the peaks,
+// haze in the distance. The flyer glides down the valley (2.5 forward per 1 down) with a third-person chase camera.
+const PK = { x: 1000 };
+function vnoise(x, y) {                 // smooth value noise in [-1, 1]
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, h = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return (n - Math.floor(n)) * 2 - 1; };
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return lerpN(lerpN(h(xi, yi), h(xi + 1, yi), u), lerpN(h(xi, yi + 1), h(xi + 1, yi + 1), u), v);
+}
+function fbm(x, y) { let a = 0, f = 1, w = .5; for (let i = 0; i < 5; i++) { a += w * vnoise(x * f, y * f); f *= 2.03; w *= .5; } return a; }
+function terrainH(x, z) {               // local coords: x across the valley, z along it
+  const cx = 25 * Math.sin(z / 90), d = Math.abs(x - cx);
+  const wall = 85 * S(Math.min(1, Math.max(0, (d - 18) / 120)));
+  const peaks = 120 * Math.max(0, fbm(x * .006 + 3, z * .006)) * S(Math.min(1, Math.max(0, (d - 90) / 120)));
+  return wall + peaks + 26 * fbm(x * .012, z * .012) * S(Math.min(1, d / 40)) + 2.2 * fbm(x * .08, z * .08) - 2;
+}
+function flyerLocal(t) { const T = W, u = t - (T('Wingsuit') - .05), z = 300 - u * 40, x = 25 * Math.sin(z / 90) + 4 * Math.sin(u * 1.3); return V(x, 150 - u * 16, z); }
+function flyerPos(t) { return flyerLocal(t).add(V(PK.x, 0, 0)); }
 function buildPeak(scene) {
-  const g = new THREE.Group(); scene.add(g);
-  const R = rng(11);
-  const rock = c => flat(c, { flatShading: true });
-  for (let i = 0; i < 9; i++) {      // big low-poly mountains, snow caps
-    const x = PK.x - 40 + i * 10 + (R() - .5) * 4, z = -30 - R() * 25, h = 18 + R() * 16, r = 9 + R() * 6;
-    const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 3), rock(['#8a92b6', '#7a82a6', '#9a9ac0'][i % 3])); m.position.set(x, h / 2 - 8, z); m.rotation.y = R() * TAU; g.add(m);
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(r * .36, h * .36, 7, 1), rock('#f2f4fa')); cap.position.set(x, h - 8 - h * .18 + .05, z); cap.rotation.y = m.rotation.y; g.add(cap);
+  const g = new THREE.Group(); g.position.x = PK.x; scene.add(g);
+  const geo = new THREE.PlaneGeometry(700, 1300, 220, 400); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -150);
+  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) pos.setY(i, terrainH(pos.getX(i), pos.getZ(i)));
+  geo.computeVertexNormals();
+  const nrm = geo.attributes.normal, R = rng(17);
+  const grass = new THREE.Color('#6fb05c'), forest = new THREE.Color('#3f7a4a'), rock = new THREE.Color('#9a94a8'), rock2 = new THREE.Color('#7a7690'), snow = new THREE.Color('#f6f8ff'), sand = new THREE.Color('#d8c890');
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i), up = nrm.getY(i), n = fbm(pos.getX(i) * .05, pos.getZ(i) * .05);
+    if (y < 1.2) c.copy(sand);
+    else if (y > 120 + n * 18 && up > .55) c.copy(snow);
+    else if (up < .78) c.copy(rock).lerp(rock2, .5 + n * .5);
+    else if (y < 55) c.copy(forest).lerp(grass, .5 + n * .6);
+    else c.copy(grass).lerp(rock, Math.min(1, (y - 55) / 60));
+    col.set([c.r, c.g, c.b], i * 3);
   }
-  // the cliff he jumped from, on the left
-  const cliff = new THREE.Mesh(new THREE.CylinderGeometry(6, 9, 40, 7, 4), rock('#7a7896')); cliff.position.set(PK.x - 14, -8, -10); g.add(cliff);
-  const snow = new THREE.Mesh(new THREE.CylinderGeometry(6.1, 6.1, .6, 7), rock('#f2f4fa')); snow.position.set(PK.x - 14, 12.2, -10); g.add(snow);
-  // a valley floor far below and clouds
-  const vf = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), flat('#3a5a5a')); vf.rotation.x = -Math.PI / 2; vf.position.set(PK.x, -30, -30); vf.material.color.set('#6a9a8a'); g.add(vf);
-  for (let i = 0; i < 14; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(2 + R() * 3, 1), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .92 })); c.position.set(PK.x - 40 + R() * 80, -2 + R() * 8, -38 - R() * 15); c.scale.set(2.2, .55, 1); g.add(c); }
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(80, 24, 16), new THREE.MeshBasicMaterial({ map: skyTex('#2a5ad0', '#7ab0f0', '#ffd8b0'), side: THREE.BackSide, fog: false })); sky.position.x = PK.x; g.add(sky);
-  shadows(g); sky.castShadow = false;
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const land = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })); land.receiveShadow = true; g.add(land);
+  // the river along the valley floor
+  const rv = new THREE.PlaneGeometry(26, 1300, 2, 200); rv.rotateX(-Math.PI / 2); rv.translate(0, 0, -150);
+  const rp = rv.attributes.position; for (let i = 0; i < rp.count; i++) rp.setX(i, rp.getX(i) + 25 * Math.sin(rp.getZ(i) / 90));
+  const river = new THREE.Mesh(rv, new THREE.MeshLambertMaterial({ color: '#5ab8e8', emissive: '#1a4a7a' })); river.position.y = .2; g.add(river);
+  // pine trees on the gentle lower slopes
+  const tg = new THREE.ConeGeometry(2.2, 9, 6); tg.translate(0, 4.5, 0);
+  const trees = new THREE.InstancedMesh(tg, new THREE.MeshLambertMaterial({ color: '#2f6a42', flatShading: true }), 4000);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); let k = 0;
+  for (let i = 0; i < 30000 && k < 4000; i++) {
+    const x = (R() - .5) * 600, z = 200 - R() * 1100, y = terrainH(x, z), yx = terrainH(x + 2, z) - y, yz = terrainH(x, z + 2) - y;
+    if (y < 3 || y > 70 || Math.hypot(yx, yz) > 2.2) continue;
+    const s2 = .7 + R() * .8; sc.set(s2, s2 * (.9 + R() * .4), s2); m.compose(V(x, y - .5, z), q, sc); trees.setMatrixAt(k++, m);
+  }
+  trees.count = k; g.add(trees);
+  // clouds drifting below the peaks
+  for (let i = 0; i < 26; i++) { const cl = new THREE.Mesh(new THREE.IcosahedronGeometry(10 + R() * 14, 1), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .85 }));
+    cl.position.set((R() - .5) * 500, 110 + R() * 50, 150 - R() * 900); cl.scale.set(2.4, .45, 1.4); g.add(cl); }
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), new THREE.MeshBasicMaterial({ map: skyTex('#2a64d8', '#8cc0f4', '#ffe2c0'), side: THREE.BackSide, fog: false })); g.add(sky);
+  const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(40, 32), new THREE.MeshBasicMaterial({ color: HDR(4, 3.4, 2.4), fog: false })); sunDisc.position.set(-300, 260, -700); sunDisc.lookAt(0, 100, 0); g.add(sunDisc);
   const L = new THREE.Group();
-  L.add(new THREE.HemisphereLight('#d0e0ff', '#7a7a9a', 2.2));
-  const sun = new THREE.DirectionalLight('#ffd9a8', 2.2); sun.position.set(PK.x - 20, 20, 10); sun.target.position.set(PK.x, 0, 0); L.add(sun, sun.target);
+  L.add(new THREE.HemisphereLight('#cfe0ff', '#6a7a5a', 1.6));
+  const sun = new THREE.DirectionalLight('#ffe0b0', 2.6); sun.position.set(PK.x - 300, 260, -500); sun.target.position.set(PK.x, 0, 0); L.add(sun, sun.target);
   scene.add(L);
   sets.peak = { g, L };
 }
@@ -214,21 +251,55 @@ function cameraPath() {
   const t = W;
   const keys = [
     { t: 0, pos: [-1.5, 4.8, 6.5], look: [-.5, 4.6, -2], fov: 52, creep: .1, drift: .04 },
-    // on branch A: the two squirrels; the doubter points at the far tree (over their shoulders); his line in close-up
-    { t: t('Two') - .05, move: 'cut', pos: [-3.3, 6.42, 1.0], look: [-3.32, 6.6, -2], fov: 44, creep: .28, drift: .03 },
-    { t: t('far', 1) - .15, dur: .4, pos: [-3.9, 6.95, -.6], look: [3.5, 4.6, -2.4], fov: 50, creep: .25, drift: .03 },
-    { t: t('bro') - .08, dur: .3, move: 'whip', pos: [-3.55, 6.5, -.5], look: [-3.6, 6.62, -2], fov: 42, creep: .32, drift: .02 },
-    { t: t('jumps') - .1, dur: .25, pos: [-2.7, 6.45, 1.1], look: [-2.6, 6.5, -2], fov: 50, creep: .2, drift: .03 },
-    // the explanation: the whole glide, side on, wide
-    { t: t('Here\'s') - .15, move: 'cut', pos: [.5, 4.6, 13.5], look: [.5, 4.6, -2.2], fov: 46, creep: .1, drift: .02 },
-    // the analogy: the mountain (follow shot, set in frame())
-    { t: t('Wingsuit') - .05, move: 'cut', pos: [PK.x - 3, 3, 6], look: [PK.x, 2, 0], fov: 50 },
-    // the ending: branch B, the hero with an acorn, the doubter crash-lands next to him
-    { t: t('For', 2) - .05, move: 'cut', pos: [3.1, 4.5, 1.3], look: [3.2, 4.55, -2.4], fov: 42, creep: .26, drift: .03 },
+    // on branch A: a slow two-shot; a low angle on the doubter; his POV pushes in on the far tree; his line; the hero's shrug
+    { t: t('Two') - .05, move: 'cut', pos: [-3.3, 6.42, 1.4], look: [-3.32, 6.6, -2], fov: 44, creep: .5, drift: .05 },
+    { t: t('One') - .08, dur: .3, pos: [-3.9, 6.0, -.6], look: [-3.6, 6.75, -2], fov: 46, creep: .35, drift: .04 },
+    { t: t('far', 1) - .15, dur: .35, move: 'whip', pos: [-3.9, 6.95, -.6], look: [3.5, 4.6, -2.4], fov: 52, creep: .1, drift: .02 },
+    { t: t('tree', 1) + .05, dur: .8, pos: [-3.9, 6.95, -.6], look: [3.7, 4.4, -2.4], fov: 22, creep: .05, drift: .01 },
+    { t: t('bro') - .08, dur: .3, move: 'whip', pos: [-3.55, 6.5, -.5], look: [-3.6, 6.62, -2], fov: 42, creep: .4, drift: .02 },
+    { t: t('other') - .08, dur: .25, move: 'whip', pos: [-2.85, 6.55, -.9], look: [-3.0, 6.62, -2], fov: 42, creep: .35, drift: .02 },
+    { t: t('jumps') - .1, dur: .25, pos: [-2.7, 6.1, 1.4], look: [-2.6, 6.6, -2], fov: 52, creep: .2, drift: .03 },
+    // the explanation: wide on the whole glide, a push-in for AIR, back out for the path, a drift for HEIGHT
+    { t: t('Here\'s') - .15, move: 'cut', pos: [-1.5, 4.2, 13.5], look: [.5, 4.6, -2.2], fov: 46, creep: .15, drift: .03 },
+    { t: t('Air') - .1, dur: 1.2, pos: [-1.6, 5.4, 8.0], look: [-.8, 5.2, -2.2], fov: 46, creep: .2, drift: .03 },
+    { t: t('That') - .1, dur: 1.0, pos: [.5, 4.8, 14.0], look: [.5, 4.6, -2.2], fov: 46, creep: .12, drift: .03 },
+    { t: t('It\'s', 3) - .1, dur: 1.4, pos: [1.6, 4.3, 13.0], look: [.9, 4.5, -2.2], fov: 46, creep: .15, drift: .03 },
+    { t: t('Wingsuit') - .05, move: 'cut', pos: [PK.x, 150, 310], look: [PK.x, 140, 280], fov: 56 },
+    // the ending: branch B; the doubter flies in; the crash
+    { t: t('For', 2) - .05, move: 'cut', pos: [3.1, 4.5, 1.3], look: [3.2, 4.55, -2.4], fov: 42, creep: .3, drift: .03 },
+    { t: t('falling', 2) - .05, dur: .5, pos: [2.9, 4.6, 1.9], look: [3.25, 4.6, -2.4], fov: 46, creep: .3, drift: .03 },
   ];
   const cp = new CamPath(keys, { fps: FPS });
   cp.kick(t('backyard') + .02, .5).kick(t('lands') + .1, .7).kick(t('around') + .02, .9);
   return cp;
+}
+// follow shots: the camera rides with the squirrel or the flyer (a list of [from-word, offset, look-offset, fov])
+function followShot(t, ctr) {
+  const T = W;
+  if (t < T('Two') - .05) {                                               // the hook: a low angle against the moon, then side on
+    if (t < T('flew')) return { pos: ctr.clone().add(V(.6, -1.3, 2.4)), look: ctr.clone().add(V(-.2, .5, 0)), fov: 52 };
+    return { pos: ctr.clone().add(V(-.9, .6, 3.4)), look: ctr.clone().add(V(.45, -.05, 0)), fov: 50 };
+  }
+  if (t > T('jumps') + .15 && t < T('Here\'s') - .15) {
+    const shots = [
+      [T('jumps') + .15, V(-.45, -.55, 2.3), V(0, .05, 0), 46],       // the leap, from below in front
+      [T('sheet') - .05, V(.2, -1.7, .9), V(0, .3, 0), 58],            // under the belly: the membrane against the sky
+      [T('Now') - .05, V(.2, 2.1, .7), V(0, 0, 0), 50],               // top-down: a flying carpet over the lawn
+      [T('Instead') - .05, V(-.8, .45, 3.3), V(.5, 0, 0), 48],         // side on, tracking
+      [T('steers') - .1, V(1.6, .25, -1.6), V(0, .05, 0), 46],         // in front, looking back at its face as it banks
+      [T('lands') - .05, V(-1.4, .35, 2.6), V(.2, 0, 0), 46],          // the landing on the far trunk
+    ];
+    let i = 0; for (let j = 0; j < shots.length; j++) if (t >= shots[j][0]) i = j;
+    const [t0, off, la, fv] = shots[i];
+    return { pos: ctr.clone().add(off), look: ctr.clone().add(la), fov: fv, t0, i };
+  }
+  if (t > T('Wingsuit') - .05 && t < T('For', 2) - .05) {               // the mountain: chase (TPS), a flyby, then the two flyers from the front
+    const f = flyerPos(t), f2 = flyerPos(t + .4), dir = f2.clone().sub(f).normalize(), side = V(-dir.z, 0, dir.x);
+    if (t < T('trick') - .05) return { pos: f.clone().sub(dir.clone().multiplyScalar(6.5)).add(V(0, 2.4, 0)).add(side.clone().multiplyScalar(-.8)), look: f.clone().add(dir.clone().multiplyScalar(30)).add(V(0, -6, 0)), fov: 62, back: true };
+    if (t < T('Nature') - .05) { const p0 = flyerPos(T('trick') + .5).add(side.clone().multiplyScalar(5)).add(V(0, -1.0, 0)); return { pos: p0, look: f.clone(), fov: 44 }; }
+    return { pos: f.clone().add(dir.clone().multiplyScalar(6.2)).add(V(0, 3.2, 0)).add(side.clone().multiplyScalar(1.4)), look: f.clone().add(side.clone().multiplyScalar(.9)).add(V(0, -.6, 0)), fov: 50 };
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------- SETUP
@@ -237,7 +308,7 @@ export async function setup(ctx) {
   DUR = Math.ceil((ctx.words[ctx.words.length - 1].end + .45) * FPS) / FPS;
   const { scene } = ctx, T = W;
   scene.background = new THREE.Color('#1e2456');
-  buildYard(scene); buildPeak(scene);
+  buildYard(scene); buildPeak(scene); dyn.fog = new THREE.Fog('#bcd6f4', 160, 900);
   cast.hero = new Toon(LOOK.hero, scene);
   cast.doubt = new Toon(LOOK.doubt, scene);
   cast.flyer = new Toon(LOOK.flyer, scene);
@@ -281,25 +352,15 @@ export function frame(t, ctx) {
   const H = hero(t), hp = H.p;
   const ctr = hp.clone().add(V(0, .42, 0));                              // the middle of the squirrel
   // follow shots
-  if (t < T('Two') - .05) {                                               // the hook: track beside the glide
-    cam.position.set(ctr.x - .9 + s.shake[0], ctr.y + .6 + s.shake[1], ctr.z + 3.4); look = ctr.clone().add(V(.45, -.05, 0)); fov = 50;
-  } else if (t > T('jumps') + .15 && t < T('Here\'s') - .15) {
-    let off, la = V(0, 0, 0);
-    if (t < T('Now')) { off = V(-.45, -.55, 2.3); la = V(0, .05, 0); fov = 46; }                       // under and in front: the membrane opens
-    else if (t < T('Instead')) { off = V(.9, .65, 2.2); fov = 46; }                                      // the flying carpet, from above and ahead
-    else if (t < T('lands') + .25) { off = V(-.8, .45, 3.3); la = V(.5, 0, 0); fov = 48; }              // side on, the far tree comes in
-    else { off = V(-1.4, .35, 2.6); la = V(.2, 0, 0); fov = 46; }                                         // landed on the trunk
-    const k = ramp(t, T('jumps') + .15, T('jumps') + .5);
-    const want = ctr.clone().add(off);
-    cam.position.lerp(want, k); cam.position.x += s.shake[0]; cam.position.y += s.shake[1];
-    look.lerp(ctr.clone().add(la), k); fov = lerpN(s.fov, fov, k);
-  } else if (t > T('Wingsuit') - .05 && t < T('For', 2) - .05) {
-    const f = flyerPos(t);
-    cam.position.set(f.x - 1.6, f.y + .9, f.z + 5.2); look = f.clone().add(V(.9, -.1, 0)); fov = 50;
+  const fs = followShot(t, ctr); dyn.back = false;
+  if (fs) {
+    cam.position.copy(fs.pos); cam.position.x += s.shake[0]; cam.position.y += s.shake[1]; look = fs.look; fov = fs.fov; dyn.back = !!fs.back;
+    if (fs.t0 !== undefined && fs.i === 0) { const k = ramp(t, T('jumps') + .15, T('jumps') + .5); cam.position.lerp(s.pos, 1 - k); look.lerp(s.look, 1 - k); }
   }
   cam.up.set(0, 1, 0); cam.lookAt(look); if (s.roll) cam.rotateZ(s.roll * DEG);
+  const where = cam.position.x < 500 ? 'yard' : 'peak';
+  cam.far = where === 'peak' ? 2500 : 300; ctx.scene.fog = where === 'peak' ? dyn.fog : null;
   cam.fov = fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-  const where = cam.position.x < 60 ? 'yard' : 'peak';
   vis('yard', where === 'yard'); vis('peak', where === 'peak');
   const A = (w, n) => T(w, n) - 2 / FPS;
   const bl = (seed, ...sw) => blinkAt(t, seed, sw, FPS);
@@ -359,11 +420,13 @@ export function frame(t, ctx) {
     // ---- PEAK: the wingsuit flyer glides past the ridge; the squirrel flies alongside from 'Nature'
     const f = flyerPos(t), F = cast.flyer; F.show();
     F.place(f.x, f.y - .7, f.z, cam, [1, 1, 1]);
-    F.draw({ expr: t < T('Nature') ? 'grin' : 'surprised', look: t < T('Nature') ? .3 : .8, lookY: .1, spread: 1, armL: [112, -12], armR: [112, -12], lean: 6 * Math.sin(t * 1.5), pivot: 620,
+    const bank = (flyerPos(t + .3).x - f.x) * 6;
+    F.draw({ back: dyn.back, hairT: t, expr: t < T('Nature') ? 'grin' : 'surprised', look: t < T('Nature') ? .3 : .8, lookY: .1, spread: 1, armL: [112, -12], armR: [112, -12], lean: (dyn.back ? -1 : 1) * bank + 4 * Math.sin(t * 1.5), pivot: 620,
       blink: bl(4), lit: -1, shade: '#c8d0ff', rim: { color: '#ffe2b0', a: .5 } });
     F.shadow.visible = false;
     const mk = ramp(t, T('Nature') - .3, T('Nature') + .5);
-    if (mk > 0) { const M = cast.mini; M.show(); M.place(f.x + lerpN(-3, 1.25, mk), f.y + .55 + .08 * Math.sin(t * 3), f.z + .3, cam, [1, 1, 1], 1.2);
+    if (mk > 0) { const M = cast.mini, f2 = flyerPos(t + .4), dir = f2.clone().sub(f).normalize(), side = V(-dir.z, 0, dir.x); M.show();
+      const mp = f.clone().add(side.clone().multiplyScalar(lerpN(-4, 1.5, mk))).add(dir.clone().multiplyScalar(lerpN(-3, .3, mk))).add(V(0, .45 + .08 * Math.sin(t * 3), 0)); M.place(mp.x, mp.y, mp.z, cam, [1, 1, 1], 1.3);
       M.draw({ expr: 'smug', look: -.6, lookY: 0, spread: 1, armL: [112, -12], armR: [112, -12], lean: -8, pivot: 620, hairT: t, blink: bl(9), lit: -1, shade: '#c8d0ff', rim: { color: '#ffe2b0', a: .5 } });
       M.shadow.visible = false; }
   }
@@ -377,7 +440,6 @@ export function frame(t, ctx) {
   dyn.where = where; dyn.ex = ex;
   return L;
 }
-function flyerPos(t) { const T = W, u = t - (T('Wingsuit') - .05); return V(PK.x - 4 + u * 2.4, 4 - u * 1.0, -.5); }
 
 // ---------------------------------------------------------------- 2D OVERLAYS (safe area: x 8–84 %, y 10–64 %)
 function arrow(g, x0, y0, x1, y1, w, color) {
@@ -404,6 +466,13 @@ export function overlay(g, t, ctx) {
     g.font = `400 ${w * .2}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     g.lineWidth = w * .03; g.strokeStyle = PLUM; g.strokeText('WHY?', 0, 0);
     const gr = g.createLinearGradient(0, -w * .1, 0, w * .1); gr.addColorStop(0, '#fff7a8'); gr.addColorStop(1, '#ffb33a'); g.fillStyle = gr; g.fillText('WHY?', 0, 0);
+    g.restore();
+  }
+  if (dyn.where === 'peak') {                                             // speed lines streaming past the edges
+    const R = rng(Math.floor(t * 30)); g.save(); g.lineCap = 'round';
+    for (let i = 0; i < 16; i++) { const a = R() * TAU, r0 = w * (.42 + R() * .3), r1 = r0 + w * (.12 + R() * .2), cx = w / 2, cy = h * .42;
+      g.strokeStyle = `rgba(255,255,255,${.25 + R() * .35})`; g.lineWidth = w * (.003 + R() * .004);
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 1.5); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 1.5); g.stroke(); }
     g.restore();
   }
   if (dyn.where !== 'yard') return;

@@ -610,7 +610,12 @@ export class Toon {
     if (L.beard) beard(g, hw, hh, L, lit);
     if (L.earrings) for (const s of [-1, 1]) { g.strokeStyle = PLUM; g.lineWidth = 11; g.beginPath(); g.arc(s * hw * .49, hh * .2, 17, 0, 6.29); g.stroke(); g.strokeStyle = L.earrings; g.lineWidth = 6; g.stroke(); }
     if (L.hat && !L.hatBack) hat(g, L.hat, hw, hh, L, lit);
-    face(g, hw, hh, p, L);                                                     // after the hat: raised brows stay visible on its edge
+    if (p.back) {                                                             // seen from behind: no face; a sweatband shows its knot and two tails
+      if (L.hat === 'band') { const y = -hh * .33, col = L.hatColor || '#e8443a';
+        g.fillStyle = col; g.strokeStyle = PLUM; g.lineWidth = 6;
+        for (const s of [-1, 1]) { g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(s * hw * .14, y + hh * .2 + Math.sin((p.hairT || 0) * 14 + s) * 8, s * hw * .08, y + hh * .38); g.lineTo(s * hw * .02, y + hh * .36); g.quadraticCurveTo(s * hw * .06, y + hh * .2, 0, y + hh * .03); g.closePath(); g.fill(); g.stroke(); }
+        g.beginPath(); g.ellipse(0, y, hw * .05, hh * .06, 0, 0, 6.29); g.fill(); g.stroke(); }
+    } else face(g, hw, hh, p, L);                                              // after the hat: raised brows stay visible on its edge
     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (p.laughMarks) { g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = p.laughMarks; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const a = (-40 + k * 25) * D2R; g.beginPath(); g.moveTo(s * (hw * .62 + 6), -hh * .1 + Math.sin(a) * 60); g.lineTo(s * (hw * .62 + 36), -hh * .1 + Math.sin(a) * 80); g.stroke(); } g.globalAlpha = 1; }
     g.restore();
