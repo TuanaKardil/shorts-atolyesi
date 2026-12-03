@@ -62,9 +62,9 @@ function barkTex() {                 // warm brown bark: vertical ridges and dar
 }
 function grassTex() {                // dusk lawn: blue-green with mown stripes and tufts
   const t = canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = '#3f6a4a'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#5c9e58'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.05)'; g.fillRect(0, i * 64, w, 64); }
-    const R = rng(7); g.strokeStyle = '#558a5c'; g.lineWidth = 2;
+    const R = rng(7); g.strokeStyle = '#78b86a'; g.lineWidth = 2;
     for (let i = 0; i < 900; i++) { const x = R() * w, y = R() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - .5) * 4, y - 6 - R() * 6); g.stroke(); }
   });
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); return t;
@@ -92,7 +92,7 @@ function tree(g, x, z, seed, branchDir, branchY, branchLen) {
   g.add(rod([x + branchDir * .3, branchY - .3, z], [x + branchDir * branchLen, branchY - .12, z], .24, .13, bark, 12));
   g.add(rod([x + branchDir * branchLen * .7, branchY - .12, z], [x + branchDir * (branchLen + .5), branchY + .45, z + .2], .06, .03, bark, 8));
   // leaves: soft dark clumps high up and a few low ones framing the branch
-  const R = rng(seed * 100), cols = ['#2f5a44', '#3a6a4c', '#264a3a', '#447a52'];
+  const R = rng(seed * 100), cols = ['#4a8a4c', '#5aa058', '#3f7a44', '#6ab060'];
   for (let i = 0; i < 18; i++) {
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + R() * 1.0, 1), flat(cols[i % 4], { flatShading: true }));
     m.position.set(x + (R() - .5) * 5, 8.4 + R() * 3.2, z + (R() - .7) * 3.5); g.add(m);
@@ -109,7 +109,7 @@ function buildYard(scene) {
   g.add(box(16, 6, 6, new THREE.MeshLambertMaterial({ map: sirdingTex() }), hx, 3, hz));
   const roof = new THREE.Mesh(new THREE.CylinderGeometry(.01, 5.2, 3.2, 4, 1), flat('#3a3448')); roof.scale.set(2.3, 1, .9); roof.rotation.y = Math.PI / 4; roof.position.set(hx, 7.6, hz); g.add(roof);
   for (const [x, y] of [[-4.5, 1.9], [-1.2, 1.9], [4.2, 1.9], [7.2, 1.9], [-4.5, 4.4], [-1.2, 4.4], [4.2, 4.4], [7.2, 4.4]]) {
-    g.add(box(1.5, 1.6, .1, new THREE.MeshBasicMaterial({ color: HDR(1.35, 1.0, .58) }), hx + x, y, hz + 3.02));
+    g.add(box(1.5, 1.6, .1, new THREE.MeshBasicMaterial({ color: HDR(.75, .72, .62) }), hx + x, y, hz + 3.02));
     g.add(box(1.7, .12, .14, flat('#f4f0e8'), hx + x, y - .86, hz + 3.06)); g.add(box(.1, 1.6, .12, flat('#f4f0e8'), hx + x, y, hz + 3.06));
   }
   g.add(box(1.3, 2.4, .1, flat('#4a3a5a'), hx + 1.5, 1.2, hz + 3.03));
@@ -124,17 +124,17 @@ function buildYard(scene) {
   dyn.bulbMat = new THREE.MeshBasicMaterial({ color: HDR(3.4, 2.4, 1.1) });
   for (let i = 1; i < NB; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 8), dyn.bulbMat); b.position.copy(wire[i]).add(V(0, -.09, 0)); b.userData.noShadow = true; g.add(b); }
   // the moon and a few stars
-  const moon = new THREE.Mesh(new THREE.CircleGeometry(2.2, 40), new THREE.MeshBasicMaterial({ color: HDR(2.2, 2.1, 1.8) })); moon.position.set(-6, 15, -40); g.add(moon); dyn.moon = moon;
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(2.6, 40), new THREE.MeshBasicMaterial({ color: HDR(4, 3.2, 2.0) })); moon.position.set(-14, 13, -40); g.add(moon); dyn.moon = moon;   // the low afternoon sun
   const R = rng(5), sp = new Float32Array(400 * 3);
   for (let i = 0; i < 400; i++) { sp[i * 3] = (R() - .5) * 140; sp[i * 3 + 1] = 14 + R() * 40; sp[i * 3 + 2] = -50 - R() * 10; }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#fff4d8', size: .2 })); stars.layers.set(1); g.add(stars);
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(70, 24, 16), new THREE.MeshBasicMaterial({ map: skyTex('#1a2058', '#3a4a8e', '#e08a6a'), side: THREE.BackSide, fog: false })); g.add(sky);
+  
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(70, 24, 16), new THREE.MeshBasicMaterial({ map: skyTex('#3a86e0', '#8cc4f4', '#ffd6a0'), side: THREE.BackSide, fog: false })); g.add(sky);
   shadows(g); sky.castShadow = sky.receiveShadow = false; moon.castShadow = false;
   // lights
   const L = new THREE.Group();
-  const hemi = new THREE.HemisphereLight('#8ea2ff', '#2a3a34', 1.3); L.add(hemi); dyn.hemi = hemi;
-  const moonL = new THREE.DirectionalLight('#b8c8ff', 1.1); moonL.position.set(-8, 18, -10); moonL.target.position.set(0, 3, -2); L.add(moonL, moonL.target);
+  const hemi = new THREE.HemisphereLight('#cfe0ff', '#6a8a4a', 1.9); L.add(hemi); dyn.hemi = hemi;
+  const moonL = new THREE.DirectionalLight('#ffe2b4', 2.6); moonL.position.set(-10, 16, 9); moonL.target.position.set(0, 3, -2); L.add(moonL, moonL.target);
   moonL.castShadow = true; moonL.shadow.mapSize.set(2048, 2048); Object.assign(moonL.shadow.camera, { left: -12, right: 12, top: 12, bottom: -4, near: 1, far: 50 }); moonL.shadow.bias = -.0006; dyn.moonL = moonL;
   dyn.keys = [];
   for (const k of [.22, .5, .78]) { const p = wire[Math.round(k * NB)]; const l = new THREE.PointLight('#ffc27a', 5, 9, 1.2); l.position.copy(p).add(V(0, -.2, .6)); L.add(l); dyn.keys.push(l); }
@@ -227,8 +227,8 @@ function knots(t, ks) { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < 
 function hero(t) {
   const T = W;
   if (t < T('Two') - .05) {                                   // the hook: the whole glide, branch to trunk, in 3 seconds
-    const u = S(Math.min(1, Math.max(0, (t - .15) / (T('backyard') + .05 - .15))));
-    return { p: pathPt(u), spread: ramp(t, .15, .45) * (1 - ramp(t, T('backyard') - .1, T('backyard') + .15) * .45), u, landed: u >= 1, lean: 8 * Math.sin(t * 2) };
+    const u = .24 + .76 * S(Math.min(1, Math.max(0, t / (T('backyard') + .05))));         // already in the air on the first frame
+    return { p: pathPt(u), spread: 1 - ramp(t, T('backyard') - .1, T('backyard') + .15) * .45, u, landed: u >= 1, lean: 8 * Math.sin(t * 2) };
   }
   if (t < T('jumps') - .05) return { p: HERO0.clone(), spread: 0, u: 0, perch: true };
   if (t < T('Here\'s') - .15) {                               // the story: jump, open up, glide, steer, land
@@ -277,6 +277,7 @@ function cameraPath() {
 function followShot(t, ctr) {
   const T = W;
   if (t < T('Two') - .05) {                                               // the hook: a low angle against the moon, then side on
+    if (t < T('wings') - .05) return { pos: ctr.clone().add(V(.9, -.3, 1.5)), look: ctr.clone().add(V(-.05, .2, 0)), fov: 46 };
     if (t < T('flew')) return { pos: ctr.clone().add(V(.6, -1.3, 2.4)), look: ctr.clone().add(V(-.2, .5, 0)), fov: 52 };
     return { pos: ctr.clone().add(V(-.9, .6, 3.4)), look: ctr.clone().add(V(.45, -.05, 0)), fov: 50 };
   }
@@ -307,7 +308,7 @@ export async function setup(ctx) {
   C = ctx; W = wordTimes(ctx.words);
   DUR = Math.ceil((ctx.words[ctx.words.length - 1].end + .45) * FPS) / FPS;
   const { scene } = ctx, T = W;
-  scene.background = new THREE.Color('#1e2456');
+  scene.background = new THREE.Color('#8cc4f4');
   buildYard(scene); buildPeak(scene); dyn.fog = new THREE.Fog('#bcd6f4', 160, 900);
   cast.hero = new Toon(LOOK.hero, scene);
   cast.doubt = new Toon(LOOK.doubt, scene);
@@ -370,8 +371,8 @@ export function frame(t, ctx) {
   // the explanation: the string lights dim, a warm spot follows the squirrel
   const ex = ramp(t, T('Here\'s') - .2, T('Here\'s') + .3) * (1 - ramp(t, T('Wingsuit') - .2, T('Wingsuit')));
   if (where === 'yard') {
-    dyn.keys.forEach(l => l.intensity = 5 * (1 - .8 * ex)); dyn.lanterns.forEach(l => l.intensity = 4.5 * (1 - .8 * ex)); dyn.bulbMat.color.copy(HDR(3.4, 2.4, 1.1).multiplyScalar(1 - .75 * ex));
-    dyn.hemi.intensity = lerpN(1.3, .55, ex); dyn.moonL.intensity = lerpN(1.1, .5, ex);
+    dyn.keys.forEach(l => l.intensity = 2.5 * (1 - .6 * ex)); dyn.lanterns.forEach(l => l.intensity = 2.5 * (1 - .6 * ex)); dyn.bulbMat.color.copy(HDR(3.4, 2.4, 1.1).multiplyScalar(1 - .75 * ex));
+    dyn.hemi.intensity = lerpN(1.9, .8, ex); dyn.moonL.intensity = lerpN(2.6, .8, ex);
     dyn.spot.intensity = 6 * ex; dyn.spot.position.copy(ctr).add(V(.6, .9, 1.6));
     const tint = [1, .99, .98];
     // ---- the hero
@@ -394,7 +395,7 @@ export function frame(t, ctx) {
       expr = t < A('around') ? 'smug' : 'surprised'; lookX = t < T('falling', 2) ? .3 : -.6; arms = [[36, -96], [36, -96]];
     }
     Hc.draw({ expr, look: lookX, lookY, armL: arms[0], armR: arms[1], spread: H.spread, lean: H.lean || 0, pivot: flying || H.diagram ? 620 : undefined,
-      hairT: t, tailSide: 1, blink: bl(3), lit: -1, shade: COOL, rim: { color: '#b8c8ff', a: .35 } });
+      hairT: t, tailSide: 1, blink: bl(3), lit: -1, shade: COOL, rim: { color: '#ffe0b0', a: .45 } });
     if (flying || H.diagram) Hc.shadow.visible = false; else Hc.castFrom(dyn.keys[0].position);
     if (H.perch && t > T('For', 2) - .1) { dyn.acorn.visible = true; const hd = Hc.hand(1) || ctr; dyn.acorn.position.copy(hd).add(V(-.03, .02, .04)); }
     dyn.proj.sq = P(ctr.clone().add(V(0, (sc - 1) * .4, 0)));
@@ -433,7 +434,7 @@ export function frame(t, ctx) {
   // ---- look
   const focusOn = (p, coc, range) => ({ focus: cam.position.distanceTo(p), coc, range });
   let L;
-  if (where === 'yard') L = { ...focusOn(ctr, 3, 3), sat: 1.22, lift: [.09, .09, .17], gamma: .8 + .06 * ex, bloom: 1.0, vignette: .12 + .12 * ex, contrast: 1.0 };
+  if (where === 'yard') L = { ...focusOn(ctr, 3, 3), sat: 1.2, lift: [.06, .06, .1], gamma: .9 - .08 * ex, bloom: .7, vignette: .08 + .16 * ex, contrast: 1.02 };
   else L = { ...focusOn(flyerPos(t), 2, 8), sat: 1.18, lift: [.08, .09, .14], gamma: .86, bloom: .8, vignette: .1, contrast: 1.0 };
   L.tint = [1, 1, 1];
   L.blur = s.moving > .15 ? 16 : 0;
@@ -457,6 +458,17 @@ function label(g, text, x, y, fs, color = '#ffffff', small) {
 export function overlay(g, t, ctx) {
   const T = W, { W: w, H: h } = ctx, pr = dyn.proj; if (!pr) return; const P = pr.P;
   const clampX = x => Math.min(w * .84, Math.max(w * .1, x)), clampY = y => Math.min(h * .64, Math.max(h * .1, y));
+  // ---- "NO WINGS?!" stamp in the hook
+  const nw = T('no'), nw2 = T('flew');
+  if (t > nw - .05 && t < nw2 + .15) {
+    const k = Math.min(1, (t - nw + .05) / .18), out = 1 - ramp(t, nw2 - .05, nw2 + .15);
+    const sc = k < 1 ? .4 + .8 * S(k) + .3 * Math.sin(k * Math.PI) : 1 + .03 * Math.sin(t * 10);
+    g.save(); g.globalAlpha = out; g.translate(w * .47, h * .2); g.rotate(-7 * DEG); g.scale(sc, sc);
+    g.font = `400 ${w * .13}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = w * .025; g.strokeStyle = PLUM; g.strokeText('NO WINGS?!', 0, 0);
+    const gr = g.createLinearGradient(0, -w * .07, 0, w * .07); gr.addColorStop(0, '#fff7a8'); gr.addColorStop(1, '#ff9a3a'); g.fillStyle = gr; g.fillText('NO WINGS?!', 0, 0);
+    g.restore();
+  }
   // ---- "WHY?" over the beat between landing and the explanation
   const wa = T('lands') + .45, wb = T('Air') - .05;
   if (t > wa && t < wb + .2) {
