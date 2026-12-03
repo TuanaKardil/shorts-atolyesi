@@ -99,6 +99,8 @@ Sabitlenmiş yorum: "Try it yourself 👇 Sit back in a chair, cross your arms, 
 
 **2026 dokunuşu:** Çanta benzetmesi yerine lunaparktaki serbest düşüş kulesi ve uzay istasyonu; adam bunu "story" için çekiyor.
 
+**Yapıldı:** 3 Aralık 2026, 20:00 TSİ planlı, "He Lost 10 Pounds Before the First Floor" (https://youtube.com/shorts/Rt9n1VUtycM). Repoda `stories/asansor-kilo/`. Anlatıcı Abdullah'ın kendi klon sesi (Berke, Eleven v4). "Okay, let's see what happens" repliği çıkarıldı (gereksiz ve yapay duruyordu); "Record diet, baby!" anlatıcının 7 dB altında. Kanca ve lunapark kulesine kız karakter eklendi (hiç gülmüyor, havalı). Ders: anlatıcı kelime saatleri için `hece_hizala.py` kullan, `hizala.py` replikleri yanlış yere koydu.
+
 ### F06 — Kanatsız uçan sincap
 **Kaynak:** Bölüm 3, s. 54–55, *Live Gliders*. | **Tür:** Canlandırma
 
