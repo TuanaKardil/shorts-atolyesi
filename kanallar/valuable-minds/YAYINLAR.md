@@ -8,6 +8,7 @@
 | H-Ötzi | Buz Adam (iki yürüyüşçü 5.300 yıllık adamı buluyor) | `stories/buz-adam/` | Render bekliyor (Tuana'nın Mac'i) | Tarih/gizem serisi. Anlatıcı Pauly (Brooklyn), ×1,25, 29,4 sn. Hızlı kurgu: ~1,2 sn'de bir yeni görüntü |
 | 006 | Titanic'i önceden yazan roman (Titan) | `stories/titan-romani/` | Render bekliyor (Tuana'nın Mac'i) | Pauly ×1,3, 28,1 sn. Dört set: gece okyanusu, 1898 çalışma odası, romanın alacakaranlık denizi, liman. Kontrol listesi overlay'i |
 | Wow | Wow! sinyali (1977) | `stories/wow-sinyali/` | Render bekliyor (Tuana'nın Mac'i) | Anlatıcı Berke (Eleven v4) ×1,3, 36,6 sn. Dört set: Big Ear gece, 1977 kontrol odası, uzaylı gezegeni ve hidrojen bulutu, 2024 ofis |
+| N01 | Kanocuyu yutan balina (2025) | `stories/balina-kanocu/` | Render bekliyor (Tuana'nın bilgisayarı) | Anlatıcı Berke (Eleven v4) ×1,3 + kibrit sahnesinde fısıltı, 31,9 sn. Üç set: Magellan Boğazı, balinanın ağzı, su altı |
 
 F01 ve F02'nin proje dosyaları (story.js, ses, kelime saatleri) başka bir sohbette üretildi; elinizde zip olarak varsa `stories/` altına açıp bu tabloyu güncelleyin.
 

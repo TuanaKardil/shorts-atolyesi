@@ -1,0 +1,515 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.0,
+   "end": 0.07
+  },
+  {
+   "word": "humpback",
+   "start": 0.07,
+   "end": 0.55
+  },
+  {
+   "word": "whale",
+   "start": 0.55,
+   "end": 0.85
+  },
+  {
+   "word": "swallowed",
+   "start": 0.85,
+   "end": 1.34
+  },
+  {
+   "word": "a",
+   "start": 1.34,
+   "end": 1.39
+  },
+  {
+   "word": "kayaker,",
+   "start": 1.39,
+   "end": 2.0
+  },
+  {
+   "word": "then",
+   "start": 2.0,
+   "end": 2.27
+  },
+  {
+   "word": "spat",
+   "start": 2.27,
+   "end": 2.64
+  },
+  {
+   "word": "him",
+   "start": 2.64,
+   "end": 2.75
+  },
+  {
+   "word": "out,",
+   "start": 2.75,
+   "end": 3.05
+  },
+  {
+   "word": "and",
+   "start": 3.05,
+   "end": 3.15
+  },
+  {
+   "word": "his",
+   "start": 3.15,
+   "end": 3.3
+  },
+  {
+   "word": "father",
+   "start": 3.3,
+   "end": 3.6
+  },
+  {
+   "word": "filmed",
+   "start": 3.6,
+   "end": 3.92
+  },
+  {
+   "word": "the",
+   "start": 3.92,
+   "end": 3.98
+  },
+  {
+   "word": "whole",
+   "start": 3.98,
+   "end": 4.29
+  },
+  {
+   "word": "thing.",
+   "start": 4.29,
+   "end": 4.72
+  },
+  {
+   "word": "You",
+   "start": 5.03,
+   "end": 5.09
+  },
+  {
+   "word": "see,",
+   "start": 5.09,
+   "end": 5.4
+  },
+  {
+   "word": "in",
+   "start": 5.4,
+   "end": 5.51
+  },
+  {
+   "word": "February",
+   "start": 5.51,
+   "end": 5.96
+  },
+  {
+   "word": "2025,",
+   "start": 5.96,
+   "end": 6.88
+  },
+  {
+   "word": "a",
+   "start": 6.88,
+   "end": 6.94
+  },
+  {
+   "word": "young",
+   "start": 6.94,
+   "end": 7.16
+  },
+  {
+   "word": "man",
+   "start": 7.16,
+   "end": 7.42
+  },
+  {
+   "word": "was",
+   "start": 7.42,
+   "end": 7.58
+  },
+  {
+   "word": "paddling",
+   "start": 7.58,
+   "end": 7.97
+  },
+  {
+   "word": "a",
+   "start": 7.97,
+   "end": 8.01
+  },
+  {
+   "word": "yellow",
+   "start": 8.01,
+   "end": 8.33
+  },
+  {
+   "word": "kayak",
+   "start": 8.33,
+   "end": 8.75
+  },
+  {
+   "word": "in",
+   "start": 8.75,
+   "end": 8.88
+  },
+  {
+   "word": "Chile's",
+   "start": 8.88,
+   "end": 9.23
+  },
+  {
+   "word": "Strait",
+   "start": 9.23,
+   "end": 9.5
+  },
+  {
+   "word": "of",
+   "start": 9.5,
+   "end": 9.56
+  },
+  {
+   "word": "Magellan,",
+   "start": 9.56,
+   "end": 10.05
+  },
+  {
+   "word": "his",
+   "start": 10.18,
+   "end": 10.33
+  },
+  {
+   "word": "father",
+   "start": 10.33,
+   "end": 10.63
+  },
+  {
+   "word": "close",
+   "start": 10.63,
+   "end": 10.91
+  },
+  {
+   "word": "by.",
+   "start": 10.91,
+   "end": 11.25
+  },
+  {
+   "word": "Suddenly",
+   "start": 11.52,
+   "end": 11.98
+  },
+  {
+   "word": "the",
+   "start": 11.98,
+   "end": 12.06
+  },
+  {
+   "word": "sea",
+   "start": 12.06,
+   "end": 12.38
+  },
+  {
+   "word": "rose",
+   "start": 12.38,
+   "end": 12.8
+  },
+  {
+   "word": "behind",
+   "start": 12.8,
+   "end": 13.16
+  },
+  {
+   "word": "him.",
+   "start": 13.16,
+   "end": 13.36
+  },
+  {
+   "word": "A",
+   "start": 13.55,
+   "end": 13.59
+  },
+  {
+   "word": "humpback",
+   "start": 13.59,
+   "end": 14.08
+  },
+  {
+   "word": "surfaced",
+   "start": 14.08,
+   "end": 14.58
+  },
+  {
+   "word": "with",
+   "start": 14.58,
+   "end": 14.67
+  },
+  {
+   "word": "its",
+   "start": 14.67,
+   "end": 14.8
+  },
+  {
+   "word": "mouth",
+   "start": 14.8,
+   "end": 15.1
+  },
+  {
+   "word": "wide",
+   "start": 15.1,
+   "end": 15.47
+  },
+  {
+   "word": "open",
+   "start": 15.47,
+   "end": 15.75
+  },
+  {
+   "word": "and",
+   "start": 15.75,
+   "end": 16.01
+  },
+  {
+   "word": "closed",
+   "start": 16.01,
+   "end": 16.5
+  },
+  {
+   "word": "over",
+   "start": 16.5,
+   "end": 16.71
+  },
+  {
+   "word": "him",
+   "start": 16.71,
+   "end": 17.0
+  },
+  {
+   "word": "and",
+   "start": 17.0,
+   "end": 17.13
+  },
+  {
+   "word": "his",
+   "start": 17.13,
+   "end": 17.25
+  },
+  {
+   "word": "kayak.",
+   "start": 17.25,
+   "end": 17.72
+  },
+  {
+   "word": "For",
+   "start": 18.02,
+   "end": 18.13
+  },
+  {
+   "word": "about",
+   "start": 18.13,
+   "end": 18.33
+  },
+  {
+   "word": "three",
+   "start": 18.33,
+   "end": 18.65
+  },
+  {
+   "word": "seconds,",
+   "start": 18.65,
+   "end": 19.12
+  },
+  {
+   "word": "everything",
+   "start": 19.12,
+   "end": 19.54
+  },
+  {
+   "word": "went",
+   "start": 19.54,
+   "end": 19.77
+  },
+  {
+   "word": "dark",
+   "start": 19.77,
+   "end": 20.14
+  },
+  {
+   "word": "and",
+   "start": 20.14,
+   "end": 20.34
+  },
+  {
+   "word": "blue.",
+   "start": 20.34,
+   "end": 20.71
+  },
+  {
+   "word": "Then",
+   "start": 20.97,
+   "end": 21.33
+  },
+  {
+   "word": "the",
+   "start": 21.33,
+   "end": 21.4
+  },
+  {
+   "word": "whale",
+   "start": 21.4,
+   "end": 21.69
+  },
+  {
+   "word": "let",
+   "start": 21.69,
+   "end": 21.81
+  },
+  {
+   "word": "him",
+   "start": 21.81,
+   "end": 21.92
+  },
+  {
+   "word": "go.",
+   "start": 21.92,
+   "end": 22.26
+  },
+  {
+   "word": "It",
+   "start": 22.4,
+   "end": 22.46
+  },
+  {
+   "word": "was",
+   "start": 22.46,
+   "end": 22.61
+  },
+  {
+   "word": "feeding",
+   "start": 22.61,
+   "end": 22.83
+  },
+  {
+   "word": "on",
+   "start": 22.83,
+   "end": 22.97
+  },
+  {
+   "word": "fish",
+   "start": 22.97,
+   "end": 23.35
+  },
+  {
+   "word": "and",
+   "start": 23.35,
+   "end": 23.49
+  },
+  {
+   "word": "caught",
+   "start": 23.49,
+   "end": 23.69
+  },
+  {
+   "word": "him",
+   "start": 23.69,
+   "end": 23.78
+  },
+  {
+   "word": "by",
+   "start": 23.78,
+   "end": 23.89
+  },
+  {
+   "word": "accident.",
+   "start": 23.89,
+   "end": 24.59
+  },
+  {
+   "word": "And",
+   "start": 24.59,
+   "end": 24.68
+  },
+  {
+   "word": "it",
+   "start": 24.68,
+   "end": 24.74
+  },
+  {
+   "word": "could",
+   "start": 24.74,
+   "end": 24.86
+  },
+  {
+   "word": "never",
+   "start": 24.86,
+   "end": 25.2
+  },
+  {
+   "word": "have",
+   "start": 25.2,
+   "end": 25.3
+  },
+  {
+   "word": "swallowed",
+   "start": 25.3,
+   "end": 25.69
+  },
+  {
+   "word": "him:",
+   "start": 25.69,
+   "end": 25.85
+  },
+  {
+   "word": "a",
+   "start": 26.0,
+   "end": 26.05
+  },
+  {
+   "word": "humpback's",
+   "start": 26.05,
+   "end": 26.53
+  },
+  {
+   "word": "throat",
+   "start": 26.53,
+   "end": 26.82
+  },
+  {
+   "word": "is",
+   "start": 26.82,
+   "end": 26.93
+  },
+  {
+   "word": "far",
+   "start": 26.93,
+   "end": 27.29
+  },
+  {
+   "word": "too",
+   "start": 27.29,
+   "end": 27.44
+  },
+  {
+   "word": "narrow",
+   "start": 27.44,
+   "end": 27.81
+  },
+  {
+   "word": "for",
+   "start": 27.81,
+   "end": 27.97
+  },
+  {
+   "word": "a",
+   "start": 27.97,
+   "end": 28.0
+  },
+  {
+   "word": "person.",
+   "start": 28.0,
+   "end": 28.52
+  }
+ ],
+ "duration": 28.523
+}
