@@ -93,7 +93,7 @@ Subscribe for more short true stories.
 **ElevenLabs text: copy exactly, without the fence:**
 
 ```text
-A humpback whale swallowed a kayaker, then spat him out, and his father filmed the whole thing. You see, in February 2025, a young man was paddling a yellow kayak in the Strait of Magellan, in Chile. His father followed in another boat, filming. Suddenly the sea rose behind him. A humpback surfaced with its mouth wide open and closed over him and his kayak. For about three seconds, everything went dark and blue. Then the whale let him go. It was probably just feeding on fish. His father kept calling: stay calm, stay calm.
+A humpback whale swallowed a kayaker, then spat him out, and his father filmed the whole thing. You see, in February 2025, a young man was paddling a yellow kayak in the Strait of Magellan, in Chile. His father followed in another boat, filming. Suddenly the sea rose behind him. A humpback surfaced with its mouth wide open and closed over him and his kayak. For about three seconds, everything went dark and blue. Then the whale let him go. It was feeding on fish and caught him by accident. And it could never have swallowed him: a humpback's throat is far too narrow for a person.
 ```
 
 **Storyboard: locked voice cues; times come from the aligned words, a new picture every ~1.3 s inside each row.**
@@ -103,7 +103,8 @@ A humpback whale swallowed a kayaker, then spat him out, and his father filmed t
 | A humpback whale swallowed a kayaker ... filmed the whole thing. | Hook: dad's POV camera on the yellow kayak, a dark shape rising, mouth closing; whip to dad's shocked face holding the camera; whip to the empty, foaming water. |
 | You see, in February 2025 ... filming. | Calm cold sea, mountains of Patagonia, lighthouse on the point; son paddling and waving, dad laughing behind the camera. |
 | Suddenly the sea rose ... dark and blue. | Water bulges, the whale's jaw rises around the kayak; cut inside: blue-white throat pleats, the son wide-eyed in a bubble of dark. |
-| Then the whale let him go ... stay calm. | He pops out in a burst of spray, grabs dad's boat; whale's tail waves away over a school of fish; end on father and son, soaked, laughing. |
+| For about three seconds ... dark and blue. (gag) | Inside the dark mouth the son strikes a match: the flame lights his face (key light), speech bubble 'Wow... I'm inside a whale right now?!' Shown as an obvious joke, not narrated as fact. |
+| Then the whale let him go ... too narrow for a person. | He pops out in a burst of spray, grabs dad's boat; the whale gulps a school of fish; a simple diagram of the narrow throat next to the son; end on father and son, soaked, laughing. |
 
 **Sets / objects:** Strait of Magellan (cold sea, snowy peaks, lighthouse); whale mouth interior; two kayaks (one yellow), a camera, a school of fish.
 **Ambience and sound:** duskSea (cold sea and wind); events: big splash, whale blow, muffled underwater boom.
