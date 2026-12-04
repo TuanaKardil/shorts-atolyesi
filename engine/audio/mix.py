@@ -337,10 +337,45 @@ for c in cues['cues']:
         for i in range(int(d * 4)):
             nb = int(.03 * SR); tt = np.arange(nb) / SR
             put(sfx, t0 + i / 4, np.sin(2 * np.pi * (2400 if i % 2 else 1900) * tt) * np.exp(-tt / .006), .5)
+    elif ty == 'keys':                           # fast typing on a keyboard: irregular soft clicks
+        R = np.random.default_rng(int(t0 * 100))
+        n = int(d * 9)
+        for i in range(n):
+            nb = int(.025 * SR); tt = np.arange(nb) / SR
+            x = band(noise(.025), 1500, 7000)[:nb] * np.exp(-tt / .004) + np.sin(2 * np.pi * 260 * tt) * np.exp(-tt / .006) * .4
+            put(sfx, t0 + i / 9 + R.uniform(-.03, .03), x, .22 + R.uniform(0, .1))
+    elif ty == 'ring':                           # a modern office phone ringing: two warbling bursts
+        for i in range(2):
+            nb = int(.38 * SR); tt = np.arange(nb) / SR
+            x = np.sin(2 * np.pi * 1000 * tt) * (np.sin(2 * np.pi * 20 * tt) > 0) + np.sin(2 * np.pi * 1250 * tt) * (np.sin(2 * np.pi * 20 * tt) <= 0)
+            put(sfx, t0 + i * .5, x * np.minimum(1, np.minimum(tt / .01, (.38 - tt) / .03)) * .5, .22)
+    elif ty == 'glitch':                         # a digital glitch: stuttering bit-crushed noise and a dropping tone
+        nb = int(d * SR); tt = np.arange(nb) / SR
+        gate = (np.sin(2 * np.pi * 23 * tt + 3 * np.sin(2 * np.pi * 7 * tt)) > .2)
+        x = band(noise(d), 300, 5000)[:nb] * gate * .6 + np.sign(np.sin(2 * np.pi * np.cumsum(900 - 600 * tt / d) / SR)) * gate * .25
+        put(sfx, t0, x * np.minimum(1, np.minimum(tt / .01, (d - tt) / .05)), .3)
     elif ty == 'beepbeep':                       # an alien radio "bee-boo-bee"
         for i, f in enumerate((1200, 800, 1500)):
             nb = int(.12 * SR); tt = np.arange(nb) / SR
             put(sfx, t0 + i * .14, np.sin(2 * np.pi * f * tt + 4 * np.sin(2 * np.pi * 30 * tt)) * np.sin(np.pi * tt / .12), .3)
+    elif ty == 'splash':                         # a big splash: a burst of white water and a falling spray
+        nb = int(1.2 * SR); tt = np.arange(nb) / SR
+        x = band(noise(1.2), 200, 6000)[:nb] * np.exp(-tt / .35) + band(noise(1.2), 40, 200)[:nb] * np.exp(-tt / .15) * .8
+        put(sfx, t0, x, .6)
+    elif ty == 'blow':                           # a whale's blow: a long, wet exhale through the blowhole
+        nb = int(1.4 * SR); tt = np.arange(nb) / SR
+        put(sfx, t0, band(noise(1.4), 150, 2500)[:nb] * np.minimum(1, tt / .08) * np.exp(-tt / .6), .5)
+    elif ty == 'gulp':                           # a giant gulp: a deep, swallowing whump
+        nb = int(.7 * SR); tt = np.arange(nb) / SR
+        x = np.sin(2 * np.pi * (90 - 50 * tt) * tt) * env_ad(nb, .01, .3) + band(noise(.7), 60, 400)[:nb] * env_ad(nb, .01, .2) * .6
+        put(sfx, t0, x, .7)
+    elif ty == 'match':                          # a match struck: a scratch, a pop, a soft flare
+        nb = int(.8 * SR); tt = np.arange(nb) / SR
+        x = band(noise(.8), 1500, 7000)[:nb] * (tt < .12) * 1.0 + band(noise(.8), 300, 3000)[:nb] * (tt > .12) * np.exp(-(tt - .12) / .3) * .6
+        put(sfx, t0, x, .45)
+    elif ty == 'rumble':                         # something huge moving under the water
+        nb = int(1.4 * SR); tt = np.arange(nb) / SR
+        put(sfx, t0, band(noise(1.4), 25, 140)[:nb] * np.sin(np.pi * tt / 1.4), .9)
     elif ty == 'lamps':
         x = band(noise(d), 80, 600) * .25
         for _ in range(int(d * 3)):
@@ -349,7 +384,7 @@ for c in cues['cues']:
 
 # ------------------------------------------------------------------ ambience: a continuous bed per place
 # {type: 'amb', name, t, dur, gain}. Its own bus: ~17 dB under the voice ({type: 'amblevel', db}), dipped 30 % while the
-# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute, sea, duskSea, study, harbor, night, computer, space, office.
+# voice speaks, crossfaded 0.3 s at both ends so places blend. Beds: alpine, blizzard, lab, valley, flute, sea, duskSea, study, harbor, night, computer, space, office, mouth, underwater.
 amb = np.zeros(N)
 def bed(name, d):
     n = int(d * SR); tt = np.arange(n) / SR; ph = rng.uniform(0, 6.28, 4)
@@ -451,6 +486,18 @@ def bed(name, d):
         for k in range(int(d * 4)):
             j = int(rng.uniform(0, d) * SR); m = int(.02 * SR)
             x[j:j + m] += (band(noise(.02), 1000, 5000)[:m] * np.exp(-np.arange(m) / (.004 * SR)) * .35)[:max(0, min(m, n - j))]
+        return x
+    if name == 'mouth':                          # inside a whale's mouth: a muffled deep rumble, wet creaks, drips, a slow heartbeat-like throb
+        x = band(noise(d), 30, 220)[:n] * (.7 + .3 * np.sin(2 * np.pi * .9 * tt)) * .8
+        for k in range(int(d * 3)):
+            j = int(rng.uniform(0, d) * SR); m = int(.05 * SR); u = np.arange(m) / SR
+            x[j:j + m] += (np.sin(2 * np.pi * rng.uniform(700, 1400) * u * (1 - u * 6)) * np.exp(-u / .01) * .35)[:max(0, min(m, n - j))]
+        return x
+    if name == 'underwater':                     # under the sea: a muffled wash, bubbles rising
+        x = band(noise(d), 40, 500)[:n] * .6
+        for k in range(int(d * 12)):
+            j = int(rng.uniform(0, d) * SR); m = int(.04 * SR); u = np.arange(m) / SR
+            x[j:j + m] += (np.sin(2 * np.pi * np.cumsum(500 + 2500 * u / .04) / SR) * np.sin(np.pi * u / .04) * .25)[:max(0, min(m, n - j))]
         return x
     return np.zeros(n)
 for c in cues['cues']:
