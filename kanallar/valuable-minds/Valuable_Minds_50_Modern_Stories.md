@@ -93,7 +93,7 @@ Subscribe for more short true stories.
 **ElevenLabs text: copy exactly, without the fence:**
 
 ```text
-A humpback whale swallowed a kayaker, then spat him out, and his father filmed the whole thing. You see, in February 2025, a young man was paddling a yellow kayak in Chile's Strait of Magellan, his father right behind him. Suddenly the sea rose behind him. A humpback surfaced with its mouth wide open and closed over him and his kayak. For about three seconds, everything went dark and blue. Then the whale let him go. It was feeding on fish and caught him by accident. And it could never have swallowed him: a humpback's throat is far too narrow for a person.
+A humpback whale swallowed a kayaker, then spat him out, and his father filmed the whole thing. You see, in February 2025, a young man was paddling a yellow kayak in Chile's Strait of Magellan, his father close by. Suddenly the sea rose behind him. A humpback surfaced with its mouth wide open and closed over him and his kayak. For about three seconds, everything went dark and blue. Then the whale let him go. It was feeding on fish and caught him by accident. And it could never have swallowed him: a humpback's throat is far too narrow for a person.
 ```
 
 **Storyboard: locked voice cues; times come from the aligned words, a new picture every ~1.3 s inside each row.**
