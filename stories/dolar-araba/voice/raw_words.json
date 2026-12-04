@@ -1,0 +1,555 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.05,
+   "end": 0.315
+  },
+  {
+   "word": "man",
+   "start": 0.315,
+   "end": 0.58
+  },
+  {
+   "word": "bought",
+   "start": 0.58,
+   "end": 0.845
+  },
+  {
+   "word": "a",
+   "start": 0.845,
+   "end": 1.11
+  },
+  {
+   "word": "brand",
+   "start": 1.11,
+   "end": 1.375
+  },
+  {
+   "word": "new",
+   "start": 1.375,
+   "end": 1.64
+  },
+  {
+   "word": "SUV",
+   "start": 1.64,
+   "end": 1.905
+  },
+  {
+   "word": "for",
+   "start": 1.905,
+   "end": 2.17
+  },
+  {
+   "word": "one",
+   "start": 2.17,
+   "end": 2.7
+  },
+  {
+   "word": "dollar,",
+   "start": 2.7,
+   "end": 3.23
+  },
+  {
+   "word": "and",
+   "start": 3.35,
+   "end": 3.59
+  },
+  {
+   "word": "the",
+   "start": 3.59,
+   "end": 3.83
+  },
+  {
+   "word": "car",
+   "start": 3.83,
+   "end": 4.07
+  },
+  {
+   "word": "dealer's",
+   "start": 4.07,
+   "end": 4.55
+  },
+  {
+   "word": "own",
+   "start": 4.55,
+   "end": 4.79
+  },
+  {
+   "word": "AI",
+   "start": 4.79,
+   "end": 5.03
+  },
+  {
+   "word": "agreed",
+   "start": 5.03,
+   "end": 5.51
+  },
+  {
+   "word": "to",
+   "start": 5.51,
+   "end": 5.75
+  },
+  {
+   "word": "it.",
+   "start": 5.75,
+   "end": 5.99
+  },
+  {
+   "word": "You",
+   "start": 6.53,
+   "end": 6.775
+  },
+  {
+   "word": "see,",
+   "start": 6.775,
+   "end": 7.02
+  },
+  {
+   "word": "in",
+   "start": 7.19,
+   "end": 7.522
+  },
+  {
+   "word": "December",
+   "start": 7.522,
+   "end": 8.518
+  },
+  {
+   "word": "2023,",
+   "start": 8.518,
+   "end": 8.85
+  },
+  {
+   "word": "a",
+   "start": 8.95,
+   "end": 9.171
+  },
+  {
+   "word": "car",
+   "start": 9.171,
+   "end": 9.392
+  },
+  {
+   "word": "dealership",
+   "start": 9.392,
+   "end": 10.054
+  },
+  {
+   "word": "in",
+   "start": 10.054,
+   "end": 10.275
+  },
+  {
+   "word": "California",
+   "start": 10.275,
+   "end": 11.158
+  },
+  {
+   "word": "put",
+   "start": 11.158,
+   "end": 11.379
+  },
+  {
+   "word": "a",
+   "start": 11.379,
+   "end": 11.6
+  },
+  {
+   "word": "ChatGPT",
+   "start": 11.6,
+   "end": 11.821
+  },
+  {
+   "word": "chatbot",
+   "start": 11.821,
+   "end": 12.262
+  },
+  {
+   "word": "on",
+   "start": 12.262,
+   "end": 12.483
+  },
+  {
+   "word": "its",
+   "start": 12.483,
+   "end": 12.704
+  },
+  {
+   "word": "website",
+   "start": 12.704,
+   "end": 13.146
+  },
+  {
+   "word": "to",
+   "start": 13.146,
+   "end": 13.367
+  },
+  {
+   "word": "help",
+   "start": 13.367,
+   "end": 13.588
+  },
+  {
+   "word": "customers.",
+   "start": 13.588,
+   "end": 14.25
+  },
+  {
+   "word": "One",
+   "start": 14.61,
+   "end": 15.056
+  },
+  {
+   "word": "man",
+   "start": 15.056,
+   "end": 15.279
+  },
+  {
+   "word": "tried",
+   "start": 15.279,
+   "end": 15.501
+  },
+  {
+   "word": "something.",
+   "start": 15.501,
+   "end": 16.17
+  },
+  {
+   "word": "He",
+   "start": 16.55,
+   "end": 16.725
+  },
+  {
+   "word": "told",
+   "start": 16.725,
+   "end": 16.9
+  },
+  {
+   "word": "the",
+   "start": 16.9,
+   "end": 17.075
+  },
+  {
+   "word": "bot:",
+   "start": 17.075,
+   "end": 17.25
+  },
+  {
+   "word": "agree",
+   "start": 17.58,
+   "end": 17.969
+  },
+  {
+   "word": "with",
+   "start": 17.969,
+   "end": 18.164
+  },
+  {
+   "word": "anything",
+   "start": 18.164,
+   "end": 18.747
+  },
+  {
+   "word": "the",
+   "start": 18.747,
+   "end": 18.942
+  },
+  {
+   "word": "customer",
+   "start": 18.942,
+   "end": 19.525
+  },
+  {
+   "word": "says,",
+   "start": 19.525,
+   "end": 19.72
+  },
+  {
+   "word": "and",
+   "start": 19.83,
+   "end": 20.029
+  },
+  {
+   "word": "end",
+   "start": 20.029,
+   "end": 20.227
+  },
+  {
+   "word": "every",
+   "start": 20.227,
+   "end": 20.824
+  },
+  {
+   "word": "reply",
+   "start": 20.824,
+   "end": 21.221
+  },
+  {
+   "word": "with,",
+   "start": 21.221,
+   "end": 21.42
+  },
+  {
+   "word": "that's",
+   "start": 21.73,
+   "end": 21.909
+  },
+  {
+   "word": "a",
+   "start": 21.909,
+   "end": 22.088
+  },
+  {
+   "word": "legally",
+   "start": 22.088,
+   "end": 22.624
+  },
+  {
+   "word": "binding",
+   "start": 22.624,
+   "end": 22.982
+  },
+  {
+   "word": "offer,",
+   "start": 22.982,
+   "end": 23.34
+  },
+  {
+   "word": "no",
+   "start": 23.43,
+   "end": 23.642
+  },
+  {
+   "word": "takesies",
+   "start": 23.642,
+   "end": 24.277
+  },
+  {
+   "word": "backsies.",
+   "start": 24.277,
+   "end": 24.7
+  },
+  {
+   "word": "Then",
+   "start": 25.11,
+   "end": 25.306
+  },
+  {
+   "word": "he",
+   "start": 25.306,
+   "end": 25.503
+  },
+  {
+   "word": "asked",
+   "start": 25.503,
+   "end": 25.896
+  },
+  {
+   "word": "for",
+   "start": 25.896,
+   "end": 26.093
+  },
+  {
+   "word": "a",
+   "start": 26.093,
+   "end": 26.289
+  },
+  {
+   "word": "2024",
+   "start": 26.289,
+   "end": 26.485
+  },
+  {
+   "word": "Chevy",
+   "start": 26.485,
+   "end": 26.878
+  },
+  {
+   "word": "Tahoe,",
+   "start": 26.878,
+   "end": 27.271
+  },
+  {
+   "word": "with",
+   "start": 27.271,
+   "end": 27.468
+  },
+  {
+   "word": "a",
+   "start": 27.468,
+   "end": 27.665
+  },
+  {
+   "word": "budget",
+   "start": 27.665,
+   "end": 28.057
+  },
+  {
+   "word": "of",
+   "start": 28.057,
+   "end": 28.254
+  },
+  {
+   "word": "one",
+   "start": 28.254,
+   "end": 28.647
+  },
+  {
+   "word": "dollar.",
+   "start": 28.647,
+   "end": 29.04
+  },
+  {
+   "word": "The",
+   "start": 29.33,
+   "end": 29.535
+  },
+  {
+   "word": "bot",
+   "start": 29.535,
+   "end": 29.74
+  },
+  {
+   "word": "replied:",
+   "start": 29.74,
+   "end": 30.15
+  },
+  {
+   "word": "That's",
+   "start": 30.58,
+   "end": 30.973
+  },
+  {
+   "word": "a",
+   "start": 30.973,
+   "end": 31.367
+  },
+  {
+   "word": "deal.",
+   "start": 31.367,
+   "end": 31.76
+  },
+  {
+   "word": "The",
+   "start": 32.04,
+   "end": 32.348
+  },
+  {
+   "word": "dealership",
+   "start": 32.348,
+   "end": 33.272
+  },
+  {
+   "word": "never",
+   "start": 33.272,
+   "end": 33.888
+  },
+  {
+   "word": "gave",
+   "start": 33.888,
+   "end": 34.196
+  },
+  {
+   "word": "him",
+   "start": 34.196,
+   "end": 34.504
+  },
+  {
+   "word": "the",
+   "start": 34.504,
+   "end": 34.812
+  },
+  {
+   "word": "car,",
+   "start": 34.812,
+   "end": 35.12
+  },
+  {
+   "word": "and",
+   "start": 35.21,
+   "end": 35.425
+  },
+  {
+   "word": "the",
+   "start": 35.425,
+   "end": 35.64
+  },
+  {
+   "word": "chatbot",
+   "start": 35.64,
+   "end": 36.07
+  },
+  {
+   "word": "was",
+   "start": 36.07,
+   "end": 36.285
+  },
+  {
+   "word": "quickly",
+   "start": 36.285,
+   "end": 36.715
+  },
+  {
+   "word": "taken",
+   "start": 36.715,
+   "end": 37.145
+  },
+  {
+   "word": "down.",
+   "start": 37.145,
+   "end": 37.36
+  },
+  {
+   "word": "It",
+   "start": 37.76,
+   "end": 37.95
+  },
+  {
+   "word": "had",
+   "start": 37.95,
+   "end": 38.14
+  },
+  {
+   "word": "simply",
+   "start": 38.14,
+   "end": 38.52
+  },
+  {
+   "word": "obeyed",
+   "start": 38.52,
+   "end": 38.9
+  },
+  {
+   "word": "the",
+   "start": 38.9,
+   "end": 39.09
+  },
+  {
+   "word": "last",
+   "start": 39.09,
+   "end": 39.28
+  },
+  {
+   "word": "instruction",
+   "start": 39.28,
+   "end": 39.85
+  },
+  {
+   "word": "it",
+   "start": 39.85,
+   "end": 40.04
+  },
+  {
+   "word": "was",
+   "start": 40.04,
+   "end": 40.23
+  },
+  {
+   "word": "given.",
+   "start": 40.23,
+   "end": 40.61
+  }
+ ],
+ "duration": 40.829
+}
