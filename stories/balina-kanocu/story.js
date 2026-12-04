@@ -84,22 +84,30 @@ function paddle(scene) {
 
 // ---------------------------------------------------------------- the humpback's head (two jaws hinged at the base, pointing up)
 function whaleHead() {
+  // closed: one smooth head pointing up out of the sea. Open: two half shells part like a beak, pink inside, baleen on the top jaw
   const g = new THREE.Group();
-  const skin = flat('#6f8bb4', { emissive: new THREE.Color('#34507a') }), belly = new THREE.MeshLambertMaterial({ map: (() => { const [c, x] = canvas(256, 512); x.fillStyle = D('#e8eef6'); x.fillRect(0, 0, 256, 512); x.strokeStyle = D('#9aa8c0'); x.lineWidth = 7; for (let i = 0; i < 256; i += 22) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 512); x.stroke(); } return ctex(c); })() });
-  const inside = flat('#c86a7a');
+  const skin = flat('#5a78a8', { emissive: new THREE.Color('#203a62') });
+  const belly = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, emissive: new THREE.Color('#40485a'), map: (() => { const [c, x] = canvas(512, 256); x.fillStyle = D('#e8eef6'); x.fillRect(0, 0, 512, 256); x.strokeStyle = D('#8a98b4'); x.lineWidth = 8; for (let i = 0; i < 256; i += 20) { x.beginPath(); x.moveTo(0, i); x.lineTo(512, i); x.stroke(); } return ctex(c); })() });
+  const pink = new THREE.MeshLambertMaterial({ color: '#e07a8c', emissive: new THREE.Color('#5a1a2a'), side: THREE.DoubleSide });
+  const RX = 1.8, RY = 3.3, RZ = 1.15;
   const jaws = [];
   for (const s of [-1, 1]) {
     const piv = new THREE.Group(); g.add(piv);
-    const outer = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), s < 0 ? belly : skin); outer.scale.set(2.0, 3.2, .62); outer.position.set(0, 3.0, s * .42); piv.add(outer);
-    const inner = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), inside); inner.scale.set(1.75, 2.9, .35); inner.position.set(0, 3.0, s * .2); piv.add(inner);
-    if (s > 0) { // knobs (tubercles) along the upper jaw, baleen fringe on its inside
-      const R = rng(9); for (let i = 0; i < 14; i++) { const k = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), skin); const a = R() * 6.28, yy = 1 + R() * 4.2; k.position.set(Math.cos(a) * 1.4 * Math.sin((yy / 6.2) * 3.1), yy, .42 + .55); piv.add(k); }
-      for (let i = 0; i < 18; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .7, .04), flat('#2a2434')); b.position.set(-1.5 + i * .18, 2.6 + Math.sin(i * .3) * .3, .02); b.userData.noShadow = true; piv.add(b); }
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 24, s > 0 ? 0 : Math.PI, Math.PI), s > 0 ? skin : belly); shell.material.side = THREE.DoubleSide;
+    shell.scale.set(RX, RY, RZ); shell.position.y = RY; piv.add(shell);
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(1, 40), pink); cap.scale.set(RX * .97, RY * .97, 1); cap.position.set(0, RY, s * .01); piv.add(cap);
+    if (s > 0) {
+      const R = rng(9);
+      for (let i = 0; i < 16; i++) { const th = .25 + R() * 1.1, ph = .4 + R() * 2.3; const k = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), skin); k.position.set(-Math.cos(ph) * Math.sin(th) * RX, RY + Math.cos(th) * RY, Math.sin(ph) * Math.sin(th) * RZ); piv.add(k); }
+      // baleen: dark comb along the rim of the top jaw
+      for (let i = 0; i < 34; i++) { const a = -Math.PI / 2 + (i / 33) * Math.PI * 2; const ex = Math.cos(a) * RX * .9, ey = RY + Math.sin(a) * RY * .9; if (ey < .6) continue; const bl = new THREE.Mesh(new THREE.BoxGeometry(.07, .5, .05), flat('#2a2434')); bl.position.set(ex, ey, .04); bl.rotation.z = a + Math.PI / 2; bl.userData.noShadow = true; piv.add(bl); }
+    } else {
+      const tongue = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), flat('#c85a70', { emissive: new THREE.Color('#401020') })); tongue.scale.set(RX * .7, RY * .55, .3); tongue.position.set(0, RY * .8, -.05); piv.add(tongue);
     }
     jaws.push(piv);
   }
-  const eye = new THREE.Mesh(new THREE.SphereGeometry(.14, 10, 8), flat('#1a1a24')); eye.position.set(1.7, .7, .5); g.add(eye);
-  for (const s of [-1, 1]) { const fin = new THREE.Mesh(new THREE.CapsuleGeometry(.25, 3.4, 4, 10), flat('#e8eef6')); fin.position.set(s * 2.6, .2, 0); fin.rotation.z = s * 1.2; fin.scale.z = .35; g.add(fin); }
+  for (const s of [-1, 1]) { const eye = new THREE.Mesh(new THREE.SphereGeometry(.15, 10, 8), flat('#14141c')); eye.position.set(s * 1.55, 1.1, .35); g.add(eye); }
+  for (const s of [-1, 1]) { const fin = new THREE.Mesh(new THREE.CapsuleGeometry(.25, 3.4, 4, 10), flat('#e8eef6')); fin.position.set(s * 2.4, .2, 0); fin.rotation.z = s * 1.2; fin.scale.z = .35; g.add(fin); }
   return { g, jaws };
 }
 
@@ -143,18 +151,19 @@ function buildSea(scene) {
 // ---------------------------------------------------------------- MOUTH (x = 100): pleated pink walls, baleen fringe above, black water below
 function buildMouth(scene) {
   const g = new THREE.Group(); g.position.x = 100; scene.add(g);
-  const pleat = (() => { const [c, x] = canvas(512, 256); x.fillStyle = D('#a84a64'); x.fillRect(0, 0, 512, 256); x.strokeStyle = D('#6a2a44'); x.lineWidth = 10; for (let i = 0; i < 512; i += 40) { x.beginPath(); x.moveTo(i, 0); x.quadraticCurveTo(i + 14, 128, i, 256); x.stroke(); } return ctex(c, [4, 1]); })();
-  const tube = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 9, 32, 1, true), new THREE.MeshLambertMaterial({ map: pleat, side: THREE.BackSide })); tube.rotation.x = Math.PI / 2; tube.position.set(0, 1.6, -1); g.add(tube);
-  for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.2 + (i % 3) * .2, .05), flat('#2a2030')); b.position.set(-2.6 + (i % 20) * .27, 3.6, -3 + Math.floor(i / 20) * 2.2); b.userData.noShadow = true; g.add(b); }
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(8, 10), new THREE.MeshLambertMaterial({ color: '#0e1a30', emissive: '#040a18' })); water.rotation.x = -Math.PI / 2; water.position.set(0, 0, -1); g.add(water);
+  const pleat = (() => { const [c, x] = canvas(512, 256); x.fillStyle = D('#d86a84'); x.fillRect(0, 0, 512, 256); x.strokeStyle = D('#8a3454'); x.lineWidth = 10; for (let i = 0; i < 512; i += 40) { x.beginPath(); x.moveTo(i, 0); x.quadraticCurveTo(i + 14, 128, i, 256); x.stroke(); } return ctex(c, [4, 1]); })();
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 9, 32, 1, true), new THREE.MeshLambertMaterial({ map: pleat, side: THREE.BackSide, emissive: new THREE.Color('#2a0a18') })); tube.rotation.x = Math.PI / 2; tube.position.set(0, 1.6, -1); g.add(tube);
+  for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.1, 1.6 + (i % 3) * .3, .05), flat('#3a2e3a')); b.position.set(-2.6 + (i % 20) * .27, 3.3, -3 + Math.floor(i / 20) * 2.2); b.userData.noShadow = true; g.add(b); }
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(8, 10), new THREE.MeshLambertMaterial({ color: '#1a2a48', emissive: '#060c1c' }));
+  const tongue = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14), new THREE.MeshLambertMaterial({ color: '#c85a70', emissive: '#300a18' })); tongue.scale.set(2.6, .5, 4); tongue.position.set(0, -.25, -2.2); g.add(tongue); water.rotation.x = -Math.PI / 2; water.position.set(0, 0, -1); g.add(water);
   dyn.mKayak = kayak('#f6c81a'); g.add(dyn.mKayak);
   // the match: a stick and a flame (the key light of this set)
   dyn.match = new THREE.Group(); scene.add(dyn.match);
   const stick = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .22, 6), flat('#e8c88a')); stick.position.y = -.08; dyn.match.add(stick);
   dyn.flame = new THREE.Mesh(new THREE.SphereGeometry(.045, 10, 8), new THREE.MeshBasicMaterial({ color: HDR(5, 3, 1) })); dyn.flame.scale.y = 1.8; dyn.flame.position.y = .06; dyn.flame.userData.noShadow = true; dyn.match.add(dyn.flame);
   const L = new THREE.Group();
-  dyn.mHemi = new THREE.HemisphereLight('#3a5aa8', '#0a0a20', .55); L.add(dyn.mHemi);
-  dyn.matchLight = new THREE.PointLight('#ffb050', 0, 6, 1.6); dyn.matchLight.castShadow = true; dyn.matchLight.shadow.mapSize.set(1024, 1024); dyn.matchLight.shadow.bias = -.002; L.add(dyn.matchLight);
+  dyn.mHemi = new THREE.HemisphereLight('#6a7ad0', '#2a1430', 1.0); L.add(dyn.mHemi);
+  dyn.matchLight = new THREE.PointLight('#ffb050', 0, 12, 1.1); dyn.matchLight.castShadow = true; dyn.matchLight.shadow.mapSize.set(1024, 1024); dyn.matchLight.shadow.bias = -.002; L.add(dyn.matchLight);
   scene.add(L); sets.mouth = { g, L };
   shadows(g);
 }
@@ -197,19 +206,19 @@ function cameraPath() {
     // hook: the jaws close over the yellow kayak -> he bursts out -> the father with the camera
     { t: 0, pos: [6.5, 2.4, 10], look: [0, 2.6, 0], fov: 52, creep: .6, drift: .04 },
     { t: t('spat') - .02, dur: .28, move: 'whip', pos: [5.5, 1.6, 6.5], look: [-.6, 1.6, 0], fov: 50, creep: .6, drift: .03 },
-    { t: t('father') - .02, dur: .28, move: 'whip', pos: [-1.5, 1.45, 4.2], look: [-3.4, 1.2, 2.6], fov: 44, creep: .6, drift: .03 },
+    { t: t('father') - .02, dur: .28, move: 'whip', pos: [-1.5, 1.1, 4.2], look: [-3.4, .85, 2.6], fov: 44, creep: .6, drift: .03 },
     // "You see, in February 2025 ... his father close by": the calm wide, then the son waving
     { t: t('You') - .02, dur: .3, move: 'whip', pos: [9, 2.8, 12], look: [-2, 1.6, -4], fov: 50, creep: .5, drift: .05 },
-    { t: t('paddling') - .02, dur: .3, move: 'whip', pos: [1.8, 1.25, 3.0], look: [0, 1.05, 0], fov: 44, creep: .6, drift: .03 },
+    { t: t('paddling') - .02, dur: .3, move: 'whip', pos: [1.8, 1.0, 3.0], look: [0, .7, 0], fov: 44, creep: .6, drift: .03 },
     // "Suddenly the sea rose behind him"
-    { t: t('Suddenly') - .02, dur: .3, move: 'whip', pos: [0, 1.0, 3.6], look: [0, .9, -1.2], fov: 46, creep: .7, drift: .03 },
+    { t: t('Suddenly') - .02, dur: .3, move: 'whip', pos: [0, .9, 3.6], look: [0, .8, -1.2], fov: 46, creep: .7, drift: .03 },
     // "A humpback surfaced with its mouth wide open and closed over him and his kayak": low, from the water
-    { t: t('humpback', 2) - .02, dur: .3, move: 'whip', pos: [3.6, .35, 5.0], look: [0, 3.0, -.3], fov: 56, creep: .6, drift: .03 },
+    { t: t('humpback', 2) - .02, dur: .3, move: 'whip', pos: [6.5, 1.2, 10.5], look: [0, 3.0, -.3], fov: 56, creep: .6, drift: .03 },
     { t: t('closed') - .02, dur: .3, move: 'whip', pos: [-4.2, 2.6, 6.4], look: [0, 2.6, 0], fov: 52, creep: .5, drift: .03 },
     // "For about three seconds, everything went dark and blue": inside the mouth; the match (gag)
-    { t: t('three') - .02, dur: .3, move: 'whip', pos: [100.9, 1.15, 1.8], look: [100, .95, 0], fov: 48, creep: .6, drift: .03 },
-    { t: t('dark') - .02, dur: .45, pos: [100.5, 1.4, 1.5], look: [100, 1.3, 0], fov: 46, creep: .3, drift: .02 },
-    { t: t('blue') + .25, dur: .3, move: 'whip', pos: [100.9, 1.5, 2.2], look: [100, 1.35, 0], fov: 46, creep: .25, drift: .02 },
+    { t: t('three') - .02, dur: .3, move: 'whip', pos: [101.7, 1.7, 3.4], look: [100, 1.1, -1.2], fov: 62, creep: .6, drift: .03 },
+    { t: t('dark') - .02, dur: .45, pos: [100.8, 1.1, 2.1], look: [100, .9, -.2], fov: 52, creep: .3, drift: .02 },
+    { t: t('blue') + .25, dur: .3, move: 'whip', pos: [101.1, 1.3, 2.6], look: [100, .95, -.3], fov: 54, creep: .25, drift: .02 },
     // "Then the whale let him go": he bursts out and grabs the raft
     { t: t('Then', 2) - .02, dur: .3, move: 'whip', pos: [1.5, 2.0, 8.5], look: [-2.6, 1.0, 2.2], fov: 48, creep: .5, drift: .04 },
     // "It was feeding on fish and caught him by accident": underwater, the whale gulps the school; then fish leap around him
@@ -307,25 +316,25 @@ export function frame(t, ctx) {
       const scared = (inHook && t < T('father')) || (t > A('rose') && t < T('accident') + .6);
       const laugh = t > A('person') - .3 || (t > A('February') && t < A('Suddenly'));
       const wave = t > A('February') && t < A('Suddenly');
-      const s = put('son', V(kp.x, .12 + bob(0), kp.z), { expr: scared ? 'surprised' : laugh ? 'laugh' : 'focused', look: wave ? -.5 : .2, lookY: 0, blink: bl(1, A('rose'), A('person')), noLegs: true,
+      const s = put('son', V(kp.x, -.37 + bob(0), kp.z), { expr: scared ? 'surprised' : laugh ? 'laugh' : 'focused', look: wave ? -.5 : .2, lookY: 0, blink: bl(1, A('rose'), A('person')), noLegs: true,
         armR: wave ? [160, -30 + 25 * Math.sin(t * 9)] : late ? [80, -30] : [70, -20], armL: late ? [100, -40] : [70, -20], shade: sh, rim }, .92);
       s.castFrom(SUN, true);
       if (!late && !wave) { const hl = s.hand(-1), hr = s.hand(1); if (hl && hr) { dyn.paddle.visible = true; const c = hl.clone().add(hr).multiplyScalar(.5); dyn.paddle.position.copy(c); dyn.paddle.quaternion.setFromUnitVectors(V(0, 1, 0), hr.clone().sub(hl).normalize()); dyn.paddle.rotateX(Math.sin(t * 4) * .2); } }
     }
     // the father in his raft, filming
     const shock = (inHook && t > A('swallowed') && t < T('You')) || (t > A('closed') && t < A('let'));
-    put('dad', V(-3.4, .15 + bob(2), 2.6), { expr: shock ? 'surprised' : t > A('person') - .3 ? 'laugh' : 'smile', look: .6, lookY: 0, blink: bl(2, A('swallowed'), A('closed')), noLegs: true,
+    put('dad', V(-3.4, -.3 + bob(2), 2.6), { expr: shock ? 'surprised' : t > A('person') - .3 ? 'laugh' : 'smile', look: .6, lookY: 0, blink: bl(2, A('swallowed'), A('closed')), noLegs: true,
       armR: [110, -30], propR: 'camera', armL: shock ? [150, -20] : [90, -20], shade: sh, rim }, .92);
     cast.dad.castFrom(SUN, true);
   } else if (set === 'mouth') {
     // dark and blue, then the match: he strikes it, the flame lights his face, the speech bubble
     const lit = t > A('dark');
     const k = ramp(t, A('dark'), A('dark') + .15);
-    dyn.mHemi.intensity = .55 + .1 * k;
+    dyn.mHemi.intensity = 1.0 + .2 * k;
     dyn.flame.scale.set(1 + .1 * Math.sin(t * 25), 1.8 + .3 * Math.sin(t * 19), 1);
-    const s = put('son', V(100, .12, 0), { expr: lit ? 'surprised' : 'worried', look: .1, lookY: lit ? .2 : -.4, gazeY: lit ? .4 : -1, blink: bl(3, A('dark')), noLegs: true,
+    const s = put('son', V(100, -.37, 0), { expr: lit ? 'surprised' : 'worried', look: .1, lookY: lit ? .2 : -.4, gazeY: lit ? .4 : -1, blink: bl(3, A('dark')), noLegs: true,
       armR: lit ? [150, -10] : [70, -20], armL: lit ? [90, -10] : [70, -20], lit: lit ? 1 : .2, shade: '#c8b8c8', rim: { color: '#ffb050', a: lit ? .6 : 0 } }, .92);
-    if (lit) { const h = s.hand(1); if (h) { dyn.match.visible = true; dyn.match.position.copy(h).add(V(0, .1, .05)); dyn.matchLight.position.copy(h).add(V(0, .15, .1)); } dyn.matchLight.intensity = 6 * k * (1 + .08 * Math.sin(t * 23)); }
+    if (lit) { const h = s.hand(1); if (h) { dyn.match.visible = true; dyn.match.position.copy(h).add(V(0, .1, .05)); dyn.matchLight.position.copy(h).add(V(0, .15, .1)); } dyn.matchLight.intensity = 8 * k * (1 + .08 * Math.sin(t * 23)); }
     else dyn.matchLight.intensity = 0;
     if (Math.abs(t - T('dark')) < .05) flash = .2;
     s.castFrom(dyn.matchLight.position);
