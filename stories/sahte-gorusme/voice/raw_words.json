@@ -1,0 +1,520 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.06,
+   "end": 0.281
+  },
+  {
+   "word": "man",
+   "start": 0.281,
+   "end": 0.501
+  },
+  {
+   "word": "joined",
+   "start": 0.501,
+   "end": 0.943
+  },
+  {
+   "word": "a",
+   "start": 0.943,
+   "end": 1.163
+  },
+  {
+   "word": "video",
+   "start": 1.163,
+   "end": 1.605
+  },
+  {
+   "word": "call",
+   "start": 1.605,
+   "end": 1.825
+  },
+  {
+   "word": "with",
+   "start": 1.825,
+   "end": 2.046
+  },
+  {
+   "word": "his",
+   "start": 2.046,
+   "end": 2.267
+  },
+  {
+   "word": "boss",
+   "start": 2.267,
+   "end": 2.487
+  },
+  {
+   "word": "and",
+   "start": 2.487,
+   "end": 2.708
+  },
+  {
+   "word": "coworkers.",
+   "start": 2.708,
+   "end": 3.37
+  },
+  {
+   "word": "Every",
+   "start": 3.84,
+   "end": 4.521
+  },
+  {
+   "word": "single",
+   "start": 4.521,
+   "end": 4.748
+  },
+  {
+   "word": "one",
+   "start": 4.748,
+   "end": 5.202
+  },
+  {
+   "word": "of",
+   "start": 5.202,
+   "end": 5.429
+  },
+  {
+   "word": "them",
+   "start": 5.429,
+   "end": 5.656
+  },
+  {
+   "word": "was",
+   "start": 5.656,
+   "end": 5.883
+  },
+  {
+   "word": "fake.",
+   "start": 5.883,
+   "end": 6.11
+  },
+  {
+   "word": "You",
+   "start": 6.72,
+   "end": 6.935
+  },
+  {
+   "word": "see,",
+   "start": 6.935,
+   "end": 7.15
+  },
+  {
+   "word": "in",
+   "start": 7.35,
+   "end": 7.716
+  },
+  {
+   "word": "January",
+   "start": 7.716,
+   "end": 8.814
+  },
+  {
+   "word": "2024,",
+   "start": 8.814,
+   "end": 9.18
+  },
+  {
+   "word": "a",
+   "start": 9.43,
+   "end": 9.644
+  },
+  {
+   "word": "finance",
+   "start": 9.644,
+   "end": 10.072
+  },
+  {
+   "word": "worker",
+   "start": 10.072,
+   "end": 10.5
+  },
+  {
+   "word": "at",
+   "start": 10.5,
+   "end": 10.713
+  },
+  {
+   "word": "a",
+   "start": 10.713,
+   "end": 10.927
+  },
+  {
+   "word": "big",
+   "start": 10.927,
+   "end": 11.141
+  },
+  {
+   "word": "engineering",
+   "start": 11.141,
+   "end": 11.997
+  },
+  {
+   "word": "firm",
+   "start": 11.997,
+   "end": 12.211
+  },
+  {
+   "word": "in",
+   "start": 12.211,
+   "end": 12.425
+  },
+  {
+   "word": "Hong",
+   "start": 12.425,
+   "end": 12.639
+  },
+  {
+   "word": "Kong",
+   "start": 12.639,
+   "end": 12.852
+  },
+  {
+   "word": "got",
+   "start": 12.852,
+   "end": 13.066
+  },
+  {
+   "word": "an",
+   "start": 13.066,
+   "end": 13.28
+  },
+  {
+   "word": "email",
+   "start": 13.28,
+   "end": 13.708
+  },
+  {
+   "word": "from",
+   "start": 13.708,
+   "end": 13.922
+  },
+  {
+   "word": "the",
+   "start": 13.922,
+   "end": 14.136
+  },
+  {
+   "word": "company's",
+   "start": 14.136,
+   "end": 14.778
+  },
+  {
+   "word": "chief",
+   "start": 14.778,
+   "end": 14.991
+  },
+  {
+   "word": "financial",
+   "start": 14.991,
+   "end": 15.633
+  },
+  {
+   "word": "officer",
+   "start": 15.633,
+   "end": 16.275
+  },
+  {
+   "word": "asking",
+   "start": 16.275,
+   "end": 16.703
+  },
+  {
+   "word": "for",
+   "start": 16.703,
+   "end": 16.917
+  },
+  {
+   "word": "a",
+   "start": 16.917,
+   "end": 17.13
+  },
+  {
+   "word": "secret",
+   "start": 17.13,
+   "end": 17.558
+  },
+  {
+   "word": "transaction.",
+   "start": 17.558,
+   "end": 18.2
+  },
+  {
+   "word": "He",
+   "start": 18.8,
+   "end": 18.984
+  },
+  {
+   "word": "was",
+   "start": 18.984,
+   "end": 19.168
+  },
+  {
+   "word": "suspicious,",
+   "start": 19.168,
+   "end": 19.72
+  },
+  {
+   "word": "so",
+   "start": 20.06,
+   "end": 20.247
+  },
+  {
+   "word": "they",
+   "start": 20.247,
+   "end": 20.435
+  },
+  {
+   "word": "invited",
+   "start": 20.435,
+   "end": 20.996
+  },
+  {
+   "word": "him",
+   "start": 20.996,
+   "end": 21.184
+  },
+  {
+   "word": "to",
+   "start": 21.184,
+   "end": 21.371
+  },
+  {
+   "word": "a",
+   "start": 21.371,
+   "end": 21.558
+  },
+  {
+   "word": "video",
+   "start": 21.558,
+   "end": 21.933
+  },
+  {
+   "word": "call.",
+   "start": 21.933,
+   "end": 22.12
+  },
+  {
+   "word": "He",
+   "start": 22.72,
+   "end": 22.95
+  },
+  {
+   "word": "saw",
+   "start": 22.95,
+   "end": 23.18
+  },
+  {
+   "word": "familiar",
+   "start": 23.18,
+   "end": 23.87
+  },
+  {
+   "word": "faces",
+   "start": 23.87,
+   "end": 24.33
+  },
+  {
+   "word": "and",
+   "start": 24.33,
+   "end": 24.56
+  },
+  {
+   "word": "heard",
+   "start": 24.56,
+   "end": 24.79
+  },
+  {
+   "word": "familiar",
+   "start": 24.79,
+   "end": 25.48
+  },
+  {
+   "word": "voices.",
+   "start": 25.48,
+   "end": 25.94
+  },
+  {
+   "word": "He",
+   "start": 26.42,
+   "end": 26.705
+  },
+  {
+   "word": "made",
+   "start": 26.705,
+   "end": 26.99
+  },
+  {
+   "word": "fifteen",
+   "start": 26.99,
+   "end": 27.56
+  },
+  {
+   "word": "transfers,",
+   "start": 27.56,
+   "end": 28.13
+  },
+  {
+   "word": "about",
+   "start": 28.43,
+   "end": 28.926
+  },
+  {
+   "word": "twenty-five",
+   "start": 28.926,
+   "end": 29.669
+  },
+  {
+   "word": "million",
+   "start": 29.669,
+   "end": 30.164
+  },
+  {
+   "word": "dollars.",
+   "start": 30.164,
+   "end": 30.66
+  },
+  {
+   "word": "Only",
+   "start": 31.28,
+   "end": 31.633
+  },
+  {
+   "word": "later,",
+   "start": 31.633,
+   "end": 31.987
+  },
+  {
+   "word": "when",
+   "start": 31.987,
+   "end": 32.163
+  },
+  {
+   "word": "he",
+   "start": 32.163,
+   "end": 32.34
+  },
+  {
+   "word": "checked",
+   "start": 32.34,
+   "end": 32.693
+  },
+  {
+   "word": "with",
+   "start": 32.693,
+   "end": 32.87
+  },
+  {
+   "word": "headquarters,",
+   "start": 32.87,
+   "end": 33.4
+  },
+  {
+   "word": "did",
+   "start": 33.67,
+   "end": 33.852
+  },
+  {
+   "word": "he",
+   "start": 33.852,
+   "end": 34.034
+  },
+  {
+   "word": "learn",
+   "start": 34.034,
+   "end": 34.216
+  },
+  {
+   "word": "the",
+   "start": 34.216,
+   "end": 34.398
+  },
+  {
+   "word": "truth.",
+   "start": 34.398,
+   "end": 34.58
+  },
+  {
+   "word": "Everyone",
+   "start": 35.3,
+   "end": 36.036
+  },
+  {
+   "word": "on",
+   "start": 36.036,
+   "end": 36.282
+  },
+  {
+   "word": "that",
+   "start": 36.282,
+   "end": 36.527
+  },
+  {
+   "word": "call",
+   "start": 36.527,
+   "end": 36.773
+  },
+  {
+   "word": "was",
+   "start": 36.773,
+   "end": 37.018
+  },
+  {
+   "word": "an",
+   "start": 37.018,
+   "end": 37.264
+  },
+  {
+   "word": "AI",
+   "start": 37.264,
+   "end": 37.509
+  },
+  {
+   "word": "deepfake,",
+   "start": 37.509,
+   "end": 38.0
+  },
+  {
+   "word": "copied",
+   "start": 38.4,
+   "end": 38.779
+  },
+  {
+   "word": "from",
+   "start": 38.779,
+   "end": 38.968
+  },
+  {
+   "word": "public",
+   "start": 38.968,
+   "end": 39.347
+  },
+  {
+   "word": "videos",
+   "start": 39.347,
+   "end": 39.725
+  },
+  {
+   "word": "of",
+   "start": 39.725,
+   "end": 39.915
+  },
+  {
+   "word": "the",
+   "start": 39.915,
+   "end": 40.104
+  },
+  {
+   "word": "real",
+   "start": 40.104,
+   "end": 40.293
+  },
+  {
+   "word": "executives.",
+   "start": 40.293,
+   "end": 41.24
+  }
+ ],
+ "duration": 41.482
+}

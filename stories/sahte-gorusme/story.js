@@ -250,11 +250,11 @@ function cameraPath() {
     { t: t('You') - .02, dur: .3, move: 'whip', pos: [-2.7, 1.5, .6], look: [-.9, 1.4, -2.6], fov: 50, creep: .6, drift: .05 },
     { t: t('finance') - .02, dur: .3, move: 'whip', pos: [-1.8699999999999999, 1.44, 3.16], look: [.1, 1.05, -.1], fov: 46, creep: .6, drift: .03 },
     // "got an email from the company's chief financial officer asking for a secret transaction"
-    { t: t('email') - .02, dur: .3, move: 'whip', pos: [-.3, 1.42, 1.2], look: [.08, 1.3, -.24], fov: 50, creep: .7, drift: .02 },
+    { t: t('email') - .02, dur: .3, move: 'whip', pos: [-.35, 1.45, 1.55], look: [.12, 1.3, -.2], fov: 52, creep: .7, drift: .02 },
     { t: t('asking') - .02, dur: .3, move: 'whip', pos: [1.6199999999999999, 1.35, 2.16], look: [.3, 1.2, .3], fov: 42, creep: .6, drift: .03 },
     // "He was suspicious, so they invited him to a video call"
     { t: t('He') - .02, dur: .3, move: 'whip', pos: [-1.3800000000000001, 1.28, 1.98], look: [.35, 1.2, .35], fov: 42, creep: .6, drift: .03 },
-    { t: t('invited') - .02, dur: .3, move: 'whip', pos: [-.45, 1.4, 1.15], look: [.1, 1.3, -.24], fov: 52, creep: .7, drift: .02 },
+    { t: t('invited') - .02, dur: .3, move: 'whip', pos: [-.25, 1.5, 1.75], look: [.2, 1.3, -.15], fov: 54, creep: .7, drift: .02 },
     // "He saw familiar faces and heard familiar voices": inside the call
     { t: t('saw') - .02, dur: .3, move: 'whip', pos: [100.3, 1.7, 4.6], look: [100, 1.65, 0], fov: 50, creep: .7, drift: .04 },
     { t: t('faces') - .02, dur: .3, move: 'whip', pos: [100.6, 1.9, 2.6], look: [100.0, 1.7, -.5], fov: 44, creep: .6, drift: .03 },
