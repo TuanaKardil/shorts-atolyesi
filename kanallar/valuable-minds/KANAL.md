@@ -25,6 +25,24 @@ Bu dosya, bu kanal için yapılan her videoda geçerli olan kuralları tutar. Mo
 - Konuşma hızı: Berke'nin ham hızı ~2,6 kelime/sn. **×1,20** hızlandırılır (`bosluk_kes.py ... 1.2`), sonuç ~3,3 kelime/sn: tonu bozmadan Shorts temposu. (Brian'la hedef 3,6–3,7 idi.) Kelime saatleri her zaman `tools/hece_hizala.py` ile çıkarılır (`docs/SES.md`).
 - Ses dengesi: efektler anlatıcının ~16 dB, müzik ~24 dB altında; konuşurken efektler yarıya iner. Hikâyede: `cue(0, 'sfxlevel', { db: -15 }); cue(0, 'musiclevel', { db: -23 }); cue(0, 'sfxduck', { k: .5 })`. Abdullah'ın notu: "benim sesim az, efektler çok fazla" (F06).
 - ElevenLabs kredisi harcamadan önce **her seferinde** Abdullah'a sorulur ("üret" demesi krediye onay sayılmaz; tahmini kredi miktarı söylenir). Metin kutusu her seferinde temizlenir (içinde eski metin kalıp kredi yakmıştı).
+- Güncelleme (4 Aralık 2026): Abdullah gerekli yerlerde ElevenLabs'te ses üretmeye genel izin verdi ("çok fazla kullanmadıkça sıkıntı yok"). Tek video için normal üretim ve küçük düzeltmeler sorulmadan yapılabilir; büyük veya toplu harcamada yine sorulur.
+
+## Açılış kancası (Abdullah'ın kuralı, 5-7 Aralık 2026: her videoda uygula ve önceden göster)
+
+Neden: Shorts'ta izleyici ilk 1-2 saniyede kalıp kalmayacağına karar verir. YouTube Studio'daki "Viewed vs. swiped away" bunun puanıdır. Bizim tutan videolarımızın hepsi ilk 1-2 saniyede bir OLAYla açılıyor (balina karakteri bir anda yutuyor gibi). Araştırma (vidIQ, Opus, Social Media Examiner, 2025-2026) da aynısını söylüyor.
+
+Kurallar:
+1. **İlk kare olayın ortası.** Kurulum, mekân tanıtımı, duran karakter yok. 0. karede bir şey zaten oluyor (in medias res).
+2. **0-0,5 sn: görsel kırılma.** Büyük, ani, tuhaf bir hareket: düşen, fırlayan, yutulan, patlayan, ölçeği bozuk bir şey. Ses kapalı izlense de anlaşılmalı.
+3. **0. karede ses var.** Sessiz giriş yok: güçlü bir efekt (vuruş, whoosh, çarpma) tam ilk karede.
+4. **Merak boşluğu.** Sonucu ya da tuhaf anı ÖNCE göster, açıklama sonra. İlk cümle bu tuhaflığı soru ya da iddiayla açar ("Why is she...?").
+5. **İlk 3 saniyede 2-3 görüntü değişimi.** Hızlı zoom, kamera savruluşu, yaklaşma. Sert kesme kuralı (en fazla bir) geçerli; değişimleri kamera hareketiyle yap.
+6. **Parlak ilk kare.** Karanlık, bulanık ya da boş açılış yok. Yüz ve olay ilk karede net.
+7. **Döngü.** Mümkünse son kare ilk kareye bağlansın (izleyici farkında olmadan tekrar izler).
+8. **Ölç.** Her videodan 2-3 gün sonra Studio > Analizler > "Viewed vs. swiped away" oranına bak, YAYINLAR.md'ye yaz, en iyi açılışları örnek al.
+
+Örnek hata: E16 mutfakta açıldı. Yıldırımın düşmesiyle açılsaydı (ne olduğunu anlamadan) daha iyi tutardı. E17 de aşçının tencere başında durmasıyla açılıyor (beklemede).
+Her yeni senaryoda "Açılış kancası: ..." satırını ayrıca yaz ve Abdullah'a üretmeden önce göster.
 
 ## Mekân ve görünüm
 
@@ -59,7 +77,7 @@ Son ölçüm (F04 parlak hâli, 1 Aralık 2026): parlaklık 45,2, karanlık %24,
 
 ## Başlık, açıklama, yorum
 
-Başlık: kısa, merak uyandıran, İngilizce. Örnek: "Why You Can't Stand Up From This Chair".
+Başlık: kısa, merak uyandıran, İngilizce. Claude bir başlık seçer, 3 alternatif sunar, Abdullah seçer; tipler, örnekler ve kurallar `docs/BASLIK.md`. Kanalın en iyi başlığı olay anlatan cümle: "A Whale Swallowed Him... Then Spat Him Out 🐋". ELI5 hikâyelerinde açıklamanın ikinci satırı: "Animated story based on a popular Reddit explain-it-simply thread."
 
 Açıklama her zaman bu düzende:
 
@@ -77,3 +95,48 @@ Sabitlenmiş yorum, izleyiciyi denemeye çağırır. Örnek (F04):
 > Try it yourself 👇 Sit back in a chair, cross your arms, keep your feet where they are and don't lean forward. Can you stand up? Tell me how it went!
 
 Yükleme, zamanlama ve yorum Abdullah onay verdikten sonra yapılır (`docs/YAYIN.md`).
+
+## Efekt sesleri
+
+- Her video için en fazla 1–2 yeni ses üretilir; önce `ses-kutuphanesi/` yeniden kullanılır. Müzik az: yeni müzik üretilmez, varsa kütüphanedeki müzik ya da motorun `score` fonu (7 Aralık 2026, Abdullah).
+
+- Kayıtlı efektler repodaki `ses-kutuphanesi/` klasöründe, Türkçe adlı ve `README.md` kataloğuyla. Yeni ses üretmeden önce oraya bakılır; üretilen her ses (dört varyantıyla) oraya eklenir ve kataloğa yazılır. Kısa üretilir (1,5-3 sn), uzun gerekirse motorda döngüye alınır (Abdullah, 4 Aralık 2026).
+
+## Render
+
+- **Final render Mac'te, lokalde alınır** (Abdullah, 4 Aralık 2026: "bunu hep unutuyorsun"). Claude bulutta sadece düşük çözünürlüklü kontrol kareleri (stills) alır; ses miksini (audio/mix.wav) hazırlayıp Mac'e koyar, sonra Abdullah'a komutu verir: `cd ~/Downloads/shorts-atolyesi-git/shorts-atolyesi && bash scripts/render.sh <hikaye> 3`.
+- Reddit (ELI5) serisi varsayılan seridir: Abdullah başka bir şey demedikçe sıradaki video bu seriden seçilir.
+
+## Ses seviyesi kuralı (kalıcı, 4 Aralık 2026)
+
+- Anlatıcının sesi her zaman en önde. Konuşurken müzik + efekt toplamı sesin en az **14 dB altında** kalır.
+- Konuşma boşluklarında efektler parlayabilir ama sesin ortalamasını **geçemez** (en fazla aynı seviye).
+- Bunu `engine/audio/mix.py` içindeki **BED LIMITER** otomatik yapar; her videoda geçerli. Hikâyede `sfxlevel` ne kadar yüksek yazılsa da bu sınır aşılmaz.
+- Bir videoda özel ayar gerekirse: `cue(0, 'bedgap', { speech: 14, gap: 0 })`. Varsayılanı düşürmeyin.
+- Tavan sesin O ANKİ seviyesine göre hesaplanır: fısıltıda arka plan da onunla birlikte kısılır. Konuşma, sesin kendi ortalamasına göre algılanır (fısıltı da konuşma sayılır); 0,6 sn altındaki duraklamalar da konuşma sayılır.
+- Sürekli zemin sesleri (kaynama, rüzgâr, dalga, tıslama) tek seferlik efektlerden kısık tutulur: döngü sesleri için gain 0,4-0,9.
+- Anlatıcının sesi miksten önce seviyelenir (kısık heceler yukarı, yüksekler aşağı, hafif parlaklık). Ses böylece arka plana göre daha net ve öne çıkar.
+- Genel ses: YouTube standardı -14 LUFS, tepe -1 dB. mix.py otomatik ölçüp ayarlar.
+- Müzik ayrıca kendi tavanına tabi: konuşurken sesin 20 dB altında, boşlukta 8 dB altında. Efektlere yer kalsın diye müzik efektlerden hep daha kısık. Ayar: `bedgap` içinde `music: 20`.
+
+## Görsel kalite (4 Aralık 2026, threejs-skills ile)
+
+- Yeni hikâyeler `export const QUALITY = { msaa: 4, ao: { strength: .85, radius: .32 }, fxaa: true }` ile başlar: dünya için çoklu örnekleme (MSAA), köşelerde ve temas noktalarında yumuşak gölge (SSAO), son karede kenar yumuşatma (FXAA). Eski hikâyeler aynen render olur.
+- Gökyüzü düz renk değil: güneşi parlayan (bloom) gradyan kubbe shader'ı (`skyDome`, örnek: `stories/everest-kaynama/story.js`). Uzak şeyler sis ile gökyüzü rengine kayar (hava perspektifi).
+- Gölgeler: `shadow.radius = 3` (yumuşak PCF), `normalBias` ile sivilce yok.
+- İki uzak set varsa her biri yalnızca kendi dünyasını görsün (`group.visible`), yoksa bir setin denizi diğerinin ufkunda görünür.
+- Kaynak: CloudAI-X/threejs-skills (lighting, postprocessing, materials). Motorumuz three r170; skill'ler r186'yı anlatıyor, isim farklarına dikkat (ör. RGBELoader / HDRLoader).
+
+## Kontrast kuralı (7 Aralık 2026, Abdullah)
+
+- Arka plan sarı ya da sıcak tonluysa (16.40 altın ışığı, krem duvar), önündeki eşyalar sarı olmaz: perde, çerçeve, pervaz gibi şeyler **beyaz**, ahşaplar daha koyu ve doygun olur. Sarı üstünde sarı eşya kaybolur.
+- Genel ilke: her eşya arkasındaki yüzeyden renk ya da parlaklıkla ayrılmalı. Render öncesi kareye bakıp "bu eşya duvardan ayrılıyor mu" diye kontrol et.
+
+## Gerçek modeller ve yerleşim (7 Aralık 2026)
+
+- Eşyalar mümkünse Poly Haven'dan (CC0) gelir: `assets/polyhaven/`, indirme `tools/polyhaven_indir.py`. Poly Haven'da olmayan şey (araba gibi) Khronos glTF örneklerinden ya da başka bir CC0 kaynaktan alınır; elle çizilmez.
+- Göz kararı yerleştirme yok: modelin ölçüsü alınır, `sitOn()` ile yüzeye oturtulur (kırlent minderde, vazo sehpada). Karakter kartı (köpek) oturduğu yüzeye indirilir ve altına temas gölgesi konur.
+- Kapı boşluğu duvarla birebir uyumlu olmalı; kapı tam açılır, karakter kapının ya da duvarın içinden geçmez.
+- Karakterin tuttuğu şey (kamera, tişört) havada durmaz: eline 3D kol (`Arm3D`) bağlanır.
+- Bir eşya başka bir eşyanın içine girmez (tablo perdeye, kırlent karaktere değmez). Render öncesi kareler bu gözle kontrol edilir.
+- Kamerada uzun duraksama yok: 2 saniyeden uzun aynı kadraj kalmasın; yakınlaştır, açı değiştir, alçak açı ya da yan açı kullan.

@@ -1,0 +1,181 @@
+{
+ "DUR": 30.466666666666665,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -11
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -24
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.45
+  },
+  {
+   "t": 0,
+   "type": "file",
+   "file": "yagmur/saganak-yagmur-cim-cati-4.wav",
+   "dur": 2.5100000000000002,
+   "loop": true,
+   "gain": 2.2,
+   "fade": 0.2
+  },
+  {
+   "t": 4.63,
+   "type": "file",
+   "file": "yagmur/saganak-yagmur-cim-cati-4.wav",
+   "dur": 3.169999999999999,
+   "loop": true,
+   "gain": 2.2,
+   "fadein": 0.15,
+   "fade": 0.2
+  },
+  {
+   "t": 9.52,
+   "type": "file",
+   "file": "yagmur/saganak-yagmur-cim-cati-4.wav",
+   "dur": 7.519999999999998,
+   "loop": true,
+   "gain": 2.2,
+   "fadein": 0.15,
+   "fade": 0.2
+  },
+  {
+   "t": 26.1,
+   "type": "file",
+   "file": "yagmur/saganak-yagmur-cim-cati-4.wav",
+   "dur": 1.3,
+   "gain": 2.2,
+   "fadein": 0.1,
+   "fade": 0.2
+  },
+  {
+   "t": 0.36,
+   "type": "file",
+   "file": "yildirim/yakin-yildirim-catirti-gokgurultusu-2.wav",
+   "dur": 2.4,
+   "gain": 1,
+   "fade": 0.5
+  },
+  {
+   "t": 10.77,
+   "type": "file",
+   "file": "yildirim/yakin-yildirim-catirti-gokgurultusu-3.wav",
+   "dur": 3,
+   "gain": 1,
+   "fade": 0.6
+  },
+  {
+   "t": 26.24,
+   "type": "file",
+   "file": "yildirim/yakin-yildirim-catirti-gokgurultusu-4.wav",
+   "dur": 1.2,
+   "gain": 1.1,
+   "fade": 0.4
+  },
+  {
+   "t": 2.39,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.61,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.65,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.47,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.84,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.1,
+   "type": "whoosh"
+  },
+  {
+   "t": 26.9,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.04,
+   "type": "ding"
+  },
+  {
+   "t": 9.12,
+   "type": "buzz",
+   "gain": 0.8
+  },
+  {
+   "t": 9.72,
+   "type": "pop"
+  },
+  {
+   "t": 5.76,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 7.35,
+   "type": "ding",
+   "gain": 0.7
+  },
+  {
+   "t": 13.63,
+   "type": "file",
+   "file": "elektrik/elektrik-carpmasi-vizilti-kivilcim-3.wav",
+   "offset": 3.4,
+   "dur": 2.3099999999999987,
+   "gain": 0.8,
+   "fade": 0.1
+  },
+  {
+   "t": 16.04,
+   "type": "simmer",
+   "dur": 0.8,
+   "gain": 0.5
+  },
+  {
+   "t": 19.83,
+   "type": "file",
+   "file": "elektrik/elektrik-carpmasi-vizilti-kivilcim-4.wav",
+   "dur": 8.89,
+   "loop": true,
+   "gain": 0.7,
+   "fade": 0.03
+  },
+  {
+   "t": 23.12,
+   "type": "file",
+   "file": "kalp/kalp-atisi-sakin-75bpm-2.wav",
+   "dur": 2.949999999999998,
+   "gain": 1,
+   "fade": 0.2
+  },
+  {
+   "t": 28.7,
+   "type": "file",
+   "file": "sigorta/sigorta-atmasi-klak-2.wav",
+   "gain": 1
+  },
+  {
+   "t": 29.17,
+   "type": "gasp",
+   "gain": 0.7
+  }
+ ]
+}

@@ -36,7 +36,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(50, W / H, .1, 400);
 const ctx = { THREE, scene, cam, renderer, W, H, words: words.words, env, fps: story.FPS || 30 };
 await story.setup(ctx);
-const post = new Post(renderer, W, H);
+const post = new Post(renderer, W, H, story.QUALITY || {});   // QUALITY: { msaa, ao, fxaa } (opt-in; older stories render as before)
 
 function one(t) {
   const look = story.frame(t, ctx) || {};

@@ -1,0 +1,574 @@
+{
+ "words": [
+  {
+   "word": "Look",
+   "start": 0.05,
+   "end": 0.38
+  },
+  {
+   "word": "at",
+   "start": 0.38,
+   "end": 0.6
+  },
+  {
+   "word": "this",
+   "start": 0.6,
+   "end": 0.78
+  },
+  {
+   "word": "chandelier.",
+   "start": 0.78,
+   "end": 1.36
+  },
+  {
+   "word": "It's",
+   "start": 1.72,
+   "end": 1.92
+  },
+  {
+   "word": "thirteen",
+   "start": 2.08,
+   "end": 2.44
+  },
+  {
+   "word": "and",
+   "start": 2.44,
+   "end": 2.56
+  },
+  {
+   "word": "a",
+   "start": 2.56,
+   "end": 2.78
+  },
+  {
+   "word": "half",
+   "start": 2.78,
+   "end": 3.04
+  },
+  {
+   "word": "inches",
+   "start": 3.04,
+   "end": 3.37
+  },
+  {
+   "word": "across.",
+   "start": 3.37,
+   "end": 3.83
+  },
+  {
+   "word": "When",
+   "start": 4.5,
+   "end": 4.71
+  },
+  {
+   "word": "cars",
+   "start": 4.71,
+   "end": 4.9
+  },
+  {
+   "word": "passed",
+   "start": 4.9,
+   "end": 5.05
+  },
+  {
+   "word": "outside,",
+   "start": 5.12,
+   "end": 6.07
+  },
+  {
+   "word": "its",
+   "start": 6.34,
+   "end": 6.45
+  },
+  {
+   "word": "shadow",
+   "start": 6.45,
+   "end": 6.89
+  },
+  {
+   "word": "on",
+   "start": 6.89,
+   "end": 7.0
+  },
+  {
+   "word": "the",
+   "start": 7.0,
+   "end": 7.1
+  },
+  {
+   "word": "wall",
+   "start": 7.1,
+   "end": 7.23
+  },
+  {
+   "word": "came",
+   "start": 7.23,
+   "end": 7.51
+  },
+  {
+   "word": "out",
+   "start": 7.59,
+   "end": 7.76
+  },
+  {
+   "word": "smaller,",
+   "start": 7.76,
+   "end": 8.48
+  },
+  {
+   "word": "about",
+   "start": 8.79,
+   "end": 9.37
+  },
+  {
+   "word": "twelve",
+   "start": 9.37,
+   "end": 9.46
+  },
+  {
+   "word": "and",
+   "start": 9.46,
+   "end": 9.62
+  },
+  {
+   "word": "a",
+   "start": 9.62,
+   "end": 9.75
+  },
+  {
+   "word": "half",
+   "start": 9.75,
+   "end": 9.85
+  },
+  {
+   "word": "inches",
+   "start": 9.9,
+   "end": 10.4
+  },
+  {
+   "word": "or",
+   "start": 10.4,
+   "end": 10.48
+  },
+  {
+   "word": "less.",
+   "start": 10.48,
+   "end": 10.62
+  },
+  {
+   "word": "How",
+   "start": 11.3,
+   "end": 11.54
+  },
+  {
+   "word": "can",
+   "start": 11.56,
+   "end": 11.81
+  },
+  {
+   "word": "a",
+   "start": 11.81,
+   "end": 12.09
+  },
+  {
+   "word": "shadow",
+   "start": 12.09,
+   "end": 12.65
+  },
+  {
+   "word": "shrink?",
+   "start": 12.65,
+   "end": 12.77
+  },
+  {
+   "word": "A",
+   "start": 13.45,
+   "end": 13.55
+  },
+  {
+   "word": "car",
+   "start": 13.59,
+   "end": 13.77
+  },
+  {
+   "word": "has",
+   "start": 13.77,
+   "end": 13.92
+  },
+  {
+   "word": "two",
+   "start": 13.92,
+   "end": 14.16
+  },
+  {
+   "word": "headlights,",
+   "start": 14.27,
+   "end": 14.99
+  },
+  {
+   "word": "and",
+   "start": 15.33,
+   "end": 15.47
+  },
+  {
+   "word": "each",
+   "start": 15.54,
+   "end": 15.76
+  },
+  {
+   "word": "one",
+   "start": 15.82,
+   "end": 15.95
+  },
+  {
+   "word": "fills",
+   "start": 15.95,
+   "end": 16.12
+  },
+  {
+   "word": "in",
+   "start": 16.19,
+   "end": 16.36
+  },
+  {
+   "word": "the",
+   "start": 16.36,
+   "end": 16.53
+  },
+  {
+   "word": "other's",
+   "start": 16.53,
+   "end": 16.91
+  },
+  {
+   "word": "shadow.",
+   "start": 16.91,
+   "end": 17.53
+  },
+  {
+   "word": "Only",
+   "start": 17.96,
+   "end": 18.28
+  },
+  {
+   "word": "the",
+   "start": 18.28,
+   "end": 18.47
+  },
+  {
+   "word": "spot",
+   "start": 18.56,
+   "end": 18.79
+  },
+  {
+   "word": "neither",
+   "start": 18.79,
+   "end": 19.34
+  },
+  {
+   "word": "light",
+   "start": 19.34,
+   "end": 19.6
+  },
+  {
+   "word": "reaches",
+   "start": 19.6,
+   "end": 20.22
+  },
+  {
+   "word": "stays",
+   "start": 20.45,
+   "end": 20.66
+  },
+  {
+   "word": "dark.",
+   "start": 20.66,
+   "end": 20.94
+  },
+  {
+   "word": "And",
+   "start": 21.51,
+   "end": 21.76
+  },
+  {
+   "word": "the",
+   "start": 21.76,
+   "end": 21.95
+  },
+  {
+   "word": "bigger",
+   "start": 21.95,
+   "end": 22.22
+  },
+  {
+   "word": "a",
+   "start": 22.22,
+   "end": 22.42
+  },
+  {
+   "word": "light",
+   "start": 22.42,
+   "end": 22.69
+  },
+  {
+   "word": "looks",
+   "start": 22.78,
+   "end": 23.03
+  },
+  {
+   "word": "to",
+   "start": 23.08,
+   "end": 23.2
+  },
+  {
+   "word": "your",
+   "start": 23.2,
+   "end": 23.34
+  },
+  {
+   "word": "eye,",
+   "start": 23.34,
+   "end": 23.53
+  },
+  {
+   "word": "the",
+   "start": 23.77,
+   "end": 24.0
+  },
+  {
+   "word": "more",
+   "start": 24.0,
+   "end": 24.15
+  },
+  {
+   "word": "it",
+   "start": 24.15,
+   "end": 24.31
+  },
+  {
+   "word": "wraps",
+   "start": 24.31,
+   "end": 24.45
+  },
+  {
+   "word": "around",
+   "start": 24.45,
+   "end": 24.91
+  },
+  {
+   "word": "an",
+   "start": 24.91,
+   "end": 25.03
+  },
+  {
+   "word": "object",
+   "start": 25.03,
+   "end": 25.44
+  },
+  {
+   "word": "and",
+   "start": 25.44,
+   "end": 25.68
+  },
+  {
+   "word": "softens",
+   "start": 25.81,
+   "end": 26.46
+  },
+  {
+   "word": "the",
+   "start": 26.46,
+   "end": 26.64
+  },
+  {
+   "word": "edge.",
+   "start": 26.64,
+   "end": 26.9
+  },
+  {
+   "word": "When",
+   "start": 27.48,
+   "end": 27.71
+  },
+  {
+   "word": "a",
+   "start": 27.71,
+   "end": 27.92
+  },
+  {
+   "word": "car",
+   "start": 27.92,
+   "end": 28.08
+  },
+  {
+   "word": "stopped",
+   "start": 28.15,
+   "end": 28.32
+  },
+  {
+   "word": "at",
+   "start": 28.4,
+   "end": 28.51
+  },
+  {
+   "word": "the",
+   "start": 28.51,
+   "end": 28.67
+  },
+  {
+   "word": "top",
+   "start": 28.67,
+   "end": 28.84
+  },
+  {
+   "word": "of",
+   "start": 28.84,
+   "end": 28.98
+  },
+  {
+   "word": "the",
+   "start": 28.98,
+   "end": 29.21
+  },
+  {
+   "word": "street,",
+   "start": 29.21,
+   "end": 29.54
+  },
+  {
+   "word": "the",
+   "start": 29.81,
+   "end": 29.9
+  },
+  {
+   "word": "shadow",
+   "start": 29.9,
+   "end": 30.32
+  },
+  {
+   "word": "was",
+   "start": 30.32,
+   "end": 30.57
+  },
+  {
+   "word": "full",
+   "start": 30.71,
+   "end": 30.92
+  },
+  {
+   "word": "size",
+   "start": 30.92,
+   "end": 31.1
+  },
+  {
+   "word": "again.",
+   "start": 31.1,
+   "end": 31.54
+  },
+  {
+   "word": "More",
+   "start": 32.03,
+   "end": 32.43
+  },
+  {
+   "word": "light,",
+   "start": 32.43,
+   "end": 32.57
+  },
+  {
+   "word": "less",
+   "start": 32.93,
+   "end": 33.13
+  },
+  {
+   "word": "shadow.",
+   "start": 33.13,
+   "end": 33.57
+  },
+  {
+   "word": "Don't",
+   "start": 34.1,
+   "end": 34.28
+  },
+  {
+   "word": "take",
+   "start": 34.28,
+   "end": 34.42
+  },
+  {
+   "word": "my",
+   "start": 34.42,
+   "end": 34.63
+  },
+  {
+   "word": "word",
+   "start": 34.63,
+   "end": 34.91
+  },
+  {
+   "word": "for",
+   "start": 34.99,
+   "end": 35.12
+  },
+  {
+   "word": "it.",
+   "start": 35.12,
+   "end": 35.29
+  },
+  {
+   "word": "Grab",
+   "start": 35.67,
+   "end": 35.81
+  },
+  {
+   "word": "a",
+   "start": 35.81,
+   "end": 35.98
+  },
+  {
+   "word": "flashlight",
+   "start": 35.98,
+   "end": 36.85
+  },
+  {
+   "word": "and",
+   "start": 36.85,
+   "end": 37.04
+  },
+  {
+   "word": "play",
+   "start": 37.04,
+   "end": 37.17
+  },
+  {
+   "word": "with",
+   "start": 37.17,
+   "end": 37.34
+  },
+  {
+   "word": "the",
+   "start": 37.34,
+   "end": 37.53
+  },
+  {
+   "word": "shadows",
+   "start": 37.53,
+   "end": 37.82
+  },
+  {
+   "word": "in",
+   "start": 37.82,
+   "end": 37.98
+  },
+  {
+   "word": "your",
+   "start": 37.98,
+   "end": 38.12
+  },
+  {
+   "word": "room.",
+   "start": 38.12,
+   "end": 38.31
+  }
+ ]
+}

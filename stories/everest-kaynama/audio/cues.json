@@ -1,0 +1,167 @@
+{
+ "DUR": 32.7,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "bedgap",
+   "speech": 14,
+   "gap": -5
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -10
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -21
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.35
+  },
+  {
+   "t": 0,
+   "type": "file",
+   "file": "doga/sahil-dalga-marti-1.wav",
+   "dur": 8.31,
+   "loop": true,
+   "gain": 0.6,
+   "fade": 0.03
+  },
+  {
+   "t": 0,
+   "type": "file",
+   "file": "mutfak/kaynayan-tencere-fokurtu-3.wav",
+   "dur": 8.31,
+   "loop": true,
+   "gain": 0.4,
+   "fade": 0.03
+  },
+  {
+   "t": 2.86,
+   "type": "file",
+   "file": "mutfak/kaynayan-tencere-fokurtu-4.wav",
+   "dur": 3.5100000000000002,
+   "loop": true,
+   "gain": 0.4,
+   "fadein": 0.3,
+   "fade": 0.03
+  },
+  {
+   "t": 2.61,
+   "type": "whoosh"
+  },
+  {
+   "t": 2.2,
+   "type": "ding",
+   "gain": 0.6
+  },
+  {
+   "t": 6.47,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 8.29,
+   "type": "file",
+   "file": "sinematik/sinematik-braam-dev-darbe-2.wav",
+   "dur": 2.2,
+   "gain": 0.8,
+   "fade": 0.8
+  },
+  {
+   "t": 8.31,
+   "type": "file",
+   "file": "doga/dag-zirvesi-ruzgar-ugultusu-1.wav",
+   "dur": 24.39,
+   "loop": true,
+   "gain": 0.9,
+   "fadein": 0.04,
+   "fade": 0.6
+  },
+  {
+   "t": 8.31,
+   "type": "file",
+   "file": "mutfak/kaynayan-tencere-fokurtu-3.wav",
+   "dur": 8.92,
+   "loop": true,
+   "gain": 0.5,
+   "fade": 0.1
+  },
+  {
+   "t": 8.97,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 12.21,
+   "type": "ding",
+   "gain": 0.6
+  },
+  {
+   "t": 13.39,
+   "type": "whoosh"
+  },
+  {
+   "t": 16.32,
+   "type": "crickets",
+   "dur": 0.9
+  },
+  {
+   "t": 17.18,
+   "type": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 18.87,
+   "type": "whoosh"
+  },
+  {
+   "t": 19.13,
+   "type": "file",
+   "file": "mutfak/duduklu-tencere-kapak-kilit-klik-1.wav",
+   "offset": 0.95,
+   "dur": 1,
+   "gain": 1,
+   "fade": 0.2
+  },
+  {
+   "t": 20.9,
+   "type": "creak",
+   "gain": 0.6
+  },
+  {
+   "t": 22.62,
+   "type": "file",
+   "file": "mutfak/duduklu-tencere-agirlik-tiss-2.wav",
+   "dur": 4.259999999999998,
+   "loop": true,
+   "gain": 0.6,
+   "fadein": 0.2,
+   "fade": 0.3
+  },
+  {
+   "t": 24.11,
+   "type": "ding",
+   "gain": 0.7
+  },
+  {
+   "t": 25.57,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 29.15,
+   "type": "pop",
+   "gain": 0.6
+  }
+ ]
+}

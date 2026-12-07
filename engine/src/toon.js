@@ -164,6 +164,16 @@ function hat(g, kind, w, h, look, lit) {
       g.fillStyle = shade(col, .7); g.strokeStyle = PLUM; g.lineWidth = OUT - 3;
       g.beginPath(); g.ellipse(0, y + h * .02, w * .44, h * .06, 0, 0, 6.29); g.fill(); g.stroke();
     }
+  } else if (kind === 'beanie') {                      // a knit winter hat: round crown, ribbed cuff, a pompom on top
+    const col = look.hatColor || '#e8453c', y = -h * .3;
+    const crown = () => { g.beginPath(); g.moveTo(-w * .5, y); g.bezierCurveTo(-w * .52, -h * .95, w * .52, -h * .95, w * .5, y); g.closePath(); };
+    g.fillStyle = look.pomColor || '#ffffff'; g.strokeStyle = PLUM; g.lineWidth = OUT - 1;
+    g.beginPath(); g.arc(0, -h * .78, w * .1, 0, 6.29); g.fill(); g.stroke();
+    shaded(g, crown, { cx: 0, cy: -h * .55, w: w, h: h * .5 }, shade(col, 1.12), shade(col, .72), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; crown(); g.stroke();
+    g.fillStyle = shade(col, .86); g.beginPath(); g.roundRect(-w * .53, y - h * .05, w * 1.06, h * .14, 14); g.fill(); g.stroke();
+    g.strokeStyle = shade(col, .6); g.lineWidth = 3;
+    for (let x = -.46; x <= .47; x += .08) { g.beginPath(); g.moveTo(w * x, y - h * .03); g.lineTo(w * x, y + h * .07); g.stroke(); }
   } else if (kind === 'cook') {                        // a toque: puffy top, straight band
     const o = -h * .1;
     const puff = () => { g.beginPath(); g.moveTo(-w * .3, o - h * .5); g.bezierCurveTo(-w * .62, o - h * .62, -w * .46, o - h * 1.12, -w * .12, o - h * .98);

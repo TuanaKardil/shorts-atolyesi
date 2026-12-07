@@ -1,0 +1,107 @@
+{
+ "DUR": 31.666666666666668,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -15
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -23
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.5
+  },
+  {
+   "t": 3.66,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.78,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.12,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.2,
+   "type": "rise",
+   "dur": 0.4
+  },
+  {
+   "t": 23.57,
+   "type": "rise",
+   "dur": 0.4
+  },
+  {
+   "t": 1.74,
+   "type": "ding"
+  },
+  {
+   "t": 7.58,
+   "type": "ding",
+   "gain": 0.8
+  },
+  {
+   "t": 9.13,
+   "type": "pop"
+  },
+  {
+   "t": 3.96,
+   "type": "rise",
+   "dur": 1.4,
+   "gain": 0.5
+  },
+  {
+   "t": 11.52,
+   "type": "shimmer"
+  },
+  {
+   "t": 14.33,
+   "type": "buzz",
+   "gain": 0.6
+  },
+  {
+   "t": 16.5,
+   "type": "lock",
+   "gain": 0.7
+  },
+  {
+   "t": 19.37,
+   "type": "rise",
+   "dur": 0.8,
+   "gain": 0.6
+  },
+  {
+   "t": 25.02,
+   "type": "ding"
+  },
+  {
+   "t": 25.6,
+   "type": "lamps"
+  },
+  {
+   "t": 26.32,
+   "type": "lock"
+  },
+  {
+   "t": 28.71,
+   "type": "pop"
+  },
+  {
+   "t": 29.42,
+   "type": "shimmer",
+   "gain": 0.7
+  }
+ ]
+}

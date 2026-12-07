@@ -29,12 +29,14 @@ varying vec2 vUv;
 uniform sampler2D tColor; uniform sampler2D tDepth; uniform sampler2D tNormal;
 uniform vec2 res; uniform vec3 inkColor; uniform float inkNear; uniform float inkFar; uniform float inkStrength;
 uniform float depthThresh; uniform float normalThresh; uniform float fogInk;
+uniform sampler2D tAO; uniform float aoStrength;
 ${DEPTH_FN}
 void main(){
   vec3 c = texture2D(tColor, vUv).rgb;
   float dc = texture2D(tDepth, vUv).x;
   float z = linZ(dc);
   if (dc >= 0.9999) { gl_FragColor = vec4(c, 1.0); return; }
+  if (aoStrength > 0.0) c *= mix(1.0, texture2D(tAO, vUv).r, aoStrength * (1.0 - clamp((z - 25.0) / 60.0, 0.0, 1.0)));
   float w = mix(inkNear, inkFar, clamp((z - 4.0) / 60.0, 0.0, 1.0));
   vec2 px = w / res;
   vec3 nc = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
@@ -78,6 +80,79 @@ void main(){
     acc += texture2D(tColor, vUv + o).rgb * w; wsum += w;
   }
   gl_FragColor = vec4(acc / max(wsum, 0.001), 1.0);
+}`;
+
+// SSAO (opt-in, QUALITY.ao): normal-oriented hemisphere samples in view space, from the world depth and the
+// view-space normals we already render for the ink. Interleaved-gradient noise rotates the kernel per pixel;
+// AO_BLUR (4x4, depth-aware) takes the noise out. Only the world gets it: characters are composited later.
+const AO_FRAG = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tDepth; uniform sampler2D tNormal; uniform vec2 res;
+uniform mat4 proj; uniform mat4 projInv; uniform float radius; uniform float bias;
+uniform vec3 kernel[16];
+vec3 viewPos(vec2 uv, float d){ vec4 p = projInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
+void main(){
+  float d = texture2D(tDepth, vUv).x;
+  if (d >= 0.9999) { gl_FragColor = vec4(1.0); return; }
+  vec3 P = viewPos(vUv, d);
+  vec3 N = normalize(texture2D(tNormal, vUv).xyz * 2.0 - 1.0);
+  float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+  float a = ign * 6.2831853;
+  vec3 rv = vec3(cos(a), sin(a), 0.0);
+  vec3 T = normalize(rv - N * dot(rv, N)); vec3 B = cross(N, T); mat3 TBN = mat3(T, B, N);
+  float r = radius * clamp(-P.z / 3.0, 0.6, 4.0);          // a wider reach far away, so walls far off still meet the floor softly
+  float occ = 0.0;
+  for (int i = 0; i < 16; i++) {
+    vec3 S = P + TBN * kernel[i] * r;
+    vec4 c = proj * vec4(S, 1.0); vec2 suv = c.xy / c.w * 0.5 + 0.5;
+    if (suv.x < 0.0 || suv.x > 1.0 || suv.y < 0.0 || suv.y > 1.0) continue;
+    float sz = viewPos(suv, texture2D(tDepth, suv).x).z;
+    float range = smoothstep(0.0, 1.0, r / max(abs(P.z - sz), 1e-4));
+    occ += (sz >= S.z + bias * r ? 1.0 : 0.0) * range;
+  }
+  gl_FragColor = vec4(vec3(1.0 - occ / 16.0), 1.0);
+}`;
+const AO_BLUR = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tAO; uniform sampler2D tDepth; uniform vec2 res;
+${DEPTH_FN}
+void main(){
+  float z0 = linZ(texture2D(tDepth, vUv).x);
+  float s = 0.0, w = 0.0;
+  for (int x = -2; x < 2; x++) for (int y = -2; y < 2; y++) {
+    vec2 o = (vec2(float(x), float(y)) + 0.5) / res;
+    float z = linZ(texture2D(tDepth, vUv + o).x);
+    float k = 1.0 / (1.0 + abs(z - z0) * 40.0 / z0);
+    s += texture2D(tAO, vUv + o).r * k; w += k;
+  }
+  gl_FragColor = vec4(vec3(s / w), 1.0);
+}`;
+// FXAA 3.11-style (opt-in, QUALITY.fxaa): smooths the ink lines and the edges of the world after the grade.
+const FXAA_FRAG = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tColor; uniform vec2 res;
+float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+void main(){
+  vec2 px = 1.0 / res;
+  vec3 cM = texture2D(tColor, vUv).rgb;
+  float lM = lum(cM), lN = lum(texture2D(tColor, vUv + vec2(0.0, px.y)).rgb), lS = lum(texture2D(tColor, vUv - vec2(0.0, px.y)).rgb);
+  float lE = lum(texture2D(tColor, vUv + vec2(px.x, 0.0)).rgb), lW = lum(texture2D(tColor, vUv - vec2(px.x, 0.0)).rgb);
+  float lNW = lum(texture2D(tColor, vUv + vec2(-px.x, px.y)).rgb), lNE = lum(texture2D(tColor, vUv + px).rgb);
+  float lSW = lum(texture2D(tColor, vUv - px).rgb), lSE = lum(texture2D(tColor, vUv + vec2(px.x, -px.y)).rgb);
+  float mn = min(lM, min(min(lN, lS), min(lE, lW))), mx = max(lM, max(max(lN, lS), max(lE, lW)));
+  float range = mx - mn;
+  if (range < max(0.0312, mx * 0.125)) { gl_FragColor = vec4(cM, 1.0); return; }
+  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));
+  float red = max((lNW + lNE + lSW + lSE) * 0.03125, 1.0 / 128.0);
+  float rcp = 1.0 / (min(abs(dir.x), abs(dir.y)) + red);
+  dir = clamp(dir * rcp, -8.0, 8.0) * px;
+  vec3 A = 0.5 * (texture2D(tColor, vUv + dir * (1.0 / 3.0 - 0.5)).rgb + texture2D(tColor, vUv + dir * (2.0 / 3.0 - 0.5)).rgb);
+  vec3 B = A * 0.5 + 0.25 * (texture2D(tColor, vUv - dir * 0.5).rgb + texture2D(tColor, vUv + dir * 0.5).rgb);
+  float lB = lum(B);
+  gl_FragColor = vec4((lB < mn || lB > mx) ? A : B, 1.0);
 }`;
 
 const COMP_FRAG = `
@@ -138,15 +213,17 @@ void main(){
 }`;
 
 export class Post {
-  constructor(renderer, W, H) {
-    this.r = renderer; this.W = W; this.H = H;
+  // q (the story's QUALITY): { msaa: 4 (multisampled world + characters), ao: { strength, radius }, fxaa: true }
+  constructor(renderer, W, H, q = {}) {
+    this.r = renderer; this.W = W; this.H = H; this.q = q;
+    const ms = q.msaa || 0;
     const mk = (depth) => {
-      const rt = new THREE.WebGLRenderTarget(W, H, { samples: depth ? 0 : 0, type: THREE.HalfFloatType });
+      const rt = new THREE.WebGLRenderTarget(W, H, { samples: depth ? ms : 0, type: THREE.HalfFloatType });
       if (depth) { rt.depthTexture = new THREE.DepthTexture(W, H); rt.depthTexture.type = THREE.UnsignedIntType; }
       return rt;
     };
-    this.rtWorld = mk(true); this.rtNormal = mk(true); this.rtInk = mk(false); this.rtLens = mk(false);
-    this.rtChars = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+    this.rtWorld = mk(true); this.rtNormal = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }); this.rtNormal.depthTexture = new THREE.DepthTexture(W, H); this.rtNormal.depthTexture.type = THREE.UnsignedIntType; this.rtInk = mk(false); this.rtLens = mk(false);
+    this.rtChars = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: ms });
     this.rtChars.depthTexture = new THREE.DepthTexture(W, H); this.rtChars.depthTexture.type = THREE.UnsignedIntType;
     this.rtComp = mk(false);
     // bloom chain: W/4 ... W/64 (two targets per level: blur across, then down)
@@ -154,6 +231,13 @@ export class Post {
       const t = () => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }); return { w, h, a: t(), b: t() }; });
     this.normalMat = new THREE.MeshNormalMaterial();
     this.depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });
+    this.hiddenMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false, visible: false });
+    this._cut = new WeakMap(); this._cutN = new WeakMap();
+    this.cutNormal = m => { let d = this._cutN.get(m); if (!d) { d = new THREE.ShaderMaterial({ side: m.side, uniforms: { map: { value: m.map }, alphaTest: { value: m.alphaTest } },
+      vertexShader: 'varying vec3 vN; varying vec2 vUv; void main(){ vUv = uv; vN = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; uniform float alphaTest; varying vec3 vN; varying vec2 vUv; void main(){ if (texture2D(map, vUv).a < alphaTest) discard; vec3 n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0); gl_FragColor = vec4(n * 0.5 + 0.5, 1.0); }' }); this._cutN.set(m, d); }
+      d.uniforms.map.value = m.map; return d; };
+    this.cutDepth = m => { let d = this._cut.get(m); if (!d) { d = new THREE.MeshBasicMaterial({ map: m.map, alphaMap: m.alphaMap, alphaTest: m.alphaTest, side: m.side, colorWrite: false }); this._cut.set(m, d); } d.map = m.map; return d; };
     this.fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const quad = (frag, uniforms) => {
       const m = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false });
@@ -165,7 +249,24 @@ export class Post {
       near: { value: .1 }, far: { value: 400 }, inkColor: { value: new THREE.Color('#0b0a0c') },
       inkNear: { value: 3.4 * W / 1080 }, inkFar: { value: 2.2 * W / 1080 }, inkStrength: { value: .95 },
       depthThresh: { value: .022 }, normalThresh: { value: .3 }, fogInk: { value: .45 },
+      tAO: { value: null }, aoStrength: { value: 0 },
     });
+    if (q.ao) {
+      const kernel = []; let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      for (let i = 0; i < 16; i++) {
+        const v = new THREE.Vector3(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * .85 + .15).normalize();
+        const k = i / 16; v.multiplyScalar(.1 + .9 * k * k);                 // more samples close to the point
+        kernel.push(v);
+      }
+      this.rtAO = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false }); this.rtAO2 = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
+      this.ao = quad(AO_FRAG, { tDepth: { value: null }, tNormal: { value: null }, res: { value: res }, proj: { value: new THREE.Matrix4() }, projInv: { value: new THREE.Matrix4() },
+        radius: { value: q.ao.radius ?? .35 }, bias: { value: .04 }, kernel: { value: kernel } });
+      this.aoBlur = quad(AO_BLUR, { tAO: { value: null }, tDepth: { value: null }, res: { value: res }, near: { value: .1 }, far: { value: 400 } });
+    }
+    if (q.fxaa) {
+      this.rtFinal = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
+      this.fxaa = quad(FXAA_FRAG, { tColor: { value: null }, res: { value: res } });
+    }
     this.lens = quad(LENS_FRAG, {
       tColor: { value: null }, tDepth: { value: null }, res: { value: res }, near: { value: .1 }, far: { value: 400 },
       focus: { value: 5 }, cocMax: { value: 0 }, range: { value: 6 },
@@ -189,17 +290,44 @@ export class Post {
     r.setRenderTarget(this.rtWorld); r.clear(); r.render(scene, cam);
     so.forEach(o => { o.visible = false; });
     const bg = scene.background; scene.background = null; const fog = scene.fog; scene.fog = null;
-    scene.overrideMaterial = this.normalMat;
+    // Transparent things (smoke, stink wisps, glows) and cut-out cards (a T-shirt, leaves) must not count as solid in the
+    // two helper passes: with a plain override material their whole quad would be drawn, the ink pass would outline the
+    // quad's edges (straight lines across the wall) and the quad would hide any character behind it.
+    // So: transparent -> left out of both; cut-out -> drawn with its own alpha in both (normals and depth).
+    const swap = [];
+    scene.traverseVisible(o => {
+      if (!o.isMesh || !o.layers.isEnabled(0) || Array.isArray(o.material)) return;
+      const m = o.material; if (m.transparent) swap.push([o, m, null, null]);
+      else if (m.alphaTest > 0 && (m.map || m.alphaMap)) swap.push([o, m, null, this.cutDepth(m)]);
+    });
+    const opaque = [], other = [];
+    scene.traverseVisible(o => { if (!o.material || !o.layers.isEnabled(0) || swap.some(x => x[0] === o)) return; (o.isMesh ? opaque : other).push([o, o.material]); });
+    // normal pass: opaque -> normal material, cut-outs -> normals with their own alpha, transparent -> left out
+    opaque.forEach(([o, m]) => { o.material = Array.isArray(m) ? m.map(() => this.normalMat) : this.normalMat; });
+    swap.forEach(([o, m, n, d]) => { if (d) o.material = this.cutNormal(m); else o.visible = false; });
     r.setRenderTarget(this.rtNormal); r.setClearColor(0x8080ff, 1); r.clear(); r.render(scene, cam);
     // characters: depth of the world first (no colour), then layer 1 on a transparent target
-    scene.overrideMaterial = this.depthOnly;
+    scene.overrideMaterial = null;
+    opaque.forEach(([o, m]) => { o.material = Array.isArray(m) ? m.map(() => this.depthOnly) : this.depthOnly; }); other.forEach(([o]) => { o.visible = false; });
+    swap.forEach(([o, m, n, d]) => { if (d) { o.visible = true; o.material = d; } });
     r.setRenderTarget(this.rtChars); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, cam);
-    scene.overrideMaterial = null; scene.fog = fog;
+    opaque.forEach(([o, m]) => { o.material = m; }); other.forEach(([o]) => { o.visible = true; }); swap.forEach(([o, m]) => { o.material = m; o.visible = true; });
+    scene.fog = fog;
     cam.layers.set(1); r.autoClear = false; r.render(scene, cam); r.autoClear = true; cam.layers.set(0);
     scene.background = bg; r.setClearColor(0x000000, 1);
     so.forEach((o, i) => { o.visible = was[i]; });
 
     const iu = this.ink.m.uniforms;
+    if (this.ao) {
+      const au = this.ao.m.uniforms;
+      au.tDepth.value = this.rtWorld.depthTexture; au.tNormal.value = this.rtNormal.texture;
+      au.proj.value.copy(cam.projectionMatrix); au.projInv.value.copy(cam.projectionMatrixInverse);
+      if (look.aoRadius != null) au.radius.value = look.aoRadius;
+      r.setRenderTarget(this.rtAO); r.render(this.ao.s, this.fsCam);
+      const bu2 = this.aoBlur.m.uniforms; bu2.tAO.value = this.rtAO.texture; bu2.tDepth.value = this.rtWorld.depthTexture; bu2.near.value = cam.near; bu2.far.value = cam.far;
+      r.setRenderTarget(this.rtAO2); r.render(this.aoBlur.s, this.fsCam);
+      iu.tAO.value = this.rtAO2.texture; iu.aoStrength.value = look.ao ?? this.q.ao.strength ?? .8;
+    }
     iu.tColor.value = this.rtWorld.texture; iu.tDepth.value = this.rtWorld.depthTexture; iu.tNormal.value = this.rtNormal.texture;
     iu.near.value = cam.near; iu.far.value = cam.far;
     if (look.ink != null) iu.inkStrength.value = look.ink;
@@ -230,6 +358,10 @@ export class Post {
     fu.contrast.value = look.contrast ?? 1.06; fu.gamma.value = look.gamma ?? 1;
     const L = look.lift ?? [.055, .045, .09]; fu.lift.value.set(...L);
     const T = look.tint ?? [1, 1, 1]; fu.tint.value.set(...T);
-    r.setRenderTarget(null); r.render(this.final.s, this.fsCam);
+    if (this.fxaa) {
+      r.setRenderTarget(this.rtFinal); r.render(this.final.s, this.fsCam);
+      this.fxaa.m.uniforms.tColor.value = this.rtFinal.texture;
+      r.setRenderTarget(null); r.render(this.fxaa.s, this.fsCam);
+    } else { r.setRenderTarget(null); r.render(this.final.s, this.fsCam); }
   }
 }

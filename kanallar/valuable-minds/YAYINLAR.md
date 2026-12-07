@@ -30,3 +30,12 @@ Bu seri bu repoda henüz yok. Eklenecekse ayrı bir kanal profili gibi ele alın
 | v4 | Efektler duyulur seviyede, 28. ve 36. saniyedeki sesler düzeltildi |
 | v5 | Parlaklık referansa getirildi: parlaklık 35→45, karanlık alan %54→%24, siyah leke %12→%3 |
 | v6 | Açık sarı Lilita One altyazı. Yeni repoyla Mac'te render (2 dakika). Yayına giden hâl |
+
+## ELI5 serisi
+
+| Kod | Başlık | Durum | Link | Not |
+|---|---|---|---|---|
+| E01 | Why Your Shadow Sometimes Shrinks | 5 Aralık 2026 20:00 TSİ planlı | https://youtube.com/shorts/sWFeDKPstHc | v4: kırmızı roadster, tek renk farlar, "Valuable minds don't chase answers..." posteri. Sabit yorum yayından sonra yazılacak |
+| E16 | Survive Lightning, but Not an Outlet? | 4 Aralık 2026 20:00 TSİ planlı (6 Aralık'tan öne alındı) | https://youtube.com/shorts/CDvRSj1PbIs | Fırtınalı bahçe + mutfak, flashover, kilitlenen el, ses-kutuphanesi efektleri. Başlığı Abdullah seçti (Reddit sorusunun kısa hâli). Sabit yorum yayından sonra |
+| E07 | Is Unlimited Vacation a Trap? | 6 Aralık 2026 20:00 TSİ planlı (E16 ile yer değiştirdi) | https://youtube.com/shorts/FcC2fDFOZCY | Ofis seti, Berke duygulu ses (2. versiyon), ElevenLabs müzik "Office Antics" (22. sn plak cızırtısıyla kesilir), yeni ses kuralı (bed limiter, -14 LUFS). Sabit yorum yayından sonra: "Would you take unlimited vacation or a fixed number of days? Why?" |
+| E12 | One Sweaty T-Shirt Broke This Dog's Clock 🐶 | 7 Aralık 2026 20:00 TSİ planlı | https://youtube.com/shorts/aNheSDUCV4E | Poly Haven modelleriyle salon (ilk gerçek model kullanımı), Khronos ToyCar, kontrast kuralı. Başlığı Abdullah seçti (balina başlığı tarzı). Yapay zekâ beyanı Evet. Sabit yorum yayından sonra: "Does your dog know when you're coming home? What does it do?" |

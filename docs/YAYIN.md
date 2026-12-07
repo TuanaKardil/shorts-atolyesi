@@ -19,3 +19,11 @@ Yükleme, zamanlama, açıklama ve yorum kanal sahibinin hesabında yapılır. A
 - Yükleme penceresinde Escape tuşu pencereyi kapatır. Video kaybolmaz, taslak olarak kalır: İçerik listesinden açıp devam edin.
 - Planlı bir videonun dosyasını değiştirmek için YouTube dosya değiştirmeye izin vermez: eskisini silip yenisini aynı başlık, açıklama ve saatle yeniden yüklemek gerekir. Silme geri alınamaz; önce kanal sahibine sorun.
 - Açıklamada "Perelman's classic" tekil yazılır.
+
+## E12'den (7 Aralık 2026)
+- Valuable Minds, Chrome'da **ayrı bir Google hesabında**. Studio "izniniz yok" derse: avatar → Hesap değiştir → Valuable Minds. Kanal ID: `UCH-NO-zXqzd4f9X_nHKsD_Q`.
+- Claude tarayıcıya en fazla 3,8 MB dosya verebiliyor; video dosyasını Studio'da **Dosya seç** ile Abdullah seçer, gerisini (başlık, açıklama, ayarlar, planlama) Claude yapar.
+- Açıklamada son hashtag'i yazınca öneri listesi açılır; yanlış tıklanırsa `#shorts` `#shortsviral` olur. Son hashtag'den sonra boşluk bırak ve metni kontrol et.
+- Saat alanına yazınca Enter işe yaramıyor; alanın dışına tıkla, sonra saati kontrol et.
+- Yapay zekâ beyanı: anlatıcı klon ses olduğu için "Evet".
+- Sabit yorum ancak video yayına girince yazılabiliyor: yayın saatinden 5 dk sonrasına hatırlatma kur.
