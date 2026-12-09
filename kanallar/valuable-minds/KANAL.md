@@ -97,8 +97,9 @@ Sabitlenmiş yorum, izleyiciyi denemeye çağırır. Örnek (F04):
 Yükleme, zamanlama ve yorum Abdullah onay verdikten sonra yapılır (`docs/YAYIN.md`).
 
 ## Tuana'nın kalıcı kuralları (Aralık 2026, tarih ve gizem serisi)
+- **Güçlü hook (ilk 2 saniye):** Balina videosu (N01) en çok bu yüzden tuttu. İlk cümle hikayenin en şaşırtıcı gerçeğini doğrudan söyler ("A humpback whale swallowed a kayaker..."), giriş veya bağlam ilk cümleye girmez. İlk karede (t=0) o anın görüntüsü vardır: hikayenin doruk anından bir "flash-forward" (balinanın ağzı kapanırken). İlk cümle 2,5 saniyeyi geçmez, ilk 2 saniyede en az bir kesme olur.
 
-Her yeni videoda geçerli. Kanal artık tarih ve gizem hikâyeleri yapıyor; anlatıcı ElevenLabs'teki kanalın kendi sesi "Berke", model Eleven v4 (Wow! sinyalinden itibaren; önceki iki videoda Pauly). N07'den itibaren canlı ve karakterli okuma: Stability %30, Similarity %75, Clone strength 0, metinde duygu etiketleri ([excited], [curious], [mischievously], [laughs], [amused] gibi; etiketler voice/script.txt'e yazılmaz). Hızlandırma ×1,25.
+Her yeni videoda geçerli. Kanal artık tarih ve gizem hikâyeleri yapıyor; anlatıcı ElevenLabs'teki kanalın kendi sesi "Berke", model Eleven v4 (Wow! sinyalinden itibaren; önceki iki videoda Pauly). N07'den itibaren canlı ve karakterli okuma: Stability %30, Similarity %75, Clone strength 0, metinde duygu etiketleri ([excited], [curious], [mischievously], [laughs], [amused] gibi; etiketler voice/script.txt'e yazılmaz). Hızlandırma ×1,25. **Not (9 Aralık 2026):** ses ayarı ve etiketler için `docs/ABDULLAH_KURALLARI.md` daha yenidir ve önceliklidir: Stability %12, `[whispers]` yok, hızlandırma ×1,20, final render `bash scripts/render.sh <hikâye> 3`.
 
 - **Hikâye seçimi:** gizemli, "vay be" dedirten, merak uyandıran hikâyeler önce.
 - **Sıkıcı olmasın:** yaklaşık 1,2–2 sn'de bir yeni görüntü; bir sahnede, belgede ya da boş manzarada uzun durulmaz. Her planda hareket eden karakterler.
