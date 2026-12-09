@@ -1,0 +1,669 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.06,
+   "end": 0.29
+  },
+  {
+   "word": "man's",
+   "start": 0.29,
+   "end": 0.53
+  },
+  {
+   "word": "pen",
+   "start": 0.66,
+   "end": 0.86
+  },
+  {
+   "word": "just",
+   "start": 0.86,
+   "end": 0.93
+  },
+  {
+   "word": "exploded",
+   "start": 0.93,
+   "end": 1.82
+  },
+  {
+   "word": "in",
+   "start": 1.82,
+   "end": 1.94
+  },
+  {
+   "word": "his",
+   "start": 1.94,
+   "end": 2.14
+  },
+  {
+   "word": "shirt",
+   "start": 2.14,
+   "end": 2.37
+  },
+  {
+   "word": "pocket.",
+   "start": 2.37,
+   "end": 2.79
+  },
+  {
+   "word": "Why?",
+   "start": 3.33,
+   "end": 3.77
+  },
+  {
+   "word": "A",
+   "start": 4.21,
+   "end": 4.33
+  },
+  {
+   "word": "pen",
+   "start": 4.4,
+   "end": 4.58
+  },
+  {
+   "word": "is",
+   "start": 4.58,
+   "end": 4.72
+  },
+  {
+   "word": "a",
+   "start": 4.72,
+   "end": 4.85
+  },
+  {
+   "word": "tube",
+   "start": 4.85,
+   "end": 4.98
+  },
+  {
+   "word": "of",
+   "start": 5.03,
+   "end": 5.23
+  },
+  {
+   "word": "ink",
+   "start": 5.23,
+   "end": 5.42
+  },
+  {
+   "word": "with",
+   "start": 5.48,
+   "end": 5.61
+  },
+  {
+   "word": "a",
+   "start": 5.61,
+   "end": 5.78
+  },
+  {
+   "word": "hole",
+   "start": 5.83,
+   "end": 6.09
+  },
+  {
+   "word": "at",
+   "start": 6.09,
+   "end": 6.29
+  },
+  {
+   "word": "the",
+   "start": 6.29,
+   "end": 6.48
+  },
+  {
+   "word": "end.",
+   "start": 6.55,
+   "end": 6.74
+  },
+  {
+   "word": "So",
+   "start": 7.31,
+   "end": 7.78
+  },
+  {
+   "word": "why",
+   "start": 7.78,
+   "end": 7.87
+  },
+  {
+   "word": "doesn't",
+   "start": 7.87,
+   "end": 7.98
+  },
+  {
+   "word": "the",
+   "start": 7.98,
+   "end": 8.13
+  },
+  {
+   "word": "ink",
+   "start": 8.13,
+   "end": 8.34
+  },
+  {
+   "word": "just",
+   "start": 8.34,
+   "end": 8.55
+  },
+  {
+   "word": "run",
+   "start": 8.61,
+   "end": 8.81
+  },
+  {
+   "word": "out?",
+   "start": 8.81,
+   "end": 9.06
+  },
+  {
+   "word": "Because",
+   "start": 9.51,
+   "end": 10.17
+  },
+  {
+   "word": "pen",
+   "start": 10.17,
+   "end": 10.34
+  },
+  {
+   "word": "ink",
+   "start": 10.34,
+   "end": 10.52
+  },
+  {
+   "word": "is",
+   "start": 10.52,
+   "end": 10.68
+  },
+  {
+   "word": "not",
+   "start": 10.68,
+   "end": 10.91
+  },
+  {
+   "word": "like",
+   "start": 10.91,
+   "end": 11.19
+  },
+  {
+   "word": "water.",
+   "start": 11.19,
+   "end": 11.62
+  },
+  {
+   "word": "It's",
+   "start": 11.99,
+   "end": 12.16
+  },
+  {
+   "word": "thick,",
+   "start": 12.34,
+   "end": 12.52
+  },
+  {
+   "word": "like",
+   "start": 12.77,
+   "end": 12.91
+  },
+  {
+   "word": "toothpaste.",
+   "start": 12.98,
+   "end": 13.41
+  },
+  {
+   "word": "About",
+   "start": 13.97,
+   "end": 14.72
+  },
+  {
+   "word": "ten",
+   "start": 14.79,
+   "end": 14.92
+  },
+  {
+   "word": "thousand",
+   "start": 14.92,
+   "end": 15.28
+  },
+  {
+   "word": "times",
+   "start": 15.28,
+   "end": 15.44
+  },
+  {
+   "word": "thicker",
+   "start": 15.44,
+   "end": 15.82
+  },
+  {
+   "word": "than",
+   "start": 15.82,
+   "end": 15.97
+  },
+  {
+   "word": "water.",
+   "start": 15.97,
+   "end": 16.45
+  },
+  {
+   "word": "And",
+   "start": 17.0,
+   "end": 17.2
+  },
+  {
+   "word": "the",
+   "start": 17.3,
+   "end": 17.63
+  },
+  {
+   "word": "tiny",
+   "start": 17.63,
+   "end": 17.88
+  },
+  {
+   "word": "ball",
+   "start": 17.88,
+   "end": 18.08
+  },
+  {
+   "word": "at",
+   "start": 18.25,
+   "end": 18.41
+  },
+  {
+   "word": "the",
+   "start": 18.57,
+   "end": 18.67
+  },
+  {
+   "word": "tip",
+   "start": 18.72,
+   "end": 18.96
+  },
+  {
+   "word": "fits",
+   "start": 18.96,
+   "end": 19.24
+  },
+  {
+   "word": "so",
+   "start": 19.33,
+   "end": 19.58
+  },
+  {
+   "word": "tight,",
+   "start": 19.85,
+   "end": 19.95
+  },
+  {
+   "word": "the",
+   "start": 20.03,
+   "end": 20.28
+  },
+  {
+   "word": "ink",
+   "start": 20.38,
+   "end": 20.55
+  },
+  {
+   "word": "can't",
+   "start": 20.55,
+   "end": 20.65
+  },
+  {
+   "word": "get",
+   "start": 20.65,
+   "end": 20.76
+  },
+  {
+   "word": "past.",
+   "start": 20.9,
+   "end": 21.09
+  },
+  {
+   "word": "When",
+   "start": 21.78,
+   "end": 22.04
+  },
+  {
+   "word": "you",
+   "start": 22.04,
+   "end": 22.24
+  },
+  {
+   "word": "write,",
+   "start": 22.24,
+   "end": 22.39
+  },
+  {
+   "word": "the",
+   "start": 22.69,
+   "end": 22.83
+  },
+  {
+   "word": "ball",
+   "start": 22.83,
+   "end": 23.1
+  },
+  {
+   "word": "rolls",
+   "start": 23.1,
+   "end": 23.39
+  },
+  {
+   "word": "and",
+   "start": 23.39,
+   "end": 23.67
+  },
+  {
+   "word": "leaves",
+   "start": 23.67,
+   "end": 23.94
+  },
+  {
+   "word": "a",
+   "start": 23.94,
+   "end": 24.1
+  },
+  {
+   "word": "thin",
+   "start": 24.23,
+   "end": 24.32
+  },
+  {
+   "word": "line",
+   "start": 24.32,
+   "end": 24.48
+  },
+  {
+   "word": "on",
+   "start": 24.48,
+   "end": 24.74
+  },
+  {
+   "word": "the",
+   "start": 24.74,
+   "end": 24.99
+  },
+  {
+   "word": "paper.",
+   "start": 24.99,
+   "end": 25.17
+  },
+  {
+   "word": "But",
+   "start": 25.75,
+   "end": 25.94
+  },
+  {
+   "word": "if",
+   "start": 25.99,
+   "end": 26.13
+  },
+  {
+   "word": "the",
+   "start": 26.13,
+   "end": 26.33
+  },
+  {
+   "word": "pen",
+   "start": 26.33,
+   "end": 26.57
+  },
+  {
+   "word": "gets",
+   "start": 26.63,
+   "end": 26.94
+  },
+  {
+   "word": "warm,",
+   "start": 26.94,
+   "end": 27.09
+  },
+  {
+   "word": "like",
+   "start": 27.09,
+   "end": 27.21
+  },
+  {
+   "word": "in",
+   "start": 27.3,
+   "end": 27.51
+  },
+  {
+   "word": "a",
+   "start": 27.54,
+   "end": 27.83
+  },
+  {
+   "word": "shirt",
+   "start": 27.83,
+   "end": 28.1
+  },
+  {
+   "word": "pocket",
+   "start": 28.18,
+   "end": 28.58
+  },
+  {
+   "word": "all",
+   "start": 28.58,
+   "end": 28.78
+  },
+  {
+   "word": "day,",
+   "start": 28.78,
+   "end": 28.93
+  },
+  {
+   "word": "the",
+   "start": 29.22,
+   "end": 29.51
+  },
+  {
+   "word": "ink",
+   "start": 29.51,
+   "end": 29.66
+  },
+  {
+   "word": "gets",
+   "start": 29.77,
+   "end": 29.91
+  },
+  {
+   "word": "runny.",
+   "start": 29.98,
+   "end": 30.35
+  },
+  {
+   "word": "Now",
+   "start": 30.76,
+   "end": 31.03
+  },
+  {
+   "word": "the",
+   "start": 31.03,
+   "end": 31.19
+  },
+  {
+   "word": "crazy",
+   "start": 31.19,
+   "end": 31.9
+  },
+  {
+   "word": "part.",
+   "start": 31.9,
+   "end": 32.16
+  },
+  {
+   "word": "In",
+   "start": 32.6,
+   "end": 32.75
+  },
+  {
+   "word": "World",
+   "start": 32.75,
+   "end": 32.87
+  },
+  {
+   "word": "War",
+   "start": 32.87,
+   "end": 32.98
+  },
+  {
+   "word": "Two,",
+   "start": 32.98,
+   "end": 33.09
+  },
+  {
+   "word": "pilots",
+   "start": 33.09,
+   "end": 33.51
+  },
+  {
+   "word": "had",
+   "start": 33.51,
+   "end": 33.68
+  },
+  {
+   "word": "the",
+   "start": 33.79,
+   "end": 34.14
+  },
+  {
+   "word": "opposite",
+   "start": 34.2,
+   "end": 34.93
+  },
+  {
+   "word": "problem.",
+   "start": 34.93,
+   "end": 35.43
+  },
+  {
+   "word": "Their",
+   "start": 35.93,
+   "end": 36.3
+  },
+  {
+   "word": "old",
+   "start": 36.3,
+   "end": 36.66
+  },
+  {
+   "word": "pens",
+   "start": 36.66,
+   "end": 36.81
+  },
+  {
+   "word": "leaked",
+   "start": 36.81,
+   "end": 36.97
+  },
+  {
+   "word": "up",
+   "start": 36.97,
+   "end": 37.18
+  },
+  {
+   "word": "in",
+   "start": 37.27,
+   "end": 37.4
+  },
+  {
+   "word": "the",
+   "start": 37.42,
+   "end": 37.68
+  },
+  {
+   "word": "sky.",
+   "start": 37.79,
+   "end": 38.06
+  },
+  {
+   "word": "So",
+   "start": 38.51,
+   "end": 38.62
+  },
+  {
+   "word": "the",
+   "start": 38.62,
+   "end": 38.75
+  },
+  {
+   "word": "British",
+   "start": 38.75,
+   "end": 39.15
+  },
+  {
+   "word": "Air",
+   "start": 39.15,
+   "end": 39.34
+  },
+  {
+   "word": "Force",
+   "start": 39.4,
+   "end": 39.61
+  },
+  {
+   "word": "bought",
+   "start": 39.7,
+   "end": 39.85
+  },
+  {
+   "word": "thirty",
+   "start": 40.08,
+   "end": 40.5
+  },
+  {
+   "word": "thousand",
+   "start": 40.63,
+   "end": 40.93
+  },
+  {
+   "word": "of",
+   "start": 40.93,
+   "end": 41.15
+  },
+  {
+   "word": "these",
+   "start": 41.15,
+   "end": 41.4
+  },
+  {
+   "word": "pens.",
+   "start": 41.48,
+   "end": 41.87
+  },
+  {
+   "word": "That's",
+   "start": 42.23,
+   "end": 42.46
+  },
+  {
+   "word": "how",
+   "start": 42.46,
+   "end": 42.74
+  },
+  {
+   "word": "this",
+   "start": 42.74,
+   "end": 42.93
+  },
+  {
+   "word": "pen",
+   "start": 43.03,
+   "end": 43.15
+  },
+  {
+   "word": "got",
+   "start": 43.15,
+   "end": 43.27
+  },
+  {
+   "word": "famous.",
+   "start": 43.27,
+   "end": 43.87
+  }
+ ]
+}

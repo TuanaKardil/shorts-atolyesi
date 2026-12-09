@@ -1,0 +1,559 @@
+{
+ "words": [
+  {
+   "word": "Water",
+   "start": 0.13,
+   "end": 0.76
+  },
+  {
+   "word": "can't",
+   "start": 0.81,
+   "end": 1.28
+  },
+  {
+   "word": "get",
+   "start": 1.28,
+   "end": 1.41
+  },
+  {
+   "word": "hotter",
+   "start": 1.41,
+   "end": 1.9
+  },
+  {
+   "word": "than",
+   "start": 1.9,
+   "end": 2.35
+  },
+  {
+   "word": "two",
+   "start": 2.35,
+   "end": 2.54
+  },
+  {
+   "word": "hundred",
+   "start": 2.57,
+   "end": 2.66
+  },
+  {
+   "word": "twelve",
+   "start": 2.66,
+   "end": 2.74
+  },
+  {
+   "word": "degrees.",
+   "start": 2.74,
+   "end": 2.89
+  },
+  {
+   "word": "Heat",
+   "start": 3.46,
+   "end": 3.71
+  },
+  {
+   "word": "it",
+   "start": 3.71,
+   "end": 3.93
+  },
+  {
+   "word": "more,",
+   "start": 3.93,
+   "end": 4.01
+  },
+  {
+   "word": "and",
+   "start": 4.01,
+   "end": 4.14
+  },
+  {
+   "word": "it",
+   "start": 4.14,
+   "end": 4.36
+  },
+  {
+   "word": "just",
+   "start": 4.36,
+   "end": 4.6
+  },
+  {
+   "word": "turns",
+   "start": 4.67,
+   "end": 4.92
+  },
+  {
+   "word": "to",
+   "start": 5.0,
+   "end": 5.16
+  },
+  {
+   "word": "steam.",
+   "start": 5.25,
+   "end": 5.55
+  },
+  {
+   "word": "Unless",
+   "start": 6.59,
+   "end": 8.72
+  },
+  {
+   "word": "you",
+   "start": 8.72,
+   "end": 8.84
+  },
+  {
+   "word": "change",
+   "start": 8.84,
+   "end": 9.05
+  },
+  {
+   "word": "the",
+   "start": 9.05,
+   "end": 9.3
+  },
+  {
+   "word": "air",
+   "start": 9.3,
+   "end": 9.57
+  },
+  {
+   "word": "above",
+   "start": 9.61,
+   "end": 10.43
+  },
+  {
+   "word": "it.",
+   "start": 10.43,
+   "end": 10.8
+  },
+  {
+   "word": "On",
+   "start": 10.84,
+   "end": 11.0
+  },
+  {
+   "word": "top",
+   "start": 11.0,
+   "end": 11.12
+  },
+  {
+   "word": "of",
+   "start": 11.12,
+   "end": 11.22
+  },
+  {
+   "word": "Mount",
+   "start": 11.22,
+   "end": 11.34
+  },
+  {
+   "word": "Everest,",
+   "start": 11.34,
+   "end": 12.05
+  },
+  {
+   "word": "the",
+   "start": 12.05,
+   "end": 12.23
+  },
+  {
+   "word": "air",
+   "start": 12.23,
+   "end": 12.47
+  },
+  {
+   "word": "is",
+   "start": 12.47,
+   "end": 12.75
+  },
+  {
+   "word": "so",
+   "start": 12.75,
+   "end": 12.89
+  },
+  {
+   "word": "thin",
+   "start": 12.89,
+   "end": 13.09
+  },
+  {
+   "word": "that",
+   "start": 13.09,
+   "end": 13.36
+  },
+  {
+   "word": "water",
+   "start": 13.43,
+   "end": 13.85
+  },
+  {
+   "word": "boils",
+   "start": 13.85,
+   "end": 14.07
+  },
+  {
+   "word": "at",
+   "start": 14.43,
+   "end": 14.67
+  },
+  {
+   "word": "about",
+   "start": 14.75,
+   "end": 15.12
+  },
+  {
+   "word": "one",
+   "start": 15.12,
+   "end": 15.36
+  },
+  {
+   "word": "hundred",
+   "start": 15.42,
+   "end": 15.67
+  },
+  {
+   "word": "sixty",
+   "start": 15.67,
+   "end": 15.97
+  },
+  {
+   "word": "degrees.",
+   "start": 15.97,
+   "end": 16.09
+  },
+  {
+   "word": "It's",
+   "start": 16.45,
+   "end": 16.83
+  },
+  {
+   "word": "bubbling",
+   "start": 16.92,
+   "end": 17.19
+  },
+  {
+   "word": "like",
+   "start": 17.25,
+   "end": 17.45
+  },
+  {
+   "word": "crazy...",
+   "start": 17.45,
+   "end": 17.98
+  },
+  {
+   "word": "and",
+   "start": 18.79,
+   "end": 19.05
+  },
+  {
+   "word": "your",
+   "start": 19.05,
+   "end": 19.26
+  },
+  {
+   "word": "pasta",
+   "start": 19.26,
+   "end": 19.87
+  },
+  {
+   "word": "just",
+   "start": 19.98,
+   "end": 20.12
+  },
+  {
+   "word": "sits",
+   "start": 20.12,
+   "end": 20.29
+  },
+  {
+   "word": "there.",
+   "start": 20.29,
+   "end": 20.44
+  },
+  {
+   "word": "So",
+   "start": 21.0,
+   "end": 21.23
+  },
+  {
+   "word": "climbers",
+   "start": 21.28,
+   "end": 21.54
+  },
+  {
+   "word": "pack",
+   "start": 21.54,
+   "end": 21.73
+  },
+  {
+   "word": "a",
+   "start": 21.87,
+   "end": 22.13
+  },
+  {
+   "word": "pressure",
+   "start": 22.24,
+   "end": 22.81
+  },
+  {
+   "word": "cooker.",
+   "start": 22.81,
+   "end": 23.23
+  },
+  {
+   "word": "Lock",
+   "start": 23.65,
+   "end": 23.77
+  },
+  {
+   "word": "the",
+   "start": 23.8,
+   "end": 23.94
+  },
+  {
+   "word": "lid,",
+   "start": 23.94,
+   "end": 24.1
+  },
+  {
+   "word": "and",
+   "start": 24.14,
+   "end": 24.35
+  },
+  {
+   "word": "the",
+   "start": 24.35,
+   "end": 24.67
+  },
+  {
+   "word": "steam",
+   "start": 24.8,
+   "end": 25.06
+  },
+  {
+   "word": "can't",
+   "start": 25.06,
+   "end": 25.29
+  },
+  {
+   "word": "escape.",
+   "start": 25.29,
+   "end": 25.6
+  },
+  {
+   "word": "The",
+   "start": 25.6,
+   "end": 25.77
+  },
+  {
+   "word": "pressure",
+   "start": 25.77,
+   "end": 25.96
+  },
+  {
+   "word": "climbs,",
+   "start": 26.02,
+   "end": 26.2
+  },
+  {
+   "word": "and",
+   "start": 26.64,
+   "end": 26.73
+  },
+  {
+   "word": "so",
+   "start": 26.73,
+   "end": 26.88
+  },
+  {
+   "word": "does",
+   "start": 26.88,
+   "end": 27.08
+  },
+  {
+   "word": "the",
+   "start": 27.08,
+   "end": 27.29
+  },
+  {
+   "word": "boiling",
+   "start": 27.29,
+   "end": 27.81
+  },
+  {
+   "word": "point.",
+   "start": 27.81,
+   "end": 28.0
+  },
+  {
+   "word": "Back",
+   "start": 28.0,
+   "end": 28.27
+  },
+  {
+   "word": "home,",
+   "start": 28.34,
+   "end": 28.54
+  },
+  {
+   "word": "that",
+   "start": 28.64,
+   "end": 28.73
+  },
+  {
+   "word": "same",
+   "start": 28.73,
+   "end": 28.88
+  },
+  {
+   "word": "pot",
+   "start": 28.88,
+   "end": 29.02
+  },
+  {
+   "word": "hits",
+   "start": 29.02,
+   "end": 29.2
+  },
+  {
+   "word": "two",
+   "start": 29.3,
+   "end": 29.47
+  },
+  {
+   "word": "hundred",
+   "start": 29.52,
+   "end": 29.62
+  },
+  {
+   "word": "fifty",
+   "start": 29.62,
+   "end": 29.96
+  },
+  {
+   "word": "degrees.",
+   "start": 29.96,
+   "end": 30.19
+  },
+  {
+   "word": "That's",
+   "start": 30.56,
+   "end": 30.77
+  },
+  {
+   "word": "why",
+   "start": 30.77,
+   "end": 30.91
+  },
+  {
+   "word": "it",
+   "start": 30.91,
+   "end": 31.05
+  },
+  {
+   "word": "cooks",
+   "start": 31.05,
+   "end": 31.26
+  },
+  {
+   "word": "so",
+   "start": 31.26,
+   "end": 31.47
+  },
+  {
+   "word": "fast.",
+   "start": 31.53,
+   "end": 31.71
+  },
+  {
+   "word": "So",
+   "start": 32.21,
+   "end": 32.54
+  },
+  {
+   "word": "boiling",
+   "start": 32.54,
+   "end": 33.1
+  },
+  {
+   "word": "doesn't",
+   "start": 33.1,
+   "end": 33.37
+  },
+  {
+   "word": "mean",
+   "start": 33.37,
+   "end": 33.69
+  },
+  {
+   "word": "hot.",
+   "start": 33.69,
+   "end": 33.99
+  },
+  {
+   "word": "It",
+   "start": 34.4,
+   "end": 34.5
+  },
+  {
+   "word": "means",
+   "start": 34.5,
+   "end": 34.6
+  },
+  {
+   "word": "the",
+   "start": 34.6,
+   "end": 34.74
+  },
+  {
+   "word": "water",
+   "start": 34.74,
+   "end": 34.99
+  },
+  {
+   "word": "is",
+   "start": 34.99,
+   "end": 35.1
+  },
+  {
+   "word": "finally",
+   "start": 35.1,
+   "end": 36.0
+  },
+  {
+   "word": "pushing",
+   "start": 36.0,
+   "end": 36.38
+  },
+  {
+   "word": "back",
+   "start": 36.38,
+   "end": 36.51
+  },
+  {
+   "word": "as",
+   "start": 36.51,
+   "end": 36.62
+  },
+  {
+   "word": "hard",
+   "start": 37.06,
+   "end": 37.21
+  },
+  {
+   "word": "as",
+   "start": 37.21,
+   "end": 37.38
+  },
+  {
+   "word": "the",
+   "start": 37.38,
+   "end": 37.55
+  },
+  {
+   "word": "air.",
+   "start": 37.55,
+   "end": 37.76
+  }
+ ]
+}

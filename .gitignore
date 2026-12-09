@@ -8,3 +8,4 @@ stories/*/voice/raw*.wav
 *.mp4
 !ornek/*.mp4
 ref/
+*.bak

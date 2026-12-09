@@ -195,8 +195,8 @@ function buildUnder(scene) {
 
 // ---------------------------------------------------------------- CAST
 export const LOOK = {
-  son: { hat: 'cap', hatColor: '#c83a34', cloth: '#f08a24', pocket: true, hair: '#2a1e18', height: 1.76 },
-  dad: { hat: 'cap', hatColor: '#3a4a6a', cloth: '#3a6ab0', pocket: true, mustache: true, hair: '#6a6a6a', height: 1.78 },
+  son: { hat: 'policecap', hatColor: '#c83a34', cloth: '#f08a24', pocket: true, hair: '#2a1e18', height: 1.76 },
+  dad: { hat: 'policecap', hatColor: '#3a4a6a', cloth: '#3a6ab0', pocket: true, mustache: true, hair: '#6a6a6a', height: 1.78 },
 };
 
 // ---------------------------------------------------------------- CAMERA (a new picture every ~1.3 s)

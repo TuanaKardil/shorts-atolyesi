@@ -1,0 +1,489 @@
+{
+ "words": [
+  {
+   "word": "Lightning",
+   "start": 0.02,
+   "end": 0.48
+  },
+  {
+   "word": "packs",
+   "start": 0.48,
+   "end": 1.12
+  },
+  {
+   "word": "hundreds",
+   "start": 1.12,
+   "end": 1.59
+  },
+  {
+   "word": "of",
+   "start": 1.59,
+   "end": 1.7
+  },
+  {
+   "word": "millions",
+   "start": 1.7,
+   "end": 2.0
+  },
+  {
+   "word": "of",
+   "start": 2.0,
+   "end": 2.14
+  },
+  {
+   "word": "volts.",
+   "start": 2.14,
+   "end": 2.35
+  },
+  {
+   "word": "Your",
+   "start": 2.81,
+   "end": 2.95
+  },
+  {
+   "word": "wall",
+   "start": 2.95,
+   "end": 3.04
+  },
+  {
+   "word": "outlet?",
+   "start": 3.04,
+   "end": 3.47
+  },
+  {
+   "word": "One",
+   "start": 3.76,
+   "end": 3.91
+  },
+  {
+   "word": "hundred",
+   "start": 3.91,
+   "end": 4.04
+  },
+  {
+   "word": "twenty.",
+   "start": 4.04,
+   "end": 4.46
+  },
+  {
+   "word": "Yet",
+   "start": 4.73,
+   "end": 4.96
+  },
+  {
+   "word": "about",
+   "start": 5.02,
+   "end": 5.76
+  },
+  {
+   "word": "nine",
+   "start": 5.76,
+   "end": 6.04
+  },
+  {
+   "word": "in",
+   "start": 6.04,
+   "end": 6.2
+  },
+  {
+   "word": "ten",
+   "start": 6.2,
+   "end": 6.39
+  },
+  {
+   "word": "people",
+   "start": 6.44,
+   "end": 6.82
+  },
+  {
+   "word": "struck",
+   "start": 6.82,
+   "end": 6.92
+  },
+  {
+   "word": "by",
+   "start": 6.92,
+   "end": 7.03
+  },
+  {
+   "word": "lightning",
+   "start": 7.03,
+   "end": 7.35
+  },
+  {
+   "word": "survive,",
+   "start": 7.35,
+   "end": 7.66
+  },
+  {
+   "word": "and",
+   "start": 7.92,
+   "end": 8.04
+  },
+  {
+   "word": "an",
+   "start": 8.04,
+   "end": 8.18
+  },
+  {
+   "word": "outlet",
+   "start": 8.18,
+   "end": 8.51
+  },
+  {
+   "word": "can",
+   "start": 8.6,
+   "end": 8.82
+  },
+  {
+   "word": "still",
+   "start": 8.91,
+   "end": 9.12
+  },
+  {
+   "word": "kill.",
+   "start": 9.12,
+   "end": 9.39
+  },
+  {
+   "word": "How?",
+   "start": 9.72,
+   "end": 10.0
+  },
+  {
+   "word": "Lightning",
+   "start": 10.24,
+   "end": 10.61
+  },
+  {
+   "word": "is",
+   "start": 10.61,
+   "end": 10.86
+  },
+  {
+   "word": "so",
+   "start": 10.86,
+   "end": 11.12
+  },
+  {
+   "word": "fast",
+   "start": 11.12,
+   "end": 11.41
+  },
+  {
+   "word": "that",
+   "start": 11.55,
+   "end": 11.65
+  },
+  {
+   "word": "much",
+   "start": 11.65,
+   "end": 11.77
+  },
+  {
+   "word": "of",
+   "start": 11.77,
+   "end": 11.89
+  },
+  {
+   "word": "it",
+   "start": 11.89,
+   "end": 12.0
+  },
+  {
+   "word": "never",
+   "start": 12.0,
+   "end": 12.34
+  },
+  {
+   "word": "goes",
+   "start": 12.34,
+   "end": 12.53
+  },
+  {
+   "word": "inside",
+   "start": 12.53,
+   "end": 12.89
+  },
+  {
+   "word": "you.",
+   "start": 12.89,
+   "end": 13.21
+  },
+  {
+   "word": "It",
+   "start": 13.56,
+   "end": 13.73
+  },
+  {
+   "word": "races",
+   "start": 13.73,
+   "end": 13.94
+  },
+  {
+   "word": "over",
+   "start": 13.94,
+   "end": 14.07
+  },
+  {
+   "word": "your",
+   "start": 14.07,
+   "end": 14.23
+  },
+  {
+   "word": "skin",
+   "start": 14.23,
+   "end": 14.5
+  },
+  {
+   "word": "in",
+   "start": 14.56,
+   "end": 14.74
+  },
+  {
+   "word": "a",
+   "start": 14.74,
+   "end": 14.99
+  },
+  {
+   "word": "flash,",
+   "start": 14.99,
+   "end": 15.44
+  },
+  {
+   "word": "and",
+   "start": 15.66,
+   "end": 15.86
+  },
+  {
+   "word": "it's",
+   "start": 15.86,
+   "end": 16.04
+  },
+  {
+   "word": "gone",
+   "start": 16.04,
+   "end": 16.14
+  },
+  {
+   "word": "in",
+   "start": 16.14,
+   "end": 16.26
+  },
+  {
+   "word": "a",
+   "start": 16.26,
+   "end": 16.47
+  },
+  {
+   "word": "split",
+   "start": 16.56,
+   "end": 16.71
+  },
+  {
+   "word": "second.",
+   "start": 16.74,
+   "end": 16.93
+  },
+  {
+   "word": "The",
+   "start": 17.33,
+   "end": 17.45
+  },
+  {
+   "word": "outlet",
+   "start": 17.45,
+   "end": 17.99
+  },
+  {
+   "word": "is",
+   "start": 17.99,
+   "end": 18.11
+  },
+  {
+   "word": "weak,",
+   "start": 18.11,
+   "end": 18.33
+  },
+  {
+   "word": "but",
+   "start": 18.64,
+   "end": 18.72
+  },
+  {
+   "word": "patient.",
+   "start": 18.86,
+   "end": 19.15
+  },
+  {
+   "word": "Grab",
+   "start": 19.47,
+   "end": 19.66
+  },
+  {
+   "word": "a",
+   "start": 19.66,
+   "end": 19.83
+  },
+  {
+   "word": "live",
+   "start": 19.83,
+   "end": 19.98
+  },
+  {
+   "word": "wire,",
+   "start": 19.98,
+   "end": 20.15
+  },
+  {
+   "word": "and",
+   "start": 20.15,
+   "end": 20.32
+  },
+  {
+   "word": "the",
+   "start": 20.38,
+   "end": 20.57
+  },
+  {
+   "word": "current",
+   "start": 20.57,
+   "end": 20.98
+  },
+  {
+   "word": "locks",
+   "start": 20.98,
+   "end": 21.16
+  },
+  {
+   "word": "your",
+   "start": 21.18,
+   "end": 21.42
+  },
+  {
+   "word": "hand",
+   "start": 21.42,
+   "end": 21.64
+  },
+  {
+   "word": "shut.",
+   "start": 21.64,
+   "end": 21.84
+  },
+  {
+   "word": "You",
+   "start": 22.1,
+   "end": 22.2
+  },
+  {
+   "word": "can't",
+   "start": 22.35,
+   "end": 22.52
+  },
+  {
+   "word": "let",
+   "start": 22.52,
+   "end": 22.68
+  },
+  {
+   "word": "go.",
+   "start": 22.73,
+   "end": 22.91
+  },
+  {
+   "word": "And",
+   "start": 23.17,
+   "end": 23.42
+  },
+  {
+   "word": "a",
+   "start": 23.42,
+   "end": 23.71
+  },
+  {
+   "word": "small",
+   "start": 23.71,
+   "end": 23.93
+  },
+  {
+   "word": "current",
+   "start": 23.98,
+   "end": 24.09
+  },
+  {
+   "word": "that",
+   "start": 24.09,
+   "end": 24.25
+  },
+  {
+   "word": "just",
+   "start": 24.29,
+   "end": 24.59
+  },
+  {
+   "word": "won't",
+   "start": 24.72,
+   "end": 24.95
+  },
+  {
+   "word": "stop",
+   "start": 25.13,
+   "end": 25.29
+  },
+  {
+   "word": "can",
+   "start": 25.36,
+   "end": 25.49
+  },
+  {
+   "word": "stop",
+   "start": 25.55,
+   "end": 25.67
+  },
+  {
+   "word": "your",
+   "start": 25.67,
+   "end": 25.72
+  },
+  {
+   "word": "heart.",
+   "start": 25.77,
+   "end": 25.91
+  },
+  {
+   "word": "Lightning",
+   "start": 26.2,
+   "end": 26.49
+  },
+  {
+   "word": "hits",
+   "start": 26.49,
+   "end": 26.6
+  },
+  {
+   "word": "harder.",
+   "start": 26.6,
+   "end": 27.18
+  },
+  {
+   "word": "The",
+   "start": 27.45,
+   "end": 27.57
+  },
+  {
+   "word": "outlet",
+   "start": 27.57,
+   "end": 27.91
+  },
+  {
+   "word": "holds",
+   "start": 28.11,
+   "end": 28.27
+  },
+  {
+   "word": "on.",
+   "start": 28.27,
+   "end": 28.54
+  }
+ ]
+}

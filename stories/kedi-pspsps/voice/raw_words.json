@@ -1,0 +1,544 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.08,
+   "end": 0.22
+  },
+  {
+   "word": "woman",
+   "start": 0.22,
+   "end": 0.75
+  },
+  {
+   "word": "says",
+   "start": 1.76,
+   "end": 1.94
+  },
+  {
+   "word": "pspsps,",
+   "start": 2.07,
+   "end": 2.34
+  },
+  {
+   "word": "and",
+   "start": 2.34,
+   "end": 2.51
+  },
+  {
+   "word": "four",
+   "start": 2.51,
+   "end": 2.59
+  },
+  {
+   "word": "cats",
+   "start": 2.71,
+   "end": 2.83
+  },
+  {
+   "word": "come",
+   "start": 2.83,
+   "end": 2.94
+  },
+  {
+   "word": "running.",
+   "start": 2.94,
+   "end": 3.25
+  },
+  {
+   "word": "Did",
+   "start": 3.57,
+   "end": 3.73
+  },
+  {
+   "word": "she",
+   "start": 3.73,
+   "end": 3.84
+  },
+  {
+   "word": "ever",
+   "start": 3.84,
+   "end": 4.21
+  },
+  {
+   "word": "teach",
+   "start": 4.21,
+   "end": 4.66
+  },
+  {
+   "word": "them",
+   "start": 4.7,
+   "end": 4.96
+  },
+  {
+   "word": "that?",
+   "start": 4.96,
+   "end": 5.17
+  },
+  {
+   "word": "Probably",
+   "start": 5.48,
+   "end": 6.21
+  },
+  {
+   "word": "not.",
+   "start": 6.21,
+   "end": 6.46
+  },
+  {
+   "word": "Here's",
+   "start": 6.82,
+   "end": 7.01
+  },
+  {
+   "word": "the",
+   "start": 7.01,
+   "end": 7.26
+  },
+  {
+   "word": "trick.",
+   "start": 7.26,
+   "end": 7.52
+  },
+  {
+   "word": "Pspsps",
+   "start": 8.71,
+   "end": 8.83
+  },
+  {
+   "word": "is",
+   "start": 8.83,
+   "end": 9.06
+  },
+  {
+   "word": "a",
+   "start": 9.06,
+   "end": 9.3
+  },
+  {
+   "word": "noise",
+   "start": 9.3,
+   "end": 9.45
+  },
+  {
+   "word": "with",
+   "start": 9.48,
+   "end": 9.66
+  },
+  {
+   "word": "many",
+   "start": 9.66,
+   "end": 10.13
+  },
+  {
+   "word": "sounds",
+   "start": 10.13,
+   "end": 10.27
+  },
+  {
+   "word": "mixed",
+   "start": 10.27,
+   "end": 10.5
+  },
+  {
+   "word": "together.",
+   "start": 10.6,
+   "end": 10.97
+  },
+  {
+   "word": "It",
+   "start": 11.41,
+   "end": 11.51
+  },
+  {
+   "word": "cuts",
+   "start": 11.57,
+   "end": 11.81
+  },
+  {
+   "word": "through",
+   "start": 11.89,
+   "end": 12.05
+  },
+  {
+   "word": "other",
+   "start": 12.05,
+   "end": 12.38
+  },
+  {
+   "word": "noise,",
+   "start": 12.38,
+   "end": 12.55
+  },
+  {
+   "word": "and",
+   "start": 12.55,
+   "end": 12.74
+  },
+  {
+   "word": "it's",
+   "start": 12.81,
+   "end": 13.02
+  },
+  {
+   "word": "easy",
+   "start": 13.18,
+   "end": 13.51
+  },
+  {
+   "word": "to",
+   "start": 13.51,
+   "end": 13.66
+  },
+  {
+   "word": "tell",
+   "start": 13.66,
+   "end": 13.83
+  },
+  {
+   "word": "where",
+   "start": 13.83,
+   "end": 13.96
+  },
+  {
+   "word": "it",
+   "start": 13.96,
+   "end": 14.09
+  },
+  {
+   "word": "comes",
+   "start": 14.19,
+   "end": 14.41
+  },
+  {
+   "word": "from.",
+   "start": 14.48,
+   "end": 14.58
+  },
+  {
+   "word": "That's",
+   "start": 15.13,
+   "end": 15.29
+  },
+  {
+   "word": "why",
+   "start": 15.34,
+   "end": 15.5
+  },
+  {
+   "word": "some",
+   "start": 15.5,
+   "end": 15.77
+  },
+  {
+   "word": "trucks",
+   "start": 15.77,
+   "end": 16.05
+  },
+  {
+   "word": "backing",
+   "start": 16.13,
+   "end": 16.56
+  },
+  {
+   "word": "up",
+   "start": 16.61,
+   "end": 16.76
+  },
+  {
+   "word": "now",
+   "start": 16.76,
+   "end": 16.93
+  },
+  {
+   "word": "go",
+   "start": 16.93,
+   "end": 17.03
+  },
+  {
+   "word": "shh,",
+   "start": 17.03,
+   "end": 17.2
+  },
+  {
+   "word": "shh,",
+   "start": 17.37,
+   "end": 17.63
+  },
+  {
+   "word": "instead",
+   "start": 17.78,
+   "end": 18.41
+  },
+  {
+   "word": "of",
+   "start": 18.45,
+   "end": 18.57
+  },
+  {
+   "word": "beep,",
+   "start": 18.57,
+   "end": 18.77
+  },
+  {
+   "word": "beep.",
+   "start": 18.96,
+   "end": 19.48
+  },
+  {
+   "word": "And",
+   "start": 19.96,
+   "end": 20.2
+  },
+  {
+   "word": "it's",
+   "start": 20.2,
+   "end": 20.41
+  },
+  {
+   "word": "not",
+   "start": 20.41,
+   "end": 20.62
+  },
+  {
+   "word": "just",
+   "start": 20.62,
+   "end": 20.96
+  },
+  {
+   "word": "English.",
+   "start": 21.37,
+   "end": 21.98
+  },
+  {
+   "word": "People",
+   "start": 22.17,
+   "end": 22.43
+  },
+  {
+   "word": "say",
+   "start": 22.47,
+   "end": 22.61
+  },
+  {
+   "word": "kici",
+   "start": 22.61,
+   "end": 23.14
+  },
+  {
+   "word": "kici,",
+   "start": 23.14,
+   "end": 23.34
+  },
+  {
+   "word": "or",
+   "start": 23.34,
+   "end": 23.46
+  },
+  {
+   "word": "make",
+   "start": 23.52,
+   "end": 23.65
+  },
+  {
+   "word": "little",
+   "start": 23.65,
+   "end": 24.01
+  },
+  {
+   "word": "kissing",
+   "start": 24.01,
+   "end": 24.19
+  },
+  {
+   "word": "sounds.",
+   "start": 24.19,
+   "end": 24.39
+  },
+  {
+   "word": "Any",
+   "start": 25.04,
+   "end": 25.32
+  },
+  {
+   "word": "animal",
+   "start": 25.32,
+   "end": 25.6
+  },
+  {
+   "word": "with",
+   "start": 25.6,
+   "end": 25.71
+  },
+  {
+   "word": "ears",
+   "start": 25.71,
+   "end": 25.93
+  },
+  {
+   "word": "will",
+   "start": 25.95,
+   "end": 26.28
+  },
+  {
+   "word": "notice.",
+   "start": 26.28,
+   "end": 26.73
+  },
+  {
+   "word": "Then",
+   "start": 27.3,
+   "end": 27.55
+  },
+  {
+   "word": "the",
+   "start": 27.55,
+   "end": 27.76
+  },
+  {
+   "word": "cat",
+   "start": 27.76,
+   "end": 28.04
+  },
+  {
+   "word": "does",
+   "start": 28.04,
+   "end": 28.32
+  },
+  {
+   "word": "what",
+   "start": 28.32,
+   "end": 28.59
+  },
+  {
+   "word": "cats",
+   "start": 28.67,
+   "end": 28.96
+  },
+  {
+   "word": "do",
+   "start": 28.96,
+   "end": 29.22
+  },
+  {
+   "word": "best.",
+   "start": 29.22,
+   "end": 29.47
+  },
+  {
+   "word": "If",
+   "start": 30.03,
+   "end": 30.3
+  },
+  {
+   "word": "the",
+   "start": 30.3,
+   "end": 30.46
+  },
+  {
+   "word": "sound",
+   "start": 30.46,
+   "end": 30.61
+  },
+  {
+   "word": "comes",
+   "start": 30.61,
+   "end": 30.72
+  },
+  {
+   "word": "before",
+   "start": 30.72,
+   "end": 31.3
+  },
+  {
+   "word": "food",
+   "start": 31.4,
+   "end": 31.52
+  },
+  {
+   "word": "or",
+   "start": 31.52,
+   "end": 31.66
+  },
+  {
+   "word": "pets,",
+   "start": 31.66,
+   "end": 31.83
+  },
+  {
+   "word": "it",
+   "start": 31.93,
+   "end": 32.61
+  },
+  {
+   "word": "learns",
+   "start": 32.61,
+   "end": 32.81
+  },
+  {
+   "word": "that",
+   "start": 32.81,
+   "end": 33.17
+  },
+  {
+   "word": "for",
+   "start": 33.33,
+   "end": 33.48
+  },
+  {
+   "word": "life.",
+   "start": 33.48,
+   "end": 33.71
+  },
+  {
+   "word": "One",
+   "start": 34.29,
+   "end": 34.52
+  },
+  {
+   "word": "owner",
+   "start": 34.52,
+   "end": 34.94
+  },
+  {
+   "word": "says",
+   "start": 34.94,
+   "end": 35.15
+  },
+  {
+   "word": "her",
+   "start": 35.15,
+   "end": 35.37
+  },
+  {
+   "word": "cat's",
+   "start": 35.37,
+   "end": 35.6
+  },
+  {
+   "word": "love",
+   "start": 35.67,
+   "end": 35.92
+  },
+  {
+   "word": "language",
+   "start": 35.92,
+   "end": 36.39
+  },
+  {
+   "word": "is",
+   "start": 36.39,
+   "end": 36.68
+  },
+  {
+   "word": "smoked",
+   "start": 36.75,
+   "end": 36.96
+  },
+  {
+   "word": "salmon.",
+   "start": 37.01,
+   "end": 37.52
+  }
+ ]
+}

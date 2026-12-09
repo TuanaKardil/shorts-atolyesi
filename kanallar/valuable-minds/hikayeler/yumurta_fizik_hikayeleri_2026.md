@@ -45,7 +45,7 @@ F01, F02 ve F04 yapıldıktan sonra listeye işlenen kararlar. Aşağıdaki Tür
 **2026 dokunuşu:** Bisiklet ve tebeşir işaretinin yerine elektrikli scooter, çıkartma ve telefonla ağır çekim; yürüyen merdiven yerine havalimanı yürüyen bandı.
 
 
-**Yapıldı (F01, İngilizce):** Valuable Minds'ın ilk videosu. Proje dosyaları başka bir sohbette kaldı; bulunursa `stories/duran-tekerlek/` altına eklenecek.
+**Durum (F01):** Bir taslak yapıldı ama kanala yüklenmedi (Aralık 2026 kontrolü). Yeni repoyla yeniden yapılabilir.
 
 ### F02 — Uyurken daha hızlısın
 **Kaynak:** Bölüm 1, s. 21–22, *When We Move Round the Sun Faster*, Şekil 6. | **Tür:** Canlandırma
@@ -72,6 +72,8 @@ Seslendirilen son metin, F02 proje zip'iyle birlikte repoya eklenince buraya yaz
 
 **2026 dokunuşu:** "Bir milisaniye" soyutluğu, herkesin cebindeki 120 Hz ekranın tek bir karesiyle somutlaştı; hesap: 1/120 sn × ışık hızı ≈ 2.500 km.
 
+**Yapıldı (F03, İngilizce):** "Light Almost Reaches Boston in One Camera Click", 29 Kasım 2026'da yayında, kanalın en çok izlenen videosu (24 bin). Ekran karesi yerine kamera deklanşörü (1/1000 sn): tren 1 inç (2,5 cm), Dünya 100 ft (30 m), ışık 186 mil (300 km), New York'tan neredeyse Boston'a. Proje dosyaları başka sohbette.
+
 ### F04 — Sandalye meydan okuması
 **Kaynak:** Bölüm 2, s. 28–30, *Try to Stand Up!*, Şekil 13–16. | **Tür:** Canlandırma
 
@@ -96,6 +98,8 @@ Sabitlenmiş yorum: "Try it yourself 👇 Sit back in a chair, cross your arms, 
 **Görsel:** Tartı → telefon kaydı → asansör düğmesi → düşen sayı. Sabit hızda normal sayı; lunapark kulesi ve süzülen astronot animasyonu. Gerçek tehlikeli deney yok.
 
 **2026 dokunuşu:** Çanta benzetmesi yerine lunaparktaki serbest düşüş kulesi ve uzay istasyonu; adam bunu "story" için çekiyor.
+
+**Yapıldı:** 3 Aralık 2026, 20:00 TSİ planlı, "He Lost 10 Pounds Before the First Floor" (https://youtube.com/shorts/Rt9n1VUtycM). Repoda `stories/asansor-kilo/`. Anlatıcı Abdullah'ın kendi klon sesi (Berke, Eleven v4). "Okay, let's see what happens" repliği çıkarıldı (gereksiz ve yapay duruyordu); "Record diet, baby!" anlatıcının 7 dB altında. Kanca ve lunapark kulesine kız karakter eklendi (hiç gülmüyor, havalı). Ders: anlatıcı kelime saatleri için `hece_hizala.py` kullan, `hizala.py` replikleri yanlış yere koydu.
 
 ### F06 — Kanatsız uçan sincap
 **Kaynak:** Bölüm 3, s. 54–55, *Live Gliders*. | **Tür:** Canlandırma

@@ -7,6 +7,7 @@ description: Make a 30-65 s vertical story Short in the "egg-head" style (flat w
 
 ## Start here
 
+0. **Read `docs/ABDULLAH_KURALLARI.md` first**: every correction the channel owner has made, in one place (voice on top, max 1-2 new sounds and little music per video, real CC0 3D models, measured placement, contrast, no shot over ~2 s, hook in the first 1-2 s, title workflow in `docs/BASLIK.md`, steps in `docs/ETAPLAR.md`).
 1. **Which channel?** Every story belongs to a channel in `kanallar/`. Read `kanallar/<kanal>/KANAL.md` first: language, voices, settings, units, caption style, title and description format, reference channel. Where it disagrees with this file, the channel wins. A new channel: `docs/YENI_KANAL.md`.
 2. **Which story?** A channel may keep a story list in `kanallar/<kanal>/hikayeler/` (Valuable Minds: F01–F30, the 2026 version is the master).
 3. Then follow the pipeline below. Details live in `docs/`: `SES.md` (voice, timing, music, effects), `RENDER.md` (render on your own Mac), `OLCUM.md` (measure against the reference channel), `YAYIN.md` (upload checklist), `YAPILACAKLAR.md` (approved work still to do).
@@ -186,3 +187,12 @@ Word lookups count lowercase words without punctuation ("It's" = "its"). `W('his
 - **Painted lines grow with the surface.** A 9 px line on a dome texture is 20 px on screen when the dome is near. Keep painted lines at 3 to 5 px ON SCREEN at working distance: draw the texture larger rather than the line thicker.
 - **Camera inside the smoke.** Where all wisps converge, a camera in the stream sees only haze. Shoot the target from the side.
 - **Low windows show only sky.** A window at eye level sees the panorama from 0° up. `nightCityTex` raises its far shore to 4.6° so water and skyline fit in the opening.
+
+## Gotchas from E12 (köpek ve zaman, 7 Dec 2026) — full list in `docs/ETAPLAR.md`
+- Props come from Poly Haven (CC0, `assets/polyhaven/`, `tools/polyhaven_indir.py`); anything missing there from another CC0 source (`assets/khronos/`). Never hand-draw a real object.
+- Measure a model before placing it and put it down with `sitOn()`; a character card is lowered by its paw offset and gets a contact shadow.
+- A door opening in a wall must match the frame exactly, and the door opens all the way.
+- Cut-out cards (alphaTest) and transparent cards are handled in `engine/src/post.js` helper passes; if a straight line or a hidden face appears, check that first.
+- Contrast rule: no yellow props on a yellow/warm wall.
+- No shot held longer than ~2 s.
+- Our friend's kit is in `kit/animated-shorts-kit/` (method, checklists, sets); see `kit/README.md`.

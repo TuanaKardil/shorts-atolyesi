@@ -1,0 +1,639 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.07,
+   "end": 0.21
+  },
+  {
+   "word": "man",
+   "start": 0.21,
+   "end": 0.34
+  },
+  {
+   "word": "is",
+   "start": 0.34,
+   "end": 0.46
+  },
+  {
+   "word": "counting",
+   "start": 0.46,
+   "end": 0.95
+  },
+  {
+   "word": "before",
+   "start": 0.95,
+   "end": 1.13
+  },
+  {
+   "word": "surgery.",
+   "start": 1.13,
+   "end": 1.86
+  },
+  {
+   "word": "Nine.",
+   "start": 2.49,
+   "end": 3.17
+  },
+  {
+   "word": "Eight.",
+   "start": 3.62,
+   "end": 4.0
+  },
+  {
+   "word": "Sev...",
+   "start": 4.8,
+   "end": 5.02
+  },
+  {
+   "word": "and",
+   "start": 5.38,
+   "end": 5.7
+  },
+  {
+   "word": "he's",
+   "start": 5.7,
+   "end": 5.85
+  },
+  {
+   "word": "gone.",
+   "start": 5.85,
+   "end": 6.12
+  },
+  {
+   "word": "How?",
+   "start": 6.39,
+   "end": 6.86
+  },
+  {
+   "word": "Pain",
+   "start": 7.13,
+   "end": 7.33
+  },
+  {
+   "word": "is",
+   "start": 7.33,
+   "end": 7.49
+  },
+  {
+   "word": "a",
+   "start": 7.49,
+   "end": 7.62
+  },
+  {
+   "word": "signal",
+   "start": 7.62,
+   "end": 7.97
+  },
+  {
+   "word": "that",
+   "start": 7.97,
+   "end": 8.15
+  },
+  {
+   "word": "travels",
+   "start": 8.15,
+   "end": 8.63
+  },
+  {
+   "word": "along",
+   "start": 8.63,
+   "end": 9.04
+  },
+  {
+   "word": "your",
+   "start": 9.04,
+   "end": 9.18
+  },
+  {
+   "word": "nerves",
+   "start": 9.18,
+   "end": 9.29
+  },
+  {
+   "word": "to",
+   "start": 9.29,
+   "end": 9.58
+  },
+  {
+   "word": "your",
+   "start": 9.73,
+   "end": 9.95
+  },
+  {
+   "word": "brain.",
+   "start": 9.95,
+   "end": 10.29
+  },
+  {
+   "word": "Anesthesia",
+   "start": 10.75,
+   "end": 11.46
+  },
+  {
+   "word": "turns",
+   "start": 11.52,
+   "end": 11.84
+  },
+  {
+   "word": "that",
+   "start": 11.84,
+   "end": 12.01
+  },
+  {
+   "word": "signal",
+   "start": 12.11,
+   "end": 12.21
+  },
+  {
+   "word": "off",
+   "start": 12.21,
+   "end": 12.39
+  },
+  {
+   "word": "for",
+   "start": 12.48,
+   "end": 12.65
+  },
+  {
+   "word": "a",
+   "start": 12.83,
+   "end": 12.98
+  },
+  {
+   "word": "while.",
+   "start": 12.98,
+   "end": 13.21
+  },
+  {
+   "word": "For",
+   "start": 13.79,
+   "end": 13.94
+  },
+  {
+   "word": "big",
+   "start": 13.94,
+   "end": 14.15
+  },
+  {
+   "word": "surgery,",
+   "start": 14.15,
+   "end": 14.63
+  },
+  {
+   "word": "you",
+   "start": 14.79,
+   "end": 14.9
+  },
+  {
+   "word": "also",
+   "start": 14.9,
+   "end": 15.17
+  },
+  {
+   "word": "get",
+   "start": 15.17,
+   "end": 15.25
+  },
+  {
+   "word": "a",
+   "start": 15.25,
+   "end": 15.41
+  },
+  {
+   "word": "second",
+   "start": 15.41,
+   "end": 15.77
+  },
+  {
+   "word": "drug",
+   "start": 15.77,
+   "end": 15.98
+  },
+  {
+   "word": "that",
+   "start": 16.08,
+   "end": 16.2
+  },
+  {
+   "word": "stops",
+   "start": 16.4,
+   "end": 16.47
+  },
+  {
+   "word": "the",
+   "start": 16.47,
+   "end": 16.58
+  },
+  {
+   "word": "signals",
+   "start": 16.67,
+   "end": 16.96
+  },
+  {
+   "word": "to",
+   "start": 16.96,
+   "end": 17.15
+  },
+  {
+   "word": "your",
+   "start": 17.27,
+   "end": 17.42
+  },
+  {
+   "word": "muscles,",
+   "start": 17.42,
+   "end": 17.68
+  },
+  {
+   "word": "so",
+   "start": 18.17,
+   "end": 18.35
+  },
+  {
+   "word": "you",
+   "start": 18.35,
+   "end": 18.56
+  },
+  {
+   "word": "can't",
+   "start": 18.56,
+   "end": 18.68
+  },
+  {
+   "word": "move.",
+   "start": 18.68,
+   "end": 18.85
+  },
+  {
+   "word": "Think",
+   "start": 19.19,
+   "end": 19.29
+  },
+  {
+   "word": "of",
+   "start": 19.29,
+   "end": 19.38
+  },
+  {
+   "word": "your",
+   "start": 19.38,
+   "end": 19.55
+  },
+  {
+   "word": "phone",
+   "start": 19.62,
+   "end": 19.7
+  },
+  {
+   "word": "at",
+   "start": 19.7,
+   "end": 19.82
+  },
+  {
+   "word": "dinner.",
+   "start": 19.82,
+   "end": 20.29
+  },
+  {
+   "word": "Someone",
+   "start": 20.7,
+   "end": 21.06
+  },
+  {
+   "word": "turns",
+   "start": 21.06,
+   "end": 21.31
+  },
+  {
+   "word": "on",
+   "start": 21.31,
+   "end": 21.58
+  },
+  {
+   "word": "a",
+   "start": 21.58,
+   "end": 21.8
+  },
+  {
+   "word": "signal",
+   "start": 21.8,
+   "end": 21.95
+  },
+  {
+   "word": "blocker.",
+   "start": 21.95,
+   "end": 22.15
+  },
+  {
+   "word": "No",
+   "start": 22.66,
+   "end": 22.87
+  },
+  {
+   "word": "calls,",
+   "start": 22.87,
+   "end": 23.25
+  },
+  {
+   "word": "no",
+   "start": 23.36,
+   "end": 23.58
+  },
+  {
+   "word": "texts.",
+   "start": 23.58,
+   "end": 23.76
+  },
+  {
+   "word": "When",
+   "start": 24.38,
+   "end": 24.57
+  },
+  {
+   "word": "dinner",
+   "start": 24.57,
+   "end": 24.96
+  },
+  {
+   "word": "ends,",
+   "start": 24.96,
+   "end": 25.17
+  },
+  {
+   "word": "the",
+   "start": 25.35,
+   "end": 25.48
+  },
+  {
+   "word": "blocker",
+   "start": 25.48,
+   "end": 25.84
+  },
+  {
+   "word": "goes",
+   "start": 25.84,
+   "end": 26.0
+  },
+  {
+   "word": "off,",
+   "start": 26.0,
+   "end": 26.25
+  },
+  {
+   "word": "and",
+   "start": 26.45,
+   "end": 26.57
+  },
+  {
+   "word": "all",
+   "start": 26.67,
+   "end": 26.79
+  },
+  {
+   "word": "the",
+   "start": 26.79,
+   "end": 26.9
+  },
+  {
+   "word": "messages",
+   "start": 26.9,
+   "end": 27.25
+  },
+  {
+   "word": "come",
+   "start": 27.25,
+   "end": 27.41
+  },
+  {
+   "word": "in",
+   "start": 27.45,
+   "end": 27.64
+  },
+  {
+   "word": "at",
+   "start": 27.64,
+   "end": 27.79
+  },
+  {
+   "word": "once.",
+   "start": 27.79,
+   "end": 28.06
+  },
+  {
+   "word": "Now",
+   "start": 28.46,
+   "end": 28.68
+  },
+  {
+   "word": "the",
+   "start": 28.68,
+   "end": 28.81
+  },
+  {
+   "word": "crazy",
+   "start": 28.81,
+   "end": 29.43
+  },
+  {
+   "word": "part.",
+   "start": 29.43,
+   "end": 29.59
+  },
+  {
+   "word": "For",
+   "start": 30.09,
+   "end": 30.31
+  },
+  {
+   "word": "many",
+   "start": 30.31,
+   "end": 30.76
+  },
+  {
+   "word": "of",
+   "start": 30.76,
+   "end": 31.1
+  },
+  {
+   "word": "these",
+   "start": 31.33,
+   "end": 31.49
+  },
+  {
+   "word": "drugs,",
+   "start": 31.49,
+   "end": 31.79
+  },
+  {
+   "word": "doctors",
+   "start": 31.87,
+   "end": 32.26
+  },
+  {
+   "word": "still",
+   "start": 32.39,
+   "end": 32.49
+  },
+  {
+   "word": "don't",
+   "start": 32.49,
+   "end": 32.6
+  },
+  {
+   "word": "fully",
+   "start": 32.6,
+   "end": 32.74
+  },
+  {
+   "word": "know",
+   "start": 32.74,
+   "end": 32.9
+  },
+  {
+   "word": "how",
+   "start": 32.9,
+   "end": 33.07
+  },
+  {
+   "word": "they",
+   "start": 33.07,
+   "end": 33.22
+  },
+  {
+   "word": "work.",
+   "start": 33.22,
+   "end": 33.43
+  },
+  {
+   "word": "Some",
+   "start": 33.94,
+   "end": 34.09
+  },
+  {
+   "word": "were",
+   "start": 34.09,
+   "end": 34.19
+  },
+  {
+   "word": "found",
+   "start": 34.19,
+   "end": 34.39
+  },
+  {
+   "word": "by",
+   "start": 34.39,
+   "end": 34.59
+  },
+  {
+   "word": "trial",
+   "start": 34.59,
+   "end": 34.82
+  },
+  {
+   "word": "and",
+   "start": 34.89,
+   "end": 35.07
+  },
+  {
+   "word": "error.",
+   "start": 35.07,
+   "end": 35.51
+  },
+  {
+   "word": "One",
+   "start": 35.96,
+   "end": 36.12
+  },
+  {
+   "word": "idea:",
+   "start": 36.12,
+   "end": 36.52
+  },
+  {
+   "word": "you're",
+   "start": 36.83,
+   "end": 36.95
+  },
+  {
+   "word": "awake",
+   "start": 36.95,
+   "end": 37.35
+  },
+  {
+   "word": "because",
+   "start": 37.5,
+   "end": 37.74
+  },
+  {
+   "word": "parts",
+   "start": 37.91,
+   "end": 38.06
+  },
+  {
+   "word": "of",
+   "start": 38.06,
+   "end": 38.2
+  },
+  {
+   "word": "your",
+   "start": 38.2,
+   "end": 38.43
+  },
+  {
+   "word": "brain",
+   "start": 38.43,
+   "end": 38.72
+  },
+  {
+   "word": "keep",
+   "start": 38.72,
+   "end": 38.88
+  },
+  {
+   "word": "talking",
+   "start": 39.07,
+   "end": 39.19
+  },
+  {
+   "word": "to",
+   "start": 39.23,
+   "end": 39.38
+  },
+  {
+   "word": "each",
+   "start": 39.38,
+   "end": 39.56
+  },
+  {
+   "word": "other.",
+   "start": 39.56,
+   "end": 39.82
+  },
+  {
+   "word": "Anesthesia",
+   "start": 40.2,
+   "end": 40.92
+  },
+  {
+   "word": "breaks",
+   "start": 40.99,
+   "end": 41.23
+  },
+  {
+   "word": "up",
+   "start": 41.23,
+   "end": 41.43
+  },
+  {
+   "word": "that",
+   "start": 41.49,
+   "end": 41.62
+  },
+  {
+   "word": "talk.",
+   "start": 41.73,
+   "end": 41.86
+  }
+ ]
+}

@@ -1,0 +1,704 @@
+{
+ "words": [
+  {
+   "word": "This",
+   "start": 0.08,
+   "end": 0.29
+  },
+  {
+   "word": "man",
+   "start": 0.29,
+   "end": 0.43
+  },
+  {
+   "word": "stepped",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "word": "into",
+   "start": 0.51,
+   "end": 1.03
+  },
+  {
+   "word": "an",
+   "start": 1.08,
+   "end": 1.26
+  },
+  {
+   "word": "elevator",
+   "start": 1.26,
+   "end": 2.09
+  },
+  {
+   "word": "with",
+   "start": 2.09,
+   "end": 2.24
+  },
+  {
+   "word": "a",
+   "start": 2.3,
+   "end": 2.4
+  },
+  {
+   "word": "bathroom",
+   "start": 2.4,
+   "end": 3.0
+  },
+  {
+   "word": "scale",
+   "start": 3.0,
+   "end": 3.74
+  },
+  {
+   "word": "and",
+   "start": 3.96,
+   "end": 4.09
+  },
+  {
+   "word": "lost",
+   "start": 4.09,
+   "end": 4.27
+  },
+  {
+   "word": "ten",
+   "start": 4.27,
+   "end": 4.49
+  },
+  {
+   "word": "pounds",
+   "start": 4.49,
+   "end": 4.72
+  },
+  {
+   "word": "before",
+   "start": 4.72,
+   "end": 5.38
+  },
+  {
+   "word": "the",
+   "start": 5.44,
+   "end": 5.69
+  },
+  {
+   "word": "first",
+   "start": 5.8,
+   "end": 5.93
+  },
+  {
+   "word": "floor.",
+   "start": 5.93,
+   "end": 6.14
+  },
+  {
+   "word": "You",
+   "start": 6.6,
+   "end": 6.73
+  },
+  {
+   "word": "see,",
+   "start": 6.73,
+   "end": 7.01
+  },
+  {
+   "word": "he's",
+   "start": 7.15,
+   "end": 7.47
+  },
+  {
+   "word": "filming",
+   "start": 7.58,
+   "end": 7.83
+  },
+  {
+   "word": "for",
+   "start": 7.83,
+   "end": 8.0
+  },
+  {
+   "word": "his",
+   "start": 8.0,
+   "end": 8.14
+  },
+  {
+   "word": "followers.",
+   "start": 8.14,
+   "end": 8.9
+  },
+  {
+   "word": "He",
+   "start": 9.31,
+   "end": 9.5
+  },
+  {
+   "word": "stands",
+   "start": 9.55,
+   "end": 9.68
+  },
+  {
+   "word": "on",
+   "start": 9.68,
+   "end": 9.79
+  },
+  {
+   "word": "the",
+   "start": 9.79,
+   "end": 9.9
+  },
+  {
+   "word": "scale:",
+   "start": 9.9,
+   "end": 10.51
+  },
+  {
+   "word": "one-eighty.",
+   "start": 10.79,
+   "end": 11.47
+  },
+  {
+   "word": "The",
+   "start": 11.93,
+   "end": 12.07
+  },
+  {
+   "word": "elevator",
+   "start": 12.07,
+   "end": 13.11
+  },
+  {
+   "word": "starts",
+   "start": 13.11,
+   "end": 13.37
+  },
+  {
+   "word": "down,",
+   "start": 13.47,
+   "end": 13.57
+  },
+  {
+   "word": "and",
+   "start": 13.57,
+   "end": 13.73
+  },
+  {
+   "word": "the",
+   "start": 13.73,
+   "end": 13.88
+  },
+  {
+   "word": "number",
+   "start": 13.88,
+   "end": 14.42
+  },
+  {
+   "word": "drops.",
+   "start": 14.42,
+   "end": 14.77
+  },
+  {
+   "word": "\"Record",
+   "start": 15.31,
+   "end": 15.82
+  },
+  {
+   "word": "diet,",
+   "start": 15.82,
+   "end": 16.0
+  },
+  {
+   "word": "baby!\"",
+   "start": 16.15,
+   "end": 16.58
+  },
+  {
+   "word": "Two",
+   "start": 17.17,
+   "end": 17.36
+  },
+  {
+   "word": "seconds",
+   "start": 17.36,
+   "end": 17.8
+  },
+  {
+   "word": "later,",
+   "start": 17.8,
+   "end": 18.11
+  },
+  {
+   "word": "it's",
+   "start": 18.27,
+   "end": 18.79
+  },
+  {
+   "word": "back",
+   "start": 18.79,
+   "end": 18.96
+  },
+  {
+   "word": "to",
+   "start": 19.0,
+   "end": 19.16
+  },
+  {
+   "word": "one-eighty.",
+   "start": 19.16,
+   "end": 19.72
+  },
+  {
+   "word": "Then",
+   "start": 20.17,
+   "end": 20.5
+  },
+  {
+   "word": "the",
+   "start": 20.5,
+   "end": 20.77
+  },
+  {
+   "word": "elevator",
+   "start": 20.77,
+   "end": 21.88
+  },
+  {
+   "word": "brakes",
+   "start": 21.88,
+   "end": 22.03
+  },
+  {
+   "word": "at",
+   "start": 22.03,
+   "end": 22.18
+  },
+  {
+   "word": "the",
+   "start": 22.18,
+   "end": 22.4
+  },
+  {
+   "word": "lobby,",
+   "start": 22.48,
+   "end": 23.08
+  },
+  {
+   "word": "and",
+   "start": 23.08,
+   "end": 23.21
+  },
+  {
+   "word": "it",
+   "start": 23.21,
+   "end": 23.44
+  },
+  {
+   "word": "jumps",
+   "start": 23.5,
+   "end": 23.74
+  },
+  {
+   "word": "to",
+   "start": 23.74,
+   "end": 23.96
+  },
+  {
+   "word": "one-ninety-five.",
+   "start": 23.96,
+   "end": 24.97
+  },
+  {
+   "word": "Here's",
+   "start": 25.58,
+   "end": 25.82
+  },
+  {
+   "word": "why.",
+   "start": 25.82,
+   "end": 26.19
+  },
+  {
+   "word": "A",
+   "start": 26.69,
+   "end": 27.14
+  },
+  {
+   "word": "scale",
+   "start": 27.14,
+   "end": 27.77
+  },
+  {
+   "word": "doesn't",
+   "start": 27.77,
+   "end": 28.1
+  },
+  {
+   "word": "weigh",
+   "start": 28.1,
+   "end": 28.28
+  },
+  {
+   "word": "you.",
+   "start": 28.28,
+   "end": 28.72
+  },
+  {
+   "word": "It",
+   "start": 29.03,
+   "end": 29.18
+  },
+  {
+   "word": "measures",
+   "start": 29.18,
+   "end": 29.78
+  },
+  {
+   "word": "how",
+   "start": 29.78,
+   "end": 30.23
+  },
+  {
+   "word": "hard",
+   "start": 30.23,
+   "end": 30.48
+  },
+  {
+   "word": "your",
+   "start": 30.48,
+   "end": 30.61
+  },
+  {
+   "word": "feet",
+   "start": 30.61,
+   "end": 30.82
+  },
+  {
+   "word": "push",
+   "start": 30.95,
+   "end": 31.16
+  },
+  {
+   "word": "on",
+   "start": 31.41,
+   "end": 31.59
+  },
+  {
+   "word": "it.",
+   "start": 31.59,
+   "end": 31.91
+  },
+  {
+   "word": "When",
+   "start": 32.47,
+   "end": 32.6
+  },
+  {
+   "word": "the",
+   "start": 32.6,
+   "end": 32.71
+  },
+  {
+   "word": "elevator",
+   "start": 32.71,
+   "end": 33.61
+  },
+  {
+   "word": "speeds",
+   "start": 33.61,
+   "end": 33.85
+  },
+  {
+   "word": "up",
+   "start": 33.91,
+   "end": 34.04
+  },
+  {
+   "word": "downward,",
+   "start": 34.04,
+   "end": 34.49
+  },
+  {
+   "word": "the",
+   "start": 34.7,
+   "end": 34.92
+  },
+  {
+   "word": "floor",
+   "start": 34.92,
+   "end": 35.3
+  },
+  {
+   "word": "drops",
+   "start": 35.3,
+   "end": 35.55
+  },
+  {
+   "word": "away",
+   "start": 35.55,
+   "end": 35.98
+  },
+  {
+   "word": "a",
+   "start": 35.98,
+   "end": 36.08
+  },
+  {
+   "word": "little,",
+   "start": 36.08,
+   "end": 36.78
+  },
+  {
+   "word": "so",
+   "start": 36.78,
+   "end": 36.99
+  },
+  {
+   "word": "you",
+   "start": 36.99,
+   "end": 37.21
+  },
+  {
+   "word": "push",
+   "start": 37.26,
+   "end": 37.53
+  },
+  {
+   "word": "less.",
+   "start": 37.53,
+   "end": 38.04
+  },
+  {
+   "word": "When",
+   "start": 38.43,
+   "end": 39.03
+  },
+  {
+   "word": "it",
+   "start": 39.08,
+   "end": 39.26
+  },
+  {
+   "word": "slows",
+   "start": 39.26,
+   "end": 39.56
+  },
+  {
+   "word": "down,",
+   "start": 39.74,
+   "end": 39.99
+  },
+  {
+   "word": "you",
+   "start": 40.07,
+   "end": 40.34
+  },
+  {
+   "word": "push",
+   "start": 40.34,
+   "end": 40.58
+  },
+  {
+   "word": "more.",
+   "start": 40.58,
+   "end": 40.91
+  },
+  {
+   "word": "It's",
+   "start": 41.21,
+   "end": 41.65
+  },
+  {
+   "word": "like",
+   "start": 41.73,
+   "end": 42.17
+  },
+  {
+   "word": "the",
+   "start": 42.22,
+   "end": 42.49
+  },
+  {
+   "word": "drop",
+   "start": 42.49,
+   "end": 42.64
+  },
+  {
+   "word": "tower",
+   "start": 42.64,
+   "end": 43.16
+  },
+  {
+   "word": "at",
+   "start": 43.49,
+   "end": 43.69
+  },
+  {
+   "word": "the",
+   "start": 43.8,
+   "end": 43.88
+  },
+  {
+   "word": "fair:",
+   "start": 43.88,
+   "end": 43.96
+  },
+  {
+   "word": "your",
+   "start": 43.96,
+   "end": 44.24
+  },
+  {
+   "word": "stomach",
+   "start": 44.24,
+   "end": 45.25
+  },
+  {
+   "word": "floats",
+   "start": 45.25,
+   "end": 45.44
+  },
+  {
+   "word": "as",
+   "start": 45.44,
+   "end": 45.6
+  },
+  {
+   "word": "the",
+   "start": 45.74,
+   "end": 45.84
+  },
+  {
+   "word": "seat",
+   "start": 45.84,
+   "end": 45.92
+  },
+  {
+   "word": "falls",
+   "start": 45.92,
+   "end": 46.03
+  },
+  {
+   "word": "away.",
+   "start": 46.03,
+   "end": 46.52
+  },
+  {
+   "word": "If",
+   "start": 46.92,
+   "end": 47.06
+  },
+  {
+   "word": "that",
+   "start": 47.06,
+   "end": 47.3
+  },
+  {
+   "word": "tower",
+   "start": 47.36,
+   "end": 48.41
+  },
+  {
+   "word": "fell",
+   "start": 48.41,
+   "end": 48.52
+  },
+  {
+   "word": "freely,",
+   "start": 48.52,
+   "end": 49.34
+  },
+  {
+   "word": "the",
+   "start": 49.34,
+   "end": 49.45
+  },
+  {
+   "word": "scale",
+   "start": 49.45,
+   "end": 49.99
+  },
+  {
+   "word": "would",
+   "start": 49.99,
+   "end": 50.25
+  },
+  {
+   "word": "read",
+   "start": 50.25,
+   "end": 50.42
+  },
+  {
+   "word": "zero,",
+   "start": 50.42,
+   "end": 50.79
+  },
+  {
+   "word": "and",
+   "start": 51.2,
+   "end": 51.69
+  },
+  {
+   "word": "that's",
+   "start": 51.69,
+   "end": 51.88
+  },
+  {
+   "word": "why",
+   "start": 51.88,
+   "end": 52.11
+  },
+  {
+   "word": "astronauts",
+   "start": 52.11,
+   "end": 53.18
+  },
+  {
+   "word": "float.",
+   "start": 53.32,
+   "end": 53.61
+  },
+  {
+   "word": "He",
+   "start": 54.13,
+   "end": 54.48
+  },
+  {
+   "word": "never",
+   "start": 54.48,
+   "end": 55.03
+  },
+  {
+   "word": "lost",
+   "start": 55.03,
+   "end": 55.34
+  },
+  {
+   "word": "an",
+   "start": 55.42,
+   "end": 55.63
+  },
+  {
+   "word": "ounce.",
+   "start": 55.72,
+   "end": 56.22
+  },
+  {
+   "word": "Only",
+   "start": 56.58,
+   "end": 56.9
+  },
+  {
+   "word": "the",
+   "start": 56.9,
+   "end": 57.1
+  },
+  {
+   "word": "push",
+   "start": 57.27,
+   "end": 57.54
+  },
+  {
+   "word": "changed.",
+   "start": 57.6,
+   "end": 58.04
+  }
+ ]
+}

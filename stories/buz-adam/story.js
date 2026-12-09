@@ -224,9 +224,9 @@ function buildValley(scene) {
 
 // ---------------------------------------------------------------- CAST
 export const LOOK = {
-  hikerM: { hat: 'cap', hatColor: '#3a6ab0', cloth: '#d8403c', pocket: true, mustache: true, hair: '#8a8a8a', height: 1.78 },
+  hikerM: { hat: 'policecap', hatColor: '#3a6ab0', cloth: '#d8403c', pocket: true, mustache: true, hair: '#8a8a8a', height: 1.78 },
   hikerF: { hat: 'bun', hatColor: '#8a5a3a', cloth: '#7a4ab0', pocket: true, height: 1.66, headW: 262, headH: 246 },
-  gendarme: { hat: 'cap', hatColor: '#2a3a5a', cloth: '#3a4a6a', buttons: '#e8c45a', mustache: true, hair: '#3a2a24', height: 1.8 },
+  gendarme: { hat: 'policecap', hatColor: '#2a3a5a', cloth: '#3a4a6a', buttons: '#e8c45a', mustache: true, hair: '#3a2a24', height: 1.8 },
   rescuer: { hat: 'flatcap', hatColor: '#e8a020', cloth: '#e86a20', pocket: true, height: 1.76 },
   sci1: { cloth: '#f2f4f8', buttons: '#8a94a8', pocket: true, hair: '#4a3428', height: 1.76, collar: true },
   sci2: { hat: 'bun', hatColor: '#3a2a24', body: 'robe', cloth: '#f2f4f8', trim: '#8ab8e0', height: 1.66, headW: 262, headH: 246 },

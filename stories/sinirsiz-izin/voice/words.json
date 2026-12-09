@@ -1,0 +1,544 @@
+{
+ "words": [
+  {
+   "word": "Unlimited",
+   "start": 0.01,
+   "end": 0.73
+  },
+  {
+   "word": "vacation!",
+   "start": 0.73,
+   "end": 1.47
+  },
+  {
+   "word": "Sounds",
+   "start": 1.7,
+   "end": 1.95
+  },
+  {
+   "word": "like",
+   "start": 1.95,
+   "end": 2.09
+  },
+  {
+   "word": "the",
+   "start": 2.09,
+   "end": 2.27
+  },
+  {
+   "word": "best",
+   "start": 2.27,
+   "end": 2.54
+  },
+  {
+   "word": "perk",
+   "start": 2.64,
+   "end": 2.83
+  },
+  {
+   "word": "ever,",
+   "start": 2.83,
+   "end": 3.21
+  },
+  {
+   "word": "right?",
+   "start": 3.21,
+   "end": 3.5
+  },
+  {
+   "word": "So",
+   "start": 3.84,
+   "end": 4.15
+  },
+  {
+   "word": "why",
+   "start": 4.15,
+   "end": 4.39
+  },
+  {
+   "word": "do",
+   "start": 4.39,
+   "end": 4.49
+  },
+  {
+   "word": "people",
+   "start": 4.49,
+   "end": 4.77
+  },
+  {
+   "word": "call",
+   "start": 4.81,
+   "end": 4.92
+  },
+  {
+   "word": "it",
+   "start": 4.92,
+   "end": 5.0
+  },
+  {
+   "word": "a",
+   "start": 5.0,
+   "end": 5.2
+  },
+  {
+   "word": "trap?",
+   "start": 5.25,
+   "end": 5.47
+  },
+  {
+   "word": "Your",
+   "start": 5.77,
+   "end": 5.9
+  },
+  {
+   "word": "boss",
+   "start": 5.9,
+   "end": 6.02
+  },
+  {
+   "word": "hands",
+   "start": 6.02,
+   "end": 6.18
+  },
+  {
+   "word": "you",
+   "start": 6.18,
+   "end": 6.38
+  },
+  {
+   "word": "fifty",
+   "start": 6.38,
+   "end": 6.79
+  },
+  {
+   "word": "dollars",
+   "start": 6.83,
+   "end": 7.09
+  },
+  {
+   "word": "for",
+   "start": 7.09,
+   "end": 7.23
+  },
+  {
+   "word": "the",
+   "start": 7.29,
+   "end": 7.37
+  },
+  {
+   "word": "office",
+   "start": 7.37,
+   "end": 7.6
+  },
+  {
+   "word": "party.",
+   "start": 7.79,
+   "end": 8.01
+  },
+  {
+   "word": "You",
+   "start": 8.19,
+   "end": 8.35
+  },
+  {
+   "word": "spend",
+   "start": 8.38,
+   "end": 8.56
+  },
+  {
+   "word": "about",
+   "start": 8.56,
+   "end": 8.97
+  },
+  {
+   "word": "fifty.",
+   "start": 9.02,
+   "end": 9.17
+  },
+  {
+   "word": "Easy.",
+   "start": 9.34,
+   "end": 9.67
+  },
+  {
+   "word": "Now",
+   "start": 9.9,
+   "end": 10.01
+  },
+  {
+   "word": "he",
+   "start": 10.01,
+   "end": 10.11
+  },
+  {
+   "word": "hands",
+   "start": 10.11,
+   "end": 10.24
+  },
+  {
+   "word": "you",
+   "start": 10.24,
+   "end": 10.39
+  },
+  {
+   "word": "a",
+   "start": 10.39,
+   "end": 10.53
+  },
+  {
+   "word": "company",
+   "start": 10.53,
+   "end": 10.97
+  },
+  {
+   "word": "card",
+   "start": 10.97,
+   "end": 11.14
+  },
+  {
+   "word": "and",
+   "start": 11.14,
+   "end": 11.3
+  },
+  {
+   "word": "says,",
+   "start": 11.3,
+   "end": 11.42
+  },
+  {
+   "word": "whatever",
+   "start": 11.42,
+   "end": 11.57
+  },
+  {
+   "word": "feels",
+   "start": 11.57,
+   "end": 11.69
+  },
+  {
+   "word": "right.",
+   "start": 11.69,
+   "end": 11.86
+  },
+  {
+   "word": "Suddenly",
+   "start": 12.12,
+   "end": 12.46
+  },
+  {
+   "word": "you're",
+   "start": 12.46,
+   "end": 12.65
+  },
+  {
+   "word": "sweating...",
+   "start": 12.65,
+   "end": 12.94
+  },
+  {
+   "word": "and",
+   "start": 13.24,
+   "end": 13.57
+  },
+  {
+   "word": "you",
+   "start": 13.57,
+   "end": 13.89
+  },
+  {
+   "word": "spend",
+   "start": 14.02,
+   "end": 14.17
+  },
+  {
+   "word": "less.",
+   "start": 14.17,
+   "end": 14.37
+  },
+  {
+   "word": "Time",
+   "start": 14.57,
+   "end": 15.1
+  },
+  {
+   "word": "off",
+   "start": 15.1,
+   "end": 15.94
+  },
+  {
+   "word": "works",
+   "start": 15.94,
+   "end": 16.12
+  },
+  {
+   "word": "the",
+   "start": 16.17,
+   "end": 16.35
+  },
+  {
+   "word": "same",
+   "start": 16.42,
+   "end": 16.63
+  },
+  {
+   "word": "way.",
+   "start": 16.63,
+   "end": 17.08
+  },
+  {
+   "word": "In",
+   "start": 17.35,
+   "end": 17.53
+  },
+  {
+   "word": "one",
+   "start": 17.53,
+   "end": 17.7
+  },
+  {
+   "word": "study",
+   "start": 17.7,
+   "end": 17.97
+  },
+  {
+   "word": "from",
+   "start": 17.97,
+   "end": 18.15
+  },
+  {
+   "word": "2018,",
+   "start": 18.19,
+   "end": 19.15
+  },
+  {
+   "word": "people",
+   "start": 19.15,
+   "end": 19.41
+  },
+  {
+   "word": "with",
+   "start": 19.46,
+   "end": 19.72
+  },
+  {
+   "word": "unlimited",
+   "start": 19.72,
+   "end": 20.3
+  },
+  {
+   "word": "vacation",
+   "start": 20.3,
+   "end": 20.63
+  },
+  {
+   "word": "took",
+   "start": 20.85,
+   "end": 21.05
+  },
+  {
+   "word": "two",
+   "start": 21.13,
+   "end": 21.24
+  },
+  {
+   "word": "fewer",
+   "start": 21.24,
+   "end": 21.4
+  },
+  {
+   "word": "days",
+   "start": 21.4,
+   "end": 21.57
+  },
+  {
+   "word": "a",
+   "start": 21.57,
+   "end": 21.74
+  },
+  {
+   "word": "year.",
+   "start": 21.74,
+   "end": 21.98
+  },
+  {
+   "word": "But",
+   "start": 22.29,
+   "end": 22.44
+  },
+  {
+   "word": "here's",
+   "start": 22.44,
+   "end": 22.64
+  },
+  {
+   "word": "the",
+   "start": 22.64,
+   "end": 22.82
+  },
+  {
+   "word": "real",
+   "start": 22.82,
+   "end": 22.845
+  },
+  {
+   "word": "catch.",
+   "start": 22.845,
+   "end": 23.11
+  },
+  {
+   "word": "In",
+   "start": 23.64,
+   "end": 23.78
+  },
+  {
+   "word": "California,",
+   "start": 23.78,
+   "end": 24.43
+  },
+  {
+   "word": "unused",
+   "start": 24.52,
+   "end": 24.8
+  },
+  {
+   "word": "vacation",
+   "start": 24.8,
+   "end": 25.22
+  },
+  {
+   "word": "days",
+   "start": 25.22,
+   "end": 25.35
+  },
+  {
+   "word": "count",
+   "start": 25.35,
+   "end": 25.56
+  },
+  {
+   "word": "as",
+   "start": 25.69,
+   "end": 26.01
+  },
+  {
+   "word": "wages.",
+   "start": 26.01,
+   "end": 26.36
+  },
+  {
+   "word": "Quit,",
+   "start": 26.77,
+   "end": 26.99
+  },
+  {
+   "word": "and",
+   "start": 27.2,
+   "end": 27.36
+  },
+  {
+   "word": "the",
+   "start": 27.36,
+   "end": 27.51
+  },
+  {
+   "word": "company",
+   "start": 27.51,
+   "end": 27.81
+  },
+  {
+   "word": "has",
+   "start": 28.02,
+   "end": 28.27
+  },
+  {
+   "word": "to",
+   "start": 28.34,
+   "end": 28.63
+  },
+  {
+   "word": "pay",
+   "start": 28.91,
+   "end": 29.11
+  },
+  {
+   "word": "you",
+   "start": 29.11,
+   "end": 29.24
+  },
+  {
+   "word": "for",
+   "start": 29.24,
+   "end": 29.37
+  },
+  {
+   "word": "them.",
+   "start": 29.37,
+   "end": 29.5
+  },
+  {
+   "word": "Unlimited",
+   "start": 29.5,
+   "end": 29.97
+  },
+  {
+   "word": "days",
+   "start": 29.97,
+   "end": 30.09
+  },
+  {
+   "word": "never",
+   "start": 30.09,
+   "end": 30.23
+  },
+  {
+   "word": "pile",
+   "start": 30.34,
+   "end": 30.51
+  },
+  {
+   "word": "up.",
+   "start": 30.51,
+   "end": 30.68
+  },
+  {
+   "word": "So",
+   "start": 31.0,
+   "end": 31.3
+  },
+  {
+   "word": "when",
+   "start": 31.3,
+   "end": 31.49
+  },
+  {
+   "word": "you",
+   "start": 31.49,
+   "end": 31.515
+  },
+  {
+   "word": "leave...",
+   "start": 31.515,
+   "end": 31.67
+  },
+  {
+   "word": "they",
+   "start": 31.91,
+   "end": 32.07
+  },
+  {
+   "word": "owe",
+   "start": 32.07,
+   "end": 32.2
+  },
+  {
+   "word": "you",
+   "start": 32.2,
+   "end": 32.32
+  },
+  {
+   "word": "nothing.",
+   "start": 32.32,
+   "end": 32.54
+  }
+ ]
+}

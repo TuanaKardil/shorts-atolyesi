@@ -1,3 +1,4 @@
+import re
 # mix.py — original score + sound effects synthesized with numpy, mixed under the voice.
 #   python mix.py <story_dir>
 # Reads <story>/voice/voice.wav and <story>/audio/cues.json (written by render.mjs), writes <story>/audio/mix.wav
@@ -7,6 +8,7 @@ import numpy as np
 
 SR = 48000
 story = pathlib.Path(sys.argv[1])
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 cues = json.load(open(story / 'audio' / 'cues.json', encoding='utf-8'))
 DUR = cues['DUR']
 N = int(DUR * SR)
@@ -81,6 +83,8 @@ if SCORE == 'cafe':
         t += beat
     put(music, t_ex, pad(F(-12), t_an - t_ex + .3, .05))
     for n in (0, 4, 7, 12): put(music, DUR - 1.3, pluck(F(n), 1.3, .4), .22)
+elif SCORE == 'file':
+    pass                                         # built below from 'musicfile' cues (a recorded track from ses-kutuphanesi/muzik)
 else:
     HZ = {'D3': 146.8, 'Eb3': 155.6, 'F#3': 185.0, 'G3': 196.0, 'A3': 220.0, 'Bb3': 233.1, 'C4': 261.6, 'D4': 293.7, 'Eb4': 311.1, 'F#4': 370.0, 'A2': 110.0, 'D2': 73.4}
     beat = 60 / 100
@@ -107,6 +111,20 @@ else:
     for f in ('D3', 'A3', 'D4', 'F#4'): put(music, DUR - 1.4, pluck(HZ[f], 1.4, .3), .3)
 
 
+
+if SCORE == 'file':
+    # {type:'musicfile', t, file, offset, dur, gain, fadein, fade, lp (low-pass Hz, for a muffled "behind the wall" version)}
+    for c in cues['cues']:
+        if c['type'] != 'musicfile': continue
+        src = load(ROOT / 'ses-kutuphanesi' / c['file'])[int(c.get('offset', 0) * SR):]
+        if 'lp' in c: src = band(src, 20, c['lp'])
+        want = min(len(src), int(c['dur'] * SR)) if 'dur' in c else len(src)
+        x = src[:want].copy()
+        fi = int(c.get('fadein', 0) * SR); fo = int(c.get('fade', .08) * SR)
+        if fi and len(x) > fi: x[:fi] *= np.linspace(0, 1, fi)
+        if fo and len(x) > fo: x[-fo:] *= np.linspace(1, 0, fo)
+        put(music, c['t'], x * c.get('gain', 1.0))
+
 # ------------------------------------------------------------------ effects
 DUCK_TYPES = {'creak', 'boing', 'stamp', 'kettle', 'crickets', 'trombone', 'scratch', 'crack', 'fanfare', 'rimshot'}
 _duck = np.ones(N)
@@ -121,7 +139,22 @@ def noise(d): return rng.standard_normal(int(round(d * SR)))
 for c in cues['cues']:
     t0, ty, d = c['t'], c['type'], c.get('dur', 1.0)
     n = int(d * SR); CUE_GAIN = c.get('gain', 1.0)
-    if ty == 'whoosh':
+    if ty == 'file':                           # a recorded effect from ses-kutuphanesi/: {file, gain, offset (s cut from its start), dur, loop, fade}
+        src = load(ROOT / 'ses-kutuphanesi' / c['file'])
+        off = int(c.get('offset', 0) * SR); src = src[off:]
+        want = int(c['dur'] * SR) if 'dur' in c else len(src)
+        if c.get('loop') and len(src) < want:
+            xf = int(.25 * SR); out_ = src.copy()
+            while len(out_) < want:
+                k = min(xf, len(src), len(out_)); r = np.linspace(0, 1, k)
+                out_[-k:] = out_[-k:] * (1 - r) + src[:k] * r; out_ = np.concatenate([out_, src[k:]])
+            src = out_
+        x = src[:want].copy(); fl = int(c.get('fade', .08) * SR)
+        if fl and len(x) > fl: x[-fl:] *= np.linspace(1, 0, fl)
+        fi = int(c.get('fadein', 0) * SR)
+        if fi and len(x) > fi: x[:fi] *= np.linspace(0, 1, fi)
+        put(sfx, t0, x, 1.0)
+    elif ty == 'whoosh':
         x = noise(.45); tt = np.arange(len(x)) / SR
         x = band(x, 300, 3500) * np.sin(np.pi * tt / .45) ** 2; put(sfx, t0, x, .35)
     elif ty == 'rise':                           # the camera flies up with the smoke: air that swells, then stops dead
@@ -376,6 +409,30 @@ for c in cues['cues']:
     elif ty == 'rumble':                         # something huge moving under the water
         nb = int(1.4 * SR); tt = np.arange(nb) / SR
         put(sfx, t0, band(noise(1.4), 25, 140)[:nb] * np.sin(np.pi * tt / 1.4), .9)
+    elif ty == 'thunder':                        # a close lightning strike: a sharp crack, then a long rolling rumble
+        nb = int(3.2 * SR); tt = np.arange(nb) / SR
+        crack = band(noise(3.2), 1500, 9000)[:nb] * np.exp(-tt / .05) * 1.4
+        roll = band(noise(3.2), 30, 260)[:nb] * (np.minimum(1, tt / .08) * np.exp(-tt / 1.1)) * (1 + .5 * np.sin(2 * np.pi * 3.1 * tt)) * 2.2
+        put(sfx, t0, crack + roll, .75)
+    elif ty == 'zap':                            # electricity through something: a 60 Hz buzz with crackles
+        tt = np.arange(n) / SR
+        x = np.sign(np.sin(2 * np.pi * 120 * tt)) * .25 + np.sin(2 * np.pi * 240 * tt) * .2
+        x = band(x, 100, 3000) * (.7 + .3 * np.sin(2 * np.pi * 9 * tt))
+        for _ in range(int(d * 18)):
+            j = int(rng.uniform(0, max(.01, d - .03)) * SR); nb = int(.02 * SR)
+            x[j:j + nb] += band(noise(.02), 2000, 9000)[:max(0, min(nb, n - j))] * .9
+        x *= np.minimum(1, np.minimum(tt / .03, (d - tt) / .08)); put(sfx, t0, x, .32)
+    elif ty == 'rain':                           # steady rain on a lawn and a roof
+        tt = np.arange(n) / SR
+        x = band(noise(d), 1200, 8000)[:n] * .5 + band(noise(d), 200, 900)[:n] * .25
+        x *= np.minimum(1, np.minimum(tt / .25, (d - tt) / .25)); put(sfx, t0, x, .18)
+    elif ty == 'heart':                          # a heartbeat: lub-dub, about 75 per minute
+        tb = 0.0
+        while tb < d:
+            for off, f, a in [(0, 55, 1), (.16, 48, .7)]:
+                nb = int(.14 * SR); tt = np.arange(nb) / SR
+                put(sfx, t0 + tb + off, np.sin(2 * np.pi * f * tt) * env_ad(nb, .004, .05) * a, .7)
+            tb += .8
     elif ty == 'lamps':
         x = band(noise(d), 80, 600) * .25
         for _ in range(int(d * 3)):
@@ -508,20 +565,75 @@ for c in cues['cues']:
 
 # ------------------------------------------------------------------ mix: voice on top, music ducked under it
 voice = load(story / 'voice' / 'voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
+# ses öne çıksın (kalıcı, 4 Aralık 2026): hafif bir seviyeleyici. Kısık heceler ve fısıltı yukarı, bağıran yerler biraz aşağı
+# (yaklaşık 2,5:1), sonra hafif bir parlaklık (2-5 kHz +2 dB). Tüm miks -14 LUFS'a çekildiği için ses, arka plana göre daha net duyulur.
+_vw = int(.08 * SR); _ve0 = np.sqrt(np.convolve(voice ** 2, np.ones(_vw) / _vw, mode='same')) + 1e-6
+_vr0 = np.sqrt(np.mean(voice[np.abs(voice) > 1e-4] ** 2)) if np.any(np.abs(voice) > 1e-4) else 1
+_g = np.clip((_ve0 / _vr0) ** -0.6, .6, 3.0); _g[_ve0 < _vr0 * .02] = 1.0          # sessizliği (nefes, oda) yükseltme
+_gs = int(.04 * SR); _g = np.convolve(_g, np.ones(_gs) / _gs, mode='same')
+voice = voice * _g
+_pres = band(voice, 2000, 5000) if 'band' in dir() else 0
+voice = voice + .26 * _pres
 win = int(.05 * SR); ve = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
 active = np.convolve((ve > .02).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), mode='same')
 duck = 1 - .45 * np.clip(active, 0, 1)
 def rms(x): return np.sqrt(np.mean(x[np.abs(x) > 1e-5] ** 2)) if np.any(np.abs(x) > 1e-5) else 1
 vr = rms(voice)
-music *= (vr / rms(music)) * 10 ** (-17 / 20)        # music ~17 dB under the voice (before ducking)
+MUSIC_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'musiclevel'), -17)   # a story can lower its music
+music *= (vr / rms(music)) * 10 ** (MUSIC_DB / 20)    # music ~17 dB under the voice by default (before ducking)
 SFX_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'sfxlevel'), -16)   # a story can raise its effects
 sfx *= (vr / max(rms(sfx), 1e-6)) * 10 ** (SFX_DB / 20)  # default: effects ~11 dB under in LUFS terms
-AMB_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'amblevel'), -17)
+SFX_DUCK = next((c.get('k') for c in cues['cues'] if c['type'] == 'sfxduck'), 0)   # a story can tuck its effects under the voice too
+sfx *= 1 - SFX_DUCK * np.clip(active, 0, 1)
+# ---- BED LIMITER (kalıcı kural): anlatıcı konuşurken müzik+efekt toplamı sesin belli bir seviye altında kalır.
+# Konuşma sırasında bed, sesin O ANKİ seviyesinden en az SPEECH_GAP dB aşağıda (fısıltıda da); boşluklarda en fazla GAP_PEAK dB.
+# Bir hikâye isterse cue(0,'bedgap',{speech:16, gap:-3}) ile değiştirebilir. Varsayılanı değiştirmeyin.
+_bg = next((c for c in cues['cues'] if c['type'] == 'bedgap'), {})
+SPEECH_GAP = _bg.get('speech', 14); GAP_PEAK = _bg.get('gap', 0)
+music = music * duck
+# müzik ayrı bir tavana da tabi: konuşurken sesin MUSIC_GAP dB altında, boşlukta 8 dB altında. Böylece efektlere yer kalır.
+MUSIC_GAP = _bg.get('music', 20)
+_mw = int(.05 * SR); _me = np.sqrt(np.convolve(music ** 2, np.ones(_mw) / _mw, mode='same')) + 1e-9
+_t0 = np.clip(np.convolve((ve > .02).astype(float), np.ones(int(.3 * SR)) / int(.3 * SR), mode='same') * 1.5, 0, 1)
+_mc = vr * 10 ** ((_t0 * -MUSIC_GAP + (1 - _t0) * -8) / 20)
+_mg = np.minimum(1, _mc / _me); _k2 = int(.25 * SR); _mg = np.minimum(1, np.convolve(_mg, np.ones(_k2) / _k2, mode='same'))
+music *= _mg
+bed = music + sfx
+bw = int(.03 * SR)
+bed_env = np.sqrt(np.convolve(bed ** 2, np.ones(bw) / bw, mode='same')) + 1e-9
+# konuşma: sesin KENDİ ortalamasına göre (fısıltı da konuşmadır), kısa duraklamalar da konuşma sayılır (0,6 sn tutma)
+from numpy.lib.stride_tricks import sliding_window_view as _swv
+_on = (ve > vr * 10 ** (-24 / 20)).astype(float)
+_hold = int(.6 * SR); _on = np.pad(_on, (_hold // 2, _hold - _hold // 2), constant_values=0); _on = _swv(_on, _hold + 1).max(1)[:N]
+talk = np.clip(np.convolve(_on, np.ones(int(.12 * SR)) / int(.12 * SR), mode='same'), 0, 1)
+# tavan, sesin O ANKİ seviyesine göre: fısıltı kısıkken arka plan da onunla birlikte kısılır
+_lw = int(.35 * SR); _loc = np.sqrt(np.convolve(voice ** 2, np.ones(_lw) / _lw, mode='same'))
+_loc = np.pad(_loc, (_hold // 2, _hold - _hold // 2), mode='edge'); _loc = _swv(_loc, _hold + 1).max(1)[:N]   # tutma: kelime arası boşluklarda düşmesin
+ref = np.clip(_loc, vr * 10 ** (-30 / 20), vr)
+cap = talk * ref * 10 ** (-SPEECH_GAP / 20) + (1 - talk) * vr * 10 ** (GAP_PEAK / 20)
+g = np.minimum(1, cap / bed_env)
+# look-ahead min (gain drops a little before a loud hit) + smooth release
+from numpy.lib.stride_tricks import sliding_window_view
+la = int(.04 * SR); g = np.pad(g, (0, la), constant_values=1); g = sliding_window_view(g, la + 1).min(1)[:N]
+rk = int(.12 * SR); g = np.convolve(g, np.ones(rk) / rk, mode='same')
+g = np.minimum(g, 1)
+music *= g; sfx *= g
+duck = np.ones(N)                                  # already applied above
+AMB_DB = next((c.get('db') for c in cues['cues'] if c['type'] == 'amblevel'), -17)   # ambience bed per place (see docs/SES.md)
 if np.any(amb): amb *= (vr / rms(amb)) * 10 ** (AMB_DB / 20) * (1 - .3 * np.clip(active, 0, 1))
 mix = voice + music * duck + sfx + amb
 fade = np.ones(N); fl = int(.3 * SR); fade[-fl:] = np.linspace(1, 0, fl); mix *= fade
 out = story / 'audio'
-save(out / 'music.wav', music * duck); save(out / 'sfx.wav', sfx); save(out / 'amb.wav', amb)
+save(out / 'music.wav', music); save(out / 'sfx.wav', sfx); save(out / 'amb.wav', amb)
 save(out / 'premix.wav', mix / max(1e-6, np.abs(mix).max()) * .7)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'premix.wav'), '-af', 'loudnorm=I=-14:TP=-2.3:LRA=11,aresample=48000', str(out / 'mix.wav')], check=True)
+# loudness: YouTube Shorts standardı -14 LUFS, tepe -1 dB. Ölç, kazancı ver, limiter ile tepeleri tut.
+_m = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(out / 'premix.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+_I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', _m)[-1])
+for _try in range(3):
+    _g = -14 - _I
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'premix.wav'), '-af', f'volume={_g:.2f}dB,alimiter=limit=0.89:attack=2:release=50:level=false,aresample=48000', str(out / 'mix.wav')], check=True)
+    _m2 = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(out / 'mix.wav'), '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    _I2 = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', _m2)[-1])
+    if abs(_I2 + 14) < .3: break
+    _I -= (-14 - _I2)
 print('OK mix.wav', round(DUR, 2), 's')

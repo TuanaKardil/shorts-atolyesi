@@ -1,0 +1,176 @@
+{
+ "DUR": 38.2,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "bedgap",
+   "speech": 14,
+   "gap": -4
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -10
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -22
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.35
+  },
+  {
+   "t": 0.3,
+   "type": "file",
+   "file": "ofis/kalem-patlama-murekkep-1.wav",
+   "offset": 0.1,
+   "dur": 1.4,
+   "gain": 1,
+   "fade": 0.3
+  },
+  {
+   "t": 1.15,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 2.66,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 4.6,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 5.75,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 7.57,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 11.3,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 12.98,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 17.8,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 18.91,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 21,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 24.38,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 25.18,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 31.63,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 33.82,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 34.64,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 11.55,
+   "type": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 14.01,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 18.4,
+   "type": "pen",
+   "dur": 0.8100000000000008
+  },
+  {
+   "t": 19.16,
+   "type": "pen",
+   "dur": 1.4
+  },
+  {
+   "t": 21.45,
+   "type": "file",
+   "file": "ev/saat-hizli-tiktak-2.wav",
+   "dur": 1.2,
+   "gain": 0.7,
+   "fade": 0.2
+  },
+  {
+   "t": 24.53,
+   "type": "boing",
+   "gain": 0.3
+  },
+  {
+   "t": 26.58,
+   "type": "file",
+   "file": "ucak/pervaneli-ucak-kabin-ugultusu-2.wav",
+   "dur": 8.010000000000002,
+   "loop": true,
+   "gain": 0.55,
+   "fadein": 0.4,
+   "fade": 0.4
+  },
+  {
+   "t": 33.27,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 33.37,
+   "type": "file",
+   "file": "para/yazar-kasa-ka-ching-1.wav",
+   "dur": 1.2,
+   "gain": 0.55,
+   "fade": 0.3
+  },
+  {
+   "t": 35.97,
+   "type": "pop",
+   "gain": 0.35
+  }
+ ]
+}

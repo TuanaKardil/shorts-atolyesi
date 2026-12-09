@@ -269,14 +269,14 @@ function ropeBetween(m, a, b) { m.position.copy(a).lerp(b, .5); m.scale.y = a.di
 // ---------------------------------------------------------------- CAST
 export const LOOK = {
   robertson: { cloth: '#5a3a4a', buttons: '#e8c45a', collar: true, mustache: true, hair: '#3a2a24', height: 1.76 },
-  sailorR: { hat: 'cap', hatColor: '#24345a', cloth: '#f2f2f6', pattern: 'stripes', mustache: true, hair: '#3a2a24', height: 1.74 },
+  sailorR: { hat: 'policecap', hatColor: '#24345a', cloth: '#f2f2f6', pattern: 'stripes', mustache: true, hair: '#3a2a24', height: 1.74 },
   sailor2: { hat: 'flatcap', hatColor: '#8a3a3a', cloth: '#3a5a8a', hair: '#6a4a34', height: 1.8 },
   publisher: { hat: 'fedora', hatColor: '#4a3a3a', cloth: '#7a6a4a', buttons: '#e8c45a', pocket: true, hair: '#8a8a8a', mustache: true, height: 1.72 },
-  lookout: { hat: 'cap', hatColor: '#1c2440', cloth: '#2a3456', buttons: '#e8c45a', hair: '#6a4a34', height: 1.76 },
-  officer: { hat: 'cap', hatColor: '#1c2440', cloth: '#1c2440', buttons: '#e8c45a', mustache: true, hair: '#d8d8d8', height: 1.8 },
+  lookout: { hat: 'policecap', hatColor: '#1c2440', cloth: '#2a3456', buttons: '#e8c45a', hair: '#6a4a34', height: 1.76 },
+  officer: { hat: 'policecap', hatColor: '#1c2440', cloth: '#1c2440', buttons: '#e8c45a', mustache: true, hair: '#d8d8d8', height: 1.8 },
   lady: { hat: 'bun', hatColor: '#6a3a2a', body: 'robe', cloth: '#b8506a', trim: '#f2d8a0', height: 1.64, headW: 262, headH: 246 },
   gent: { hat: 'fedora', hatColor: '#2a2434', cloth: '#3a3a4a', buttons: '#c8c8d0', collar: true, height: 1.78 },
-  captainF: { hat: 'cap', hatColor: '#f2f0ea', cloth: '#1c2440', buttons: '#e8c45a', mustache: true, hair: '#f2f0ea', height: 1.8 },
+  captainF: { hat: 'policecap', hatColor: '#f2f0ea', cloth: '#1c2440', buttons: '#e8c45a', mustache: true, hair: '#f2f0ea', height: 1.8 },
   sailorF: { hat: 'flatcap', hatColor: '#3a5a8a', cloth: '#f2f2f6', pattern: 'stripes', hair: '#3a2a24', height: 1.74 },
   ladyF: { hat: 'bun', hatColor: '#3a2a24', body: 'robe', cloth: '#5a8a6a', trim: '#f2e6c8', height: 1.64, headW: 262, headH: 246 },
 };

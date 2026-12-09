@@ -1,0 +1,201 @@
+{
+ "DUR": 34.36666666666667,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "file"
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -8
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -15
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.4
+  },
+  {
+   "t": 0,
+   "type": "musicfile",
+   "file": "muzik/ofis-komedisi-neseli-sinsi-final-36sn.wav",
+   "dur": 22.27,
+   "gain": 1,
+   "fade": 0.06
+  },
+  {
+   "t": 22.21,
+   "type": "scratch"
+  },
+  {
+   "t": 23.19,
+   "type": "musicfile",
+   "file": "muzik/ofis-komedisi-neseli-sinsi-final-36sn.wav",
+   "offset": 23.189999999999998,
+   "gain": 0.55,
+   "lp": 700,
+   "fadein": 1.2,
+   "fade": 1
+  },
+  {
+   "t": 0,
+   "type": "file",
+   "file": "ofis/konfeti-patlamasi-alkis-tezahurat-4.wav",
+   "gain": 1,
+   "fade": 0.4
+  },
+  {
+   "t": 5.23,
+   "type": "scratch"
+  },
+  {
+   "t": 5.3,
+   "type": "buzz",
+   "gain": 0.7
+  },
+  {
+   "t": 6.33,
+   "type": "file",
+   "file": "para/yazar-kasa-ka-ching-1.wav",
+   "gain": 0.9,
+   "fade": 0.3
+  },
+  {
+   "t": 8.08,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.23,
+   "type": "file",
+   "file": "komik/balon-gicirti-patlama-2.wav",
+   "gain": 0.9,
+   "dur": 1.4,
+   "fade": 0.3
+  },
+  {
+   "t": 9.34,
+   "type": "ding",
+   "gain": 0.7
+  },
+  {
+   "t": 9.6,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.92,
+   "type": "shimmer"
+  },
+  {
+   "t": 12.12,
+   "type": "gasp"
+  },
+  {
+   "t": 12.6,
+   "type": "kettle",
+   "dur": 1.2,
+   "gain": 0.5
+  },
+  {
+   "t": 13.87,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.22,
+   "type": "file",
+   "file": "komik/sonen-balon-hava-inmesi-3.wav",
+   "gain": 0.9,
+   "dur": 1.8,
+   "fade": 0.4
+  },
+  {
+   "t": 14.32,
+   "type": "whoosh"
+  },
+  {
+   "t": 17.7,
+   "type": "pop"
+  },
+  {
+   "t": 21.24,
+   "type": "buzz",
+   "gain": 0.5
+  },
+  {
+   "t": 22.24,
+   "type": "file",
+   "file": "sinematik/sinematik-braam-dev-darbe-2.wav",
+   "dur": 1.8,
+   "gain": 0.9,
+   "fade": 0.6
+  },
+  {
+   "t": 24.52,
+   "type": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 24.74,
+   "type": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 24.96,
+   "type": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 25.18,
+   "type": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 25.4,
+   "type": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 25.96,
+   "type": "file",
+   "file": "para/yazar-kasa-ka-ching-1.wav",
+   "gain": 0.9,
+   "fade": 0.3
+  },
+  {
+   "t": 26.77,
+   "type": "stamp"
+  },
+  {
+   "t": 30.29,
+   "type": "crickets",
+   "dur": 1
+  },
+  {
+   "t": 30.7,
+   "type": "whoosh"
+  },
+  {
+   "t": 31.37,
+   "type": "file",
+   "file": "komik/guve-kanat-pirpir-zarf-4.wav",
+   "offset": 0,
+   "gain": 3,
+   "fade": 0.3
+  },
+  {
+   "t": 32.52,
+   "type": "crickets",
+   "dur": 1.4
+  },
+  {
+   "t": 33.12,
+   "type": "trombone",
+   "gain": 0.45
+  }
+ ]
+}

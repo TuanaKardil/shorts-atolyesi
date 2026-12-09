@@ -36,7 +36,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(50, W / H, .1, 400);
 const ctx = { THREE, scene, cam, renderer, W, H, words: words.words, env, fps: story.FPS || 30 };
 await story.setup(ctx);
-const post = new Post(renderer, W, H);
+const post = new Post(renderer, W, H, story.QUALITY || {});   // QUALITY: { msaa, ao, fxaa } (opt-in; older stories render as before)
 
 function one(t) {
   const look = story.frame(t, ctx) || {};
@@ -55,8 +55,9 @@ window.render = (t) => {
     }
     g.globalAlpha = 1;
   }
-  if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H, CAPTION);
   if (story.overlay) story.overlay(g, t, ctx);
+  // captions last, on top of every overlay (E04, 9 Dec 2026: the closing-eyelid overlay hid them)
+  if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H, CAPTION);
 };
 window.__meta = { DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, KANAL: story.KANAL || null, W, H, CUES: story.CUES || [] };
 window.__ready = true;

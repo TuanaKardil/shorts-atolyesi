@@ -246,7 +246,7 @@ function buildOffice(scene) {
 export const LOOK = {
   ehman: { cloth: '#c8a06a', buttons: '#5a4434', collar: true, pocket: true, mustache: true, hair: '#4a3428', height: 1.78 },
   operator: { cloth: '#5a7ab0', pocket: true, hair: '#2a1e18', height: 1.74, collar: true },
-  astro2: { hat: 'cap', hatColor: '#c84a3a', cloth: '#3a6a5a', hair: '#8a6a4a', height: 1.8 },
+  astro2: { hat: 'policecap', hatColor: '#c84a3a', cloth: '#3a6a5a', hair: '#8a6a4a', height: 1.8 },
   alien1: { cloth: '#7a5ab0', buttons: '#ffd24a', height: 1.4, headW: 270, headH: 240 },
   alien2: { cloth: '#5a8ab0', buttons: '#ffd24a', height: 1.3, headW: 262, headH: 236 },
   res1: { hat: 'bun', hatColor: '#3a2a24', body: 'robe', cloth: '#3a6ab0', trim: '#f2f2f6', height: 1.66, headW: 262, headH: 246 },

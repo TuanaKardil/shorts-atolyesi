@@ -1,5 +1,6 @@
 # birlestir.py — insert a character's line into the narrator take, right after a given word.
-#   python tools/birlestir.py <narrator> <narrator_words.json> <line> <after_word> <out.wav> [gap=.25]
+#   python tools/birlestir.py <narrator> <narrator_words.json> <line> <after_word> <out.wav> [gap=.25] [gain_db=0]
+# gain_db: the line's level relative to the narrator (e.g. -7 keeps a side character under the narrator)
 # narrator_words.json comes from hizala.py (or kelime_saat.py) on the narrator take.
 # The cut sits in the middle of the pause that follows <after_word> (first match, punctuation ignored).
 # Both takes are trimmed of edge silence and matched in loudness (RMS of the speech) before joining.
@@ -8,6 +9,7 @@ import numpy as np
 
 nar, nw, line, after, out = sys.argv[1:6]
 gap = float(sys.argv[6]) if len(sys.argv) > 6 else .25
+gain_db = float(sys.argv[7]) if len(sys.argv) > 7 else 0.
 SR = 24000
 load = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                                               capture_output=True, check=True).stdout, np.float32).copy()
@@ -29,7 +31,7 @@ def speech_rms(y):
     return np.sqrt(np.mean(fr[fr > np.percentile(fr, 60)] ** 2))
 
 b = trim(b)
-b = b * (speech_rms(a) / speech_rms(b))
+b = b * (speech_rms(a) / speech_rms(b)) * 10 ** (gain_db / 20)
 fade = int(.006 * SR); r = np.linspace(0, 1, fade)
 b[:fade] *= r; b[-fade:] *= r[::-1]
 z = np.zeros(int(gap * SR), np.float32)

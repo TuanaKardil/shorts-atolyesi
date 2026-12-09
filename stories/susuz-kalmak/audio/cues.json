@@ -1,0 +1,140 @@
+{
+ "DUR": 31.7,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "cafe"
+  },
+  {
+   "t": 0,
+   "type": "bedgap",
+   "speech": 14,
+   "gap": -4
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -10
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -22
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.35
+  },
+  {
+   "t": 0,
+   "type": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 0.4,
+   "type": "file",
+   "file": "dogada/yere-dusme-gumleme-bidon-2.wav",
+   "dur": 1.4,
+   "gain": 1,
+   "fade": 0.3
+  },
+  {
+   "t": 3.85,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 4.79,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 6.72,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 8.2,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 11.46,
+   "type": "file",
+   "file": "para/yazar-kasa-ka-ching-1.wav",
+   "dur": 1.2,
+   "gain": 0.5,
+   "fade": 0.3
+  },
+  {
+   "t": 12.68,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 13.81,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 14.63,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 19.23,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 19.81,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 20.33,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 20.74,
+   "type": "whoosh",
+   "gain": 0.55
+  },
+  {
+   "t": 22.79,
+   "type": "boing",
+   "gain": 0.4
+  },
+  {
+   "t": 23.25,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 23.63,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 24.85,
+   "type": "file",
+   "file": "ev/saat-hizli-tiktak-2.wav",
+   "dur": 2.270000000000001,
+   "loop": true,
+   "gain": 0.55,
+   "fadein": 0.2,
+   "fade": 0.3
+  },
+  {
+   "t": 28.46,
+   "type": "file",
+   "file": "icecek/su-icme-yudum-ohh-2.wav",
+   "dur": 2,
+   "gain": 0.9,
+   "fade": 0.4
+  }
+ ]
+}
