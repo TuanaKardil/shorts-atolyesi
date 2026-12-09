@@ -100,6 +100,11 @@ Subscribe for more short science stories.
 #science #biology #shorts
 **Sabit yorum**: Which part surprises you most: that doctors don't fully know how it works, or that it was found by trial and error?
 
+**Üretim (8 Aralık 2026, `stories/anestezi/`)**: Abdullah'ın isteğiyle yalnızca Reddit'te yazanlar; kanca "A man is counting... Sev... and he's gone" (Berke v4, 1. versiyon, 42 sn):
+> A man is counting before surgery. Nine. Eight. Sev... and he's gone. How? Pain is a signal that travels along your nerves to your brain. Anesthesia turns that signal off for a while. For big surgery, you also get a second drug that stops the signals to your muscles, so you can't move. Think of your phone at dinner. Someone turns on a signal blocker. No calls, no texts. When dinner ends, the blocker goes off, and all the messages come in at once. Now the crazy part. For many of these drugs, doctors still don't fully know how they work. Some were found by trial and error. One idea: you're awake because parts of your brain keep talking to each other. Anesthesia breaks up that talk.
+
+Doğrulama: "tam bilinmiyor" Scientific American, NIH NIGMS, The Conversation ile tutuyor. Set: ameliyathane, akşam yemeği (telefon + eski telsiz "sinyal kesici"), konuşan beyin bölgeleri. Telefon: CC0 model yok, yuvarlak kutu + canlı ekran (CGTrader girişi yapılırsa gerçek modelle değişecek). Yeni sesler: `hastane/monitor-bip-sabit-1`, `telefon/bildirim-yagmuru-2`.
+
 ---
 
 ### E05: Does weight in the car change gas use
@@ -309,6 +314,11 @@ Subscribe for more short science stories.
 #science #engineering #shorts
 **Sabit yorum**: Try it: warm an old pen in your hands, then scribble. Does it wake up?
 
+**Üretim (8 Aralık 2026, `stories/tukenmez-kalem/`)**: Basit İngilizce, fısıltısız, "A man's" ile başlayan yeni metin (Berke v4, 2. versiyon, 36,5 sn):
+> A man's pen just exploded in his shirt pocket. Why? A pen is a tube of ink with a hole at the end. So why doesn't the ink just run out? Because pen ink is not like water. It's thick, like toothpaste. About ten thousand times thicker than water. And the tiny ball at the tip fits so tight, the ink can't get past. When you write, the ball rolls and leaves a thin line on the paper. But if the pen gets warm, like in a shirt pocket all day, the ink gets runny. Now the crazy part. In World War Two, pilots had the opposite problem. Their old pens leaked up in the sky. So the British Air Force bought thirty thousand of these pens. That's how this pen got famous.
+
+Ek doğrulama: mürekkep viskozitesi üretici patentlerinde ~10.000–25.000 mPa·s (su ~1); top 0,3–1,2 mm, yuva topa ~%1 pay; ısınınca incelir; RAF 30.000+ Biro sipariş etti, dolma kalemler irtifada akıtıyordu (Guinness, Smithsonian). Set: ofis (Poly Haven), kalem ucunun dev kesiti (makro dünya), sepya 1944 bombardıman kabini. Yeni sesler: `ofis/kalem-patlama-murekkep-1`, `ucak/pervaneli-ucak-kabin-ugultusu-2`.
+
 ---
 
 ### E16: Lightning vs a wall outlet
@@ -444,22 +454,18 @@ Subscribe for more short science stories.
 
 ---
 
-### E23: Why we last longer without food than water
+### E23: Why we last longer without food than water (yeniden yazıldı, 7 Aralık 2026)
 
-**Kaynak**: "ELI5: why can people survive without food significantly longer than without water?", Biology.
-**Tür**: Biyoloji
-**Ses**:
-> Look. You can last weeks without food, but only days without water. Why? Your body stores fuel. A pound of fat holds about thirty five hundred calories. A pound of water holds about zero, said one commenter. And your body can even break down tissue to keep going. Water isn't stored like that, and you lose it all day: about two to three quarts, just sitting in a room. One commenter did the math: to survive thirty days on the bare minimum, you'd need to carry eighty extra pounds of water. A week of energy? About four pounds of fat. A week's worth of water is a lot heavier than a week's worth of energy.
+**Kaynak**: "ELI5: why can people survive without food significantly longer than without water?", Biology. Doğrulama (7 Aralık 2026): dinlenirken günde ~2,5 L su kaybı (LibreTexts; NAP su referans değerleri), susuz yaklaşık 3 gün (Medical News Today, genel kural), 1 lb yağda ~3.500 kcal. Angus Barbieri: İskoçya, 1965–66, doktor gözetiminde 382 gün yemeksiz, 456 → 180 lb (207 → 82 kg), yalnızca vitaminler ve kalorisiz içecekler (Postgraduate Medical Journal 1973; Guinness 1971).
+**Düzeltme**: Konudaki "30 günlük su 80 lb, bir haftalık yağ 4 lb" ay ile haftayı karşılaştırıyordu. Burada ikisi de bir hafta: su ~40 lb (17,5 kg), enerji ~4 lb (1,8 kg).
+**Açılış kancası**: Sırtında 5 dev su bidonu olan yürüyüşçü ilk saniyede patikaya yüzüstü devrilir, öğle yemeği kutusu havaya fırlar.
+**Ses** (Berke, v4; Generation 1, ×1,2):
+> Why is he crushed by a week of water, when a week of food fits in his hand? You can live weeks without food, but only about three days without water. Here's why. You're already carrying your food. Every pound of fat holds about thirty-five hundred calories. A week of energy? About four pounds. Water doesn't get stored like that. You lose about two and a half quarts a day, just sitting still. Breath, sweat, the bathroom. So a week of water weighs almost forty pounds. In Scotland, one man ate nothing for three hundred eighty-two days, under doctors' care. But he never stopped drinking.
 
-**Doğrulama**: Yağ depolama, doku: Totallycomputername. 3500 kalori/lb: MrFlow. Ağırlık karşılaştırması: ErgoMogoFOMO. İki-üç litre: BadahBingBadahBoom. Otuz gün ve 80 lb: IiteraIIy, Beetin. Haftalık yağ yaklaşık 4 lb: mikerall. "Vücut önce yağı yakmaz" tartışması (Haephestus vs GlassLost, KiW3) çelişkili, dışarıda. Fun fact (sulu yiyeceklerle susuz yaşama) dışarıda.
-**Görsel**: İki sırt çantası: biri 4 pound yağ, biri 80 pound su. Yumurta Kafa su çantasının altında ezilir. Ekran: 3,500 kcal per lb (about 7,700 per kg), 80 lb (36 kg), 4 lb (1.8 kg).
-**Başlık**: Why You Can Skip Food, Not Water
-**Açıklama**:
-A pound of fat holds about 3,500 calories, and a week of water would weigh about 80 pounds (36 kg), commenters said.
-Animated story based on a popular Reddit explain-it-simply thread.
-Subscribe for more short science stories.
-#science #biology #shorts
-**Sabit yorum**: Which would you pack for a week: four pounds of fat, or eighty pounds of water? Tell us below.
+**Görsel**: Poly Haven orman patikası (ağaç, kaya, eğrelti, çimen, piknik masası), 1 galonluk bidonlar, yeşil teneke kutu. Ekran: WEEKS / ~3 DAYS, 3,500 kcal, 4 LB (1.8 KG), 2.5 QT A DAY (2.4 L) + nefes/ter/tuvalet simgeleri, ~40 LB vs 4 LB, DAY 1 → 382 sayacı (sepya), 456 → 180 LB. Son: Barbieri bardaktan su içer.
+**Hikâye klasörü**: `stories/susuz-kalmak/`
+**Başlık seçenekleri** (docs/BASLIK.md): yayından önce Abdullah'a sorulacak.
+**Sabit yorum**: Which would you pack for a week: four pounds of food, or forty pounds of water?
 
 ---
 

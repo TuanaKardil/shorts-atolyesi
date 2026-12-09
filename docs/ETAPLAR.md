@@ -69,3 +69,7 @@ Bu dosya bir Short'un baştan sona hangi sırayla yapıldığını ve E12'de kar
 | Sarı üstüne sarı eşyalar | Sıcak ışık + krem eşyalar | Kontrast kuralı: perdeler beyaz, ahşap koyu |
 | Adamın girişinde uzun duraksama | Aynı kadraj 2 sn'den uzun | Üç hızlı açı |
 | Sallanan tişört saydam görünüyor | Hareket bulanıklığı (çok hızlı sallama) | Sallama yavaşlatıldı; daha da yavaş = daha net |
+| E15: uçaktaki sandık ofis masasına ışınlandı / kabinin dışına çıktı | Grup içindeki nesneye `sitOn` ilk karede uygulandı; grubun dünya matrisi henüz hesaplanmamıştı | `sitOn` artık `o.updateWorldMatrix(true, true)` ile başlıyor; hedef x/z her zaman dünya koordinatı |
+| E15: cepteki kalem görünmüyor | Altyazı ve POP! yıldızı tam cep hizasına düşüyor | Kamera cebi altyazının üstüne alacak kadar geri; POP yana |
+| E15: kamera sırası karıştı | `t('So', 2)` "fits so tight"e denk geldi | `t('So', 3)`; kelimenin kaç kez geçtiğini say |
+| E04: yatan hasta yataktan kayboluyor | Kart her karede kameraya döner ve ayak ucunun etrafında döner; yatan 1,7 m'lik kart 45° açıda kafayı yatağın dışına savurur | Yatan karakterde `mesh.rotation.y = 0` sabit; kart yatağın boyuna paralel kalır, kameralar ön yarıdan bakar |

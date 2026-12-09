@@ -368,7 +368,7 @@ export class Toon {
     const gr = sx.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(34,20,44,1)'); gr.addColorStop(.62, 'rgba(34,20,44,1)'); gr.addColorStop(1, 'rgba(34,20,44,0)');
     sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
     const sg = new THREE.PlaneGeometry(.72, .72); sg.rotateX(-Math.PI / 2);
-    this.shadow = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, opacity: .36, depthWrite: false }));
+    this.shadow = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, opacity: .48, depthWrite: false }));   // .48: Abdullah wants the contact shadow clearly there (8 Dec 2026)
     this.shadow.layers.set(1); this.shadow.renderOrder = -1;
     // The caster: the same drawing on an invisible card in the WORLD layer. It writes no colour and no depth; it only
     // exists in the shadow pass, so the key light throws the character's real silhouette on floors and walls.

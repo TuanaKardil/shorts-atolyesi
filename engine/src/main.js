@@ -55,8 +55,9 @@ window.render = (t) => {
     }
     g.globalAlpha = 1;
   }
-  if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H, CAPTION);
   if (story.overlay) story.overlay(g, t, ctx);
+  // captions last, on top of every overlay (E04, 9 Dec 2026: the closing-eyelid overlay hid them)
+  if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H, CAPTION);
 };
 window.__meta = { DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, KANAL: story.KANAL || null, W, H, CUES: story.CUES || [] };
 window.__ready = true;

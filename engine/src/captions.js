@@ -1,16 +1,10 @@
-// captions.js — one word (or a short pair) at a time, synced to the voice (STIL_KITABI §6).
+// captions.js — one word at a time, synced to the voice (STIL_KITABI §6).
 // Heavy word, dark stroke + soft shadow, centred at 70 % of the height.
 // Options come from the channel profile (kanallar/<kanal>/kanal.js -> CAPTION) and the story (export const CAPTION),
 // the story winning: { font, weight, size, y, color, color2 (gradient bottom), stroke, strokeK, upper }.
 export function groupWords(words) {
-  const out = [];
-  for (let i = 0; i < words.length; i++) {
-    const w = words[i], n = words[i + 1];
-    const bare = w.word.replace(/[^\p{L}\p{N}]/gu, '');
-    if (n && bare.length <= 3 && !/[.,:;!?"]$/.test(w.word) && (w.word + ' ' + n.word).length <= 14) {
-      out.push({ text: w.word + ' ' + n.word, start: w.start, end: n.end }); i++;
-    } else out.push({ text: w.word, start: w.start, end: w.end });
-  }
+  // one word at a time, always (Abdullah, 9 Dec 2026: short words used to be paired, "No calls," came together)
+  const out = words.map(w => ({ text: w.word, start: w.start, end: w.end }));
   for (let i = 0; i < out.length; i++) out[i].until = out[i + 1] ? out[i + 1].start : out[i].end + .4;
   return out;
 }

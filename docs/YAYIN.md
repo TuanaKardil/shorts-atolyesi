@@ -27,3 +27,4 @@ Yükleme, zamanlama, açıklama ve yorum kanal sahibinin hesabında yapılır. A
 - Saat alanına yazınca Enter işe yaramıyor; alanın dışına tıkla, sonra saati kontrol et.
 - Yapay zekâ beyanı: anlatıcı klon ses olduğu için "Evet".
 - Sabit yorum ancak video yayına girince yazılabiliyor: yayın saatinden 5 dk sonrasına hatırlatma kur.
+- **Escape tuşuna basma** (E15, 8 Aralık 2026): açıklamada hashtag önerisini kapatmak için Escape'e basınca yükleme penceresi kapanıyor, video taslak olarak kalıyor. Hashtag'in sonuna boşluk koymak yeter; kapanırsa İçerik → Shorts → "Taslağı düzenle" ile devam.

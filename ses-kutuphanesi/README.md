@@ -83,6 +83,13 @@ Prompt: *A household circuit breaker tripping: one sharp mechanical clack, then 
 
 Prompt: *Office party surprise: a confetti popper bang, then a small group of coworkers cheering and clapping, happy, no music*
 
+| Dosya | Ne | Süre | Seçilen / nerede |
+|---|---|---|---|
+| kalem-patlama-murekkep-1.wav | Gömlek cebinde patlayan tükenmez kalem: kısa plastik "pop" (0,15 sn), ardından ıslak mürekkep şapırtısı. | 2,2 sn | E15 açılış (offset .1) |
+| kalem-patlama-murekkep-2.wav | Aynı, daha yumuşak; 1,5 sn'de ikinci bir şapırtı var. | 2,2 sn | |
+
+Prompt: *A cartoon ballpoint pen bursting in a shirt pocket: a short sharp plastic pop followed by a wet ink splat, close up, no music* (E15, 8 Aralık 2026)
+
 ### Para (`para/`)
 
 | Dosya | Ne | Süre | Seçilen / nerede |
@@ -144,6 +151,47 @@ Prompt (güve): *A small moth fluttering out of an empty paper envelope: soft pa
 | kopek-sevinc-havlama-1.wav | Sahibini karşılayan sevinçli küçük köpek: iki heyecanlı "hav", yumuşak bir inleme. Çok yüksek, gain ~0,4. | 2,2 sn | E12 partner gelince, sona doğru tek hav (offset .75) |
 | kopek-sevinc-havlama-2.wav | Aynı, daha çok havlama. | 2,2 sn | |
 
+### Doğada (`dogada/`) (E23 için, 7 Aralık 2026)
+
+| Dosya | Ne | Süre | Seçilen / nerede |
+|---|---|---|---|
+| yere-dusme-gumleme-bidon-1.wav | Çizgi film yürüyüşçü toprak patikaya yüzüstü düşer: tek gümleme. | 2,2 sn | |
+| yere-dusme-gumleme-bidon-2.wav | Aynı, gümlemenin ardından plastik su bidonları takırdayıp çalkalanır (0–0,6 sn). | 2,2 sn | E23 açılış düşüşü |
+
+### İçecek (`icecek/`) (E23 için, 7 Aralık 2026)
+
+| Dosya | Ne | Süre | Seçilen / nerede |
+|---|---|---|---|
+| su-icme-yudum-ohh-1.wav | Bardaktan büyük yudumlarla su içme, sonra rahatlamış bir "ohh". | 2,2 sn | |
+| su-icme-yudum-ohh-2.wav | Aynı; yudum 0,1 sn'de, "ohh" 1,1 sn'de. | 2,2 sn | E23 son sahne (Barbieri içiyor) |
+
+### Uçak (`ucak/`) (E15 için, 8 Aralık 2026)
+
+| Dosya | Ne | Süre | Seçilen / nerede |
+|---|---|---|---|
+| pervaneli-ucak-kabin-ugultusu-1.wav | 1940'lar pervaneli bombardıman uçağı kabini: motor uğultusu, metal tıkırtısı. Daha kısık. | 2,2 sn | |
+| pervaneli-ucak-kabin-ugultusu-2.wav | Aynı, daha dolgun ve sabit; döngüye uygun. | 2,2 sn | E15 1944 sahnesi (döngü) |
+
+Prompt: *Inside a 1940s propeller bomber plane cabin: steady deep engine drone and rattling metal hum, constant, no music*
+
+### Hastane (`hastane/`) (E04 için, 8 Aralık 2026)
+
+| Dosya | Ne | Süre | Seçilen / nerede |
+|---|---|---|---|
+| monitor-bip-sabit-1.wav | Tek, temiz hasta monitörü bipi (0–0,4 sn), sonrası sessiz. Saniyede bir cue ile tekrarlanır. | 2,2 sn | E04 ameliyathane |
+| monitor-bip-sabit-2.wav | Kesintisiz düz ton (flatline). Ölüm sahnesi gibi durur, dikkat. | 2,2 sn | |
+
+Prompt: *Hospital operating room heart monitor: clean steady electronic beeps about once per second, quiet room, no music*
+
+### Telefon (`telefon/`) (E04 için, 8 Aralık 2026)
+
+| Dosya | Ne | Süre | Seçilen / nerede |
+|---|---|---|---|
+| bildirim-yagmuru-1.wav | Telefona aynı anda yağan bildirimler: kısa (0,5 sn) ping patlaması. | 2,2 sn | |
+| bildirim-yagmuru-2.wav | Aynı, daha dolgun, ~1 sn sürer. | 2,2 sn | E04 "all the messages come in at once" |
+
+Prompt: *A smartphone flooded with notifications all at once: a rapid burst of many message pings, chimes and buzzes overlapping, then stops, no music*
+
 ### Müzik (`muzik/`)
 
 | Dosya | Ne | Süre | Seçilen / nerede |
@@ -175,6 +223,19 @@ Videoda kullanım: `cue(0, 'score', { name: 'file' })` ve `cue(t, 'musicfile', {
 ## Motorun kendi ürettiği sesler (dosya değil)
 
 `engine/audio/mix.py` içinde sentezlenir, kredi gerektirmez: whoosh (kamera savruluşu), ding, pop, buzz (yanlış cevap), lock (kilit), rise, boom, gasp, cheer, rimshot, trombone, kettle, crickets, shutter, stamp, thunder, zap, rain, heart ve diğerleri. Kayıtlı ses daha gerçekçi duruyorsa (yıldırım, yağmur, kalp gibi) bu kütüphane tercih edilir.
+
+
+### kedi/
+| Dosya | Ne | Süre | Kullanım |
+|---|---|---|---|
+| kedi-kosusturma-miyav-1.wav | Ahşap zeminde koşan birkaç kedi: pati tıpırtısı, pençe kayması, 1,5 sn civarı iki sevimli miyav. | 2,2 sn | E21 açılış (gain 1,9) |
+| kedi-kosusturma-miyav-2.wav | Aynı, miyavlar daha geç ve daha yüksek (1,4 sn). | 2,2 sn | |
+
+### arac/
+| Dosya | Ne | Süre | Kullanım |
+|---|---|---|---|
+| kamyon-geri-vites-bip-ve-sss-1.wav | Geri vites alarmı: iki keskin "bip bip", ardından geniş bantlı "şşş şşş" alarmı. | 2,2 sn | E21 kamyon sahnesi |
+| kamyon-geri-vites-bip-ve-sss-2.wav | Aynı, bipler daha uzun. | 2,2 sn | |
 
 ## Ses seviyesi kuralı (kalıcı, 4 Aralık 2026)
 

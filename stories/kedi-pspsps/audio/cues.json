@@ -1,0 +1,175 @@
+{
+ "DUR": 34.13333333333333,
+ "cues": [
+  {
+   "t": 0,
+   "type": "score",
+   "name": "file"
+  },
+  {
+   "t": 0,
+   "type": "bedgap",
+   "speech": 15,
+   "gap": -2,
+   "music": 18
+  },
+  {
+   "t": 0,
+   "type": "sfxlevel",
+   "db": -9
+  },
+  {
+   "t": 0,
+   "type": "musiclevel",
+   "db": -19
+  },
+  {
+   "t": 0,
+   "type": "sfxduck",
+   "k": 0.35
+  },
+  {
+   "t": 1.3,
+   "type": "musicfile",
+   "file": "muzik/ofis-komedisi-neseli-sinsi-final-36sn.wav",
+   "dur": 32.833333333333336,
+   "gain": 1,
+   "fadein": 0.6,
+   "fade": 1.2
+  },
+  {
+   "t": 0,
+   "type": "file",
+   "file": "kedi/kedi-kosusturma-miyav-1.wav",
+   "dur": 2.2,
+   "gain": 1.9,
+   "fade": 0.3
+  },
+  {
+   "t": 0,
+   "type": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 0.55,
+   "type": "boing",
+   "gain": 0.4
+  },
+  {
+   "t": 0.75,
+   "type": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 7.42,
+   "type": "ding",
+   "gain": 0.45
+  },
+  {
+   "t": 8.56,
+   "type": "rise",
+   "gain": 0.3,
+   "dur": 1.4
+  },
+  {
+   "t": 10.95,
+   "type": "zap",
+   "gain": 0.3
+  },
+  {
+   "t": 12.43,
+   "type": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 12.61,
+   "type": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 12.79,
+   "type": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 12.97,
+   "type": "pop",
+   "gain": 0.3
+  },
+  {
+   "t": 14.64,
+   "type": "file",
+   "file": "arac/kamyon-geri-vites-bip-ve-sss-1.wav",
+   "dur": 2.2,
+   "gain": 1,
+   "fade": 0.3
+  },
+  {
+   "t": 19.71,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 20.03,
+   "type": "boing",
+   "gain": 0.3
+  },
+  {
+   "t": 21.14,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 22.28,
+   "type": "ding",
+   "gain": 0.35
+  },
+  {
+   "t": 23.51,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 23.91,
+   "type": "file",
+   "file": "kedi/kedi-kosusturma-miyav-1.wav",
+   "dur": 1.3,
+   "gain": 0.7,
+   "fade": 0.3
+  },
+  {
+   "t": 27.29,
+   "type": "ding",
+   "gain": 0.45
+  },
+  {
+   "t": 27.74,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 28.2,
+   "type": "stamp",
+   "gain": 0.35
+  },
+  {
+   "t": 29.23,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "t": 31.91,
+   "type": "file",
+   "file": "kedi/kedi-kosusturma-miyav-1.wav",
+   "offset": 1.3,
+   "dur": 0.9,
+   "gain": 1,
+   "fade": 0.3
+  },
+  {
+   "t": 32.11,
+   "type": "pop",
+   "gain": 0.35
+  }
+ ]
+}
