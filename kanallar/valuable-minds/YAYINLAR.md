@@ -13,6 +13,7 @@ YouTube Studio'dan kontrol edildi: 3 Aralık 2026, 10:15.
 | N01 | Kanocuyu yutan balina (2025) | `stories/balina-kanocu/` | Render bekliyor (Tuana'nın bilgisayarı) | Anlatıcı Berke (Eleven v4) ×1,3 + kibrit sahnesinde fısıltı, 31,9 sn. Üç set: Magellan Boğazı, balinanın ağzı, su altı |
 | N02 | Herkesin sahte olduğu görüşme (2024) | `stories/sahte-gorusme/` | Render bekliyor (Tuana'nın bilgisayarı) | Anlatıcı Berke (Eleven v4) ×1,3, 31 sn. Üç set: Hong Kong ofisi, görüşmenin içi, merkez ofis ve sahne |
 | N07 | Bir dolara araba satan chatbot (2023) | `stories/dolar-araba/` | Render bekliyor (Tuana'nın bilgisayarı) | Berke v4 canlı okuma (stability %30 + duygu etiketleri) ×1,25, 32,5 sn. Üç set: showroom, adamın evi, sohbetin içi (robot) |
+| N05 | Bodrumda yaşayan yabancı (2026) | `stories/bodrumdaki-yabanci/` | Render bekliyor (Tuana'nın bilgisayarı) | Berke v4 (onaylı fısıltılı kanca, stability %30) ×1,20, 34,3 sn. Kanca: dolapta fener, açılan gözler. Üç set: ev, bodrum, dış cephe (yağmur). Poly Haven modelleri |
 
 ## Fizik hikâyeleri (Perelman)
 

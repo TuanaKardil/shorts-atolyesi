@@ -1,0 +1,584 @@
+{
+ "words": [
+  {
+   "word": "A",
+   "start": 0.09,
+   "end": 0.18
+  },
+  {
+   "word": "stranger",
+   "start": 0.18,
+   "end": 0.41
+  },
+  {
+   "word": "was",
+   "start": 0.41,
+   "end": 0.53
+  },
+  {
+   "word": "secretly",
+   "start": 0.53,
+   "end": 2.41
+  },
+  {
+   "word": "living",
+   "start": 2.59,
+   "end": 2.84
+  },
+  {
+   "word": "in",
+   "start": 3.22,
+   "end": 3.41
+  },
+  {
+   "word": "this",
+   "start": 3.41,
+   "end": 3.58
+  },
+  {
+   "word": "family's",
+   "start": 3.58,
+   "end": 4.1
+  },
+  {
+   "word": "basement,",
+   "start": 4.1,
+   "end": 4.65
+  },
+  {
+   "word": "and",
+   "start": 4.84,
+   "end": 4.93
+  },
+  {
+   "word": "they",
+   "start": 4.93,
+   "end": 5.06
+  },
+  {
+   "word": "had",
+   "start": 5.06,
+   "end": 5.21
+  },
+  {
+   "word": "no",
+   "start": 5.21,
+   "end": 5.35
+  },
+  {
+   "word": "idea.",
+   "start": 5.35,
+   "end": 5.49
+  },
+  {
+   "word": "It",
+   "start": 5.49,
+   "end": 5.66
+  },
+  {
+   "word": "started",
+   "start": 5.66,
+   "end": 5.82
+  },
+  {
+   "word": "with",
+   "start": 5.82,
+   "end": 5.96
+  },
+  {
+   "word": "missing",
+   "start": 5.96,
+   "end": 6.26
+  },
+  {
+   "word": "shoes,",
+   "start": 6.46,
+   "end": 6.82
+  },
+  {
+   "word": "food",
+   "start": 6.82,
+   "end": 7.04
+  },
+  {
+   "word": "and",
+   "start": 7.04,
+   "end": 7.16
+  },
+  {
+   "word": "chairs.",
+   "start": 7.16,
+   "end": 7.38
+  },
+  {
+   "word": "You",
+   "start": 7.71,
+   "end": 7.83
+  },
+  {
+   "word": "see,",
+   "start": 7.83,
+   "end": 8.09
+  },
+  {
+   "word": "in",
+   "start": 8.21,
+   "end": 8.36
+  },
+  {
+   "word": "April",
+   "start": 8.36,
+   "end": 8.68
+  },
+  {
+   "word": "2026,",
+   "start": 8.68,
+   "end": 8.91
+  },
+  {
+   "word": "a",
+   "start": 8.91,
+   "end": 9.17
+  },
+  {
+   "word": "professor",
+   "start": 9.17,
+   "end": 9.98
+  },
+  {
+   "word": "in",
+   "start": 9.98,
+   "end": 10.18
+  },
+  {
+   "word": "Arkansas",
+   "start": 10.18,
+   "end": 10.73
+  },
+  {
+   "word": "noticed",
+   "start": 10.73,
+   "end": 11.07
+  },
+  {
+   "word": "his",
+   "start": 11.07,
+   "end": 11.2
+  },
+  {
+   "word": "work",
+   "start": 11.2,
+   "end": 11.33
+  },
+  {
+   "word": "shoes",
+   "start": 11.33,
+   "end": 11.48
+  },
+  {
+   "word": "were",
+   "start": 11.48,
+   "end": 11.6
+  },
+  {
+   "word": "gone",
+   "start": 11.6,
+   "end": 11.75
+  },
+  {
+   "word": "from",
+   "start": 11.75,
+   "end": 11.94
+  },
+  {
+   "word": "the",
+   "start": 11.94,
+   "end": 12.09
+  },
+  {
+   "word": "back",
+   "start": 12.09,
+   "end": 12.25
+  },
+  {
+   "word": "door.",
+   "start": 12.25,
+   "end": 12.44
+  },
+  {
+   "word": "Chairs",
+   "start": 12.44,
+   "end": 12.64
+  },
+  {
+   "word": "had",
+   "start": 12.7,
+   "end": 12.79
+  },
+  {
+   "word": "moved.",
+   "start": 12.79,
+   "end": 12.96
+  },
+  {
+   "word": "Food",
+   "start": 13.18,
+   "end": 13.32
+  },
+  {
+   "word": "kept",
+   "start": 13.32,
+   "end": 13.49
+  },
+  {
+   "word": "disappearing.",
+   "start": 13.49,
+   "end": 13.85
+  },
+  {
+   "word": "One",
+   "start": 14.19,
+   "end": 14.38
+  },
+  {
+   "word": "evening,",
+   "start": 14.38,
+   "end": 14.53
+  },
+  {
+   "word": "while",
+   "start": 14.53,
+   "end": 14.7
+  },
+  {
+   "word": "he",
+   "start": 14.74,
+   "end": 14.85
+  },
+  {
+   "word": "was",
+   "start": 14.85,
+   "end": 14.99
+  },
+  {
+   "word": "at",
+   "start": 14.99,
+   "end": 15.1
+  },
+  {
+   "word": "church,",
+   "start": 15.1,
+   "end": 15.27
+  },
+  {
+   "word": "his",
+   "start": 15.51,
+   "end": 15.65
+  },
+  {
+   "word": "wife,",
+   "start": 15.65,
+   "end": 15.74
+  },
+  {
+   "word": "daughter",
+   "start": 15.74,
+   "end": 16.1
+  },
+  {
+   "word": "and",
+   "start": 16.23,
+   "end": 16.36
+  },
+  {
+   "word": "son-in-law",
+   "start": 16.36,
+   "end": 16.68
+  },
+  {
+   "word": "searched",
+   "start": 16.71,
+   "end": 16.81
+  },
+  {
+   "word": "the",
+   "start": 16.81,
+   "end": 16.97
+  },
+  {
+   "word": "house.",
+   "start": 16.97,
+   "end": 17.15
+  },
+  {
+   "word": "Deep",
+   "start": 17.34,
+   "end": 17.5
+  },
+  {
+   "word": "in",
+   "start": 17.5,
+   "end": 17.76
+  },
+  {
+   "word": "a",
+   "start": 18.03,
+   "end": 18.17
+  },
+  {
+   "word": "storage",
+   "start": 18.17,
+   "end": 18.36
+  },
+  {
+   "word": "closet",
+   "start": 18.36,
+   "end": 18.6
+  },
+  {
+   "word": "under",
+   "start": 18.6,
+   "end": 18.97
+  },
+  {
+   "word": "the",
+   "start": 18.97,
+   "end": 19.25
+  },
+  {
+   "word": "stairs,",
+   "start": 19.25,
+   "end": 19.36
+  },
+  {
+   "word": "his",
+   "start": 19.36,
+   "end": 19.48
+  },
+  {
+   "word": "wife",
+   "start": 19.48,
+   "end": 19.65
+  },
+  {
+   "word": "saw",
+   "start": 20.03,
+   "end": 20.09
+  },
+  {
+   "word": "a",
+   "start": 20.09,
+   "end": 20.21
+  },
+  {
+   "word": "pair",
+   "start": 20.33,
+   "end": 20.67
+  },
+  {
+   "word": "of",
+   "start": 20.67,
+   "end": 21.25
+  },
+  {
+   "word": "jeans,",
+   "start": 21.3,
+   "end": 21.97
+  },
+  {
+   "word": "then",
+   "start": 22.23,
+   "end": 22.35
+  },
+  {
+   "word": "a",
+   "start": 22.42,
+   "end": 22.55
+  },
+  {
+   "word": "man.",
+   "start": 22.55,
+   "end": 22.69
+  },
+  {
+   "word": "He",
+   "start": 22.69,
+   "end": 22.86
+  },
+  {
+   "word": "had",
+   "start": 22.91,
+   "end": 23.12
+  },
+  {
+   "word": "made",
+   "start": 23.21,
+   "end": 23.29
+  },
+  {
+   "word": "a",
+   "start": 23.29,
+   "end": 23.49
+  },
+  {
+   "word": "little",
+   "start": 23.88,
+   "end": 24.33
+  },
+  {
+   "word": "bed",
+   "start": 24.33,
+   "end": 24.48
+  },
+  {
+   "word": "in",
+   "start": 24.62,
+   "end": 24.74
+  },
+  {
+   "word": "there.",
+   "start": 24.74,
+   "end": 25.02
+  },
+  {
+   "word": "He",
+   "start": 25.35,
+   "end": 25.52
+  },
+  {
+   "word": "was",
+   "start": 25.52,
+   "end": 25.63
+  },
+  {
+   "word": "homeless,",
+   "start": 25.63,
+   "end": 25.72
+  },
+  {
+   "word": "and",
+   "start": 25.72,
+   "end": 25.83
+  },
+  {
+   "word": "had",
+   "start": 25.83,
+   "end": 25.92
+  },
+  {
+   "word": "crawled",
+   "start": 25.92,
+   "end": 26.03
+  },
+  {
+   "word": "in",
+   "start": 26.03,
+   "end": 26.19
+  },
+  {
+   "word": "under",
+   "start": 26.19,
+   "end": 27.03
+  },
+  {
+   "word": "the",
+   "start": 27.03,
+   "end": 27.21
+  },
+  {
+   "word": "house",
+   "start": 27.21,
+   "end": 27.51
+  },
+  {
+   "word": "to",
+   "start": 27.62,
+   "end": 27.91
+  },
+  {
+   "word": "get",
+   "start": 27.91,
+   "end": 28.17
+  },
+  {
+   "word": "out",
+   "start": 28.17,
+   "end": 28.32
+  },
+  {
+   "word": "of",
+   "start": 28.32,
+   "end": 28.44
+  },
+  {
+   "word": "the",
+   "start": 28.44,
+   "end": 28.63
+  },
+  {
+   "word": "weather.",
+   "start": 28.63,
+   "end": 29.06
+  },
+  {
+   "word": "He",
+   "start": 29.06,
+   "end": 29.15
+  },
+  {
+   "word": "walked",
+   "start": 29.15,
+   "end": 29.26
+  },
+  {
+   "word": "out",
+   "start": 29.26,
+   "end": 29.37
+  },
+  {
+   "word": "quietly.",
+   "start": 29.37,
+   "end": 29.62
+  },
+  {
+   "word": "The",
+   "start": 29.89,
+   "end": 30.15
+  },
+  {
+   "word": "family",
+   "start": 30.18,
+   "end": 31.21
+  },
+  {
+   "word": "said",
+   "start": 31.21,
+   "end": 31.35
+  },
+  {
+   "word": "they",
+   "start": 31.35,
+   "end": 31.52
+  },
+  {
+   "word": "felt",
+   "start": 31.52,
+   "end": 31.73
+  },
+  {
+   "word": "sorry",
+   "start": 31.73,
+   "end": 32.11
+  },
+  {
+   "word": "for",
+   "start": 32.11,
+   "end": 32.38
+  },
+  {
+   "word": "him.",
+   "start": 32.48,
+   "end": 32.71
+  }
+ ]
+}

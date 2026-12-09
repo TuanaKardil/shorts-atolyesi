@@ -98,6 +98,6 @@ for i in range(W - 1):
 out_words = [{'word': w, 'start': round(a, 3), 'end': round(b, 3)} for w, (a, b) in zip(words, res)]
 json.dump({'words': out_words}, open(out, 'w'), indent=1, ensure_ascii=False)
 dur = len(x) / SR
-odd = [f"{o['word']}({o['end'] - o['start']:.2f}s)" for o, s in zip(out_words, syl) if (o['end'] - o['start']) / s < .07 or (o['end'] - o['start']) / s > .6]
+odd = [f"{o['word']}({o['end'] - o['start']:.2f}s)" for o, s in zip(out_words, syl) if (o['end'] - o['start']) / max(s, 1) < .07 or (o['end'] - o['start']) / max(s, 1) > .6]
 print(f"OK {W} words, {M} syllable peaks for {sum(syl)} syllables, {dur:.2f} s, {W / dur:.2f} words/s")
 if odd: print('check:', ', '.join(odd[:20]))
